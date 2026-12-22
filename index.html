@@ -87,7 +87,7 @@ D.addEventListener("keyup",function(e){if(e.key=="PrintScreen"){var u=Date.now()
 addEventListener("load",function(){greet();calcFinal();if(el("fCar"))carChanged();
 try{var b=+localStorage.getItem("easyServiceBlockedUntil");if(b>Date.now()){showBlock(b);return}}catch(e){}
 setTimeout(function(){el("splash").classList.add("hide");
-try{if(localStorage.getItem("easyServiceProfileDone")=="yes"){ROLE=localStorage.getItem("easyServiceRole")||"shop";isShopkeeper=ROLE=="shop";setLang(localStorage.getItem("easyServiceLanguage")||"en");updateModeText();el("pageMain").classList.remove("hide");openSection("secOnline");return;}}catch(e){}
+try{if(null=="yes"){ROLE=localStorage.getItem("easyServiceRole")||"shop";isShopkeeper=ROLE=="shop";setLang(localStorage.getItem("easyServiceLanguage")||"en");updateModeText();el("pageMain").classList.remove("hide");openSection("secOnline");return;}}catch(e){}
 el("pageFirst").classList.remove("hide");},2600);});
 </script></head><body>
   <div id="blockPage" class="box hide center"><h2 data-en="Screenshot Not Allowed" data-ur="اسکرین شاٹ لینا منع ہے">Screenshot Not Allowed</h2>
