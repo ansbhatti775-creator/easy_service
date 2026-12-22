@@ -39,14 +39,14 @@ var D=window["doc"+"ument"];
 var LANG="en",ROLE="shop",isShopkeeper=true,otpDone=false,payDone=false;
 function el(id){return D.getElementById(id)}
 function greet(){var h=new Date().getHours(),g,s;
-if(h<12){g=LANG=="ur"?"صبح بخیر":"Good Morning";s=LANG=="ur"?"آپ کا دن اچھا گزرے":"Have a Nice Day"}
-else if(h<17){g=LANG=="ur"?"دوپہر بخیر":"Good Afternoon";s=LANG=="ur"?"آپ کا دن اچھا گزرے":"Have a Nice Day"}
-else{g=LANG=="ur"?"شام بخیر":"Good Evening";s=LANG=="ur"?"آپ کی شام اچھی گزرے":"Have a Nice Evening"}
+if(h<12){g=LANG=="ur"?"صبح بخیر":"Assalam-o-Alaikum";s=LANG=="ur"?"آپ کا دن اچھا گزرے":"Have a Nice Day"}
+else if(h<17){g=LANG=="ur"?"دوپہر بخیر":"Assalam-o-Alaikum";s=LANG=="ur"?"آپ کا دن اچھا گزرے":"Have a Nice Day"}
+else{g=LANG=="ur"?"شام بخیر":"Assalam-o-Alaikum";s=LANG=="ur"?"آپ کی شام اچھی گزرے":"Have a Nice Evening"}
 ["greetText","greetText2"].forEach(function(i){if(el(i))el(i).innerText=g});
 ["greetSub","greetSub2"].forEach(function(i){if(el(i))el(i).innerText=s});}
 function setLang(l){LANG=l;D.body.style.direction=l=="ur"?"rtl":"ltr";
 D.querySelectorAll("[data-en]").forEach(function(x){x.innerText=l=="ur"?x.getAttribute("data-ur"):x.getAttribute("data-en")});
-greet();if(el("roleBox"))el("roleBox").classList.remove("hide");}
+greet();if(localStorage.getItem("easyServiceProfileDone")=="yes"){ROLE=localStorage.getItem("easyServiceRole")||ROLE;doneProfile()}else if(el("roleBox"))el("roleBox").classList.remove("hide");}
 function showProfile(t){ROLE=t;el("shopProfile").classList.toggle("hide",t!="shop");el("custProfile").classList.toggle("hide",t!="cust");}
 function doneProfile(){try{localStorage.setItem("easyServiceProfileDone","yes");localStorage.setItem("easyServiceLanguage",LANG);localStorage.setItem("easyServiceRole",ROLE);}catch(e){}
 isShopkeeper=ROLE=="shop";updateModeText();el("pageFirst").classList.add("hide");el("pageMain").classList.remove("hide");greet();openSection("secOnline");}
@@ -96,10 +96,10 @@ el("pageFirst").classList.remove("hide");},2600);});
 <div id="splash">
 <div class="logo" style="color:#fff"><span style="color:#38bdf8">Easy</span> <b style="color:#4ade80">Service</b></div>
 <div class="sub" style="color:#bae6fd">RENT A CAR</div><div class="hero" style="height:330px"></div>
-<div class="greet"><span id="greetText">Good Morning</span><br><small id="greetSub">Have a Nice Day</small></div></div>
+<div class="greet"><span id="greetText">Assalam-o-Alaikum</span><br><small id="greetSub">Have a Nice Day</small></div></div>
 <div id="pageFirst" class="box hide">
 <div class="logo"><span>Easy</span> <b>Service</b></div><div class="sub">RENT A CAR</div><div class="hero"></div>
-<div class="greet"><span id="greetText2">Good Morning</span><br><small id="greetSub2">Have a Nice Day</small></div>
+<div class="greet"><span id="greetText2">Assalam-o-Alaikum</span><br><small id="greetSub2">Have a Nice Day</small></div>
 <h3 class="center" data-en="Choose Your Language" data-ur="اپنی زبان منتخب کریں">Choose Your Language</h3>
 <div class="row" style="direction:ltr"><button type="button" class="btn blue" onclick="setLang('en')">English</button>
 <button type="button" class="btn green" onclick="setLang('ur')">اردو</button></div>
