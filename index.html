@@ -71,7 +71,7 @@ function calcFinal(){if(!el("fDays"))return{total:0,advance:0,remaining:0};
 var d=+el("fDays").value||0,p=+el("fPerDay").value||0,a=+el("fAdv").value||0,t=p?d/(1/p):0,r=Math.max(0,t-a);
 el("calcBox").innerHTML=(LANG=="ur"?"کل کرایہ: ":"Total Rent: ")+"Rs. "+t+"<br>"+(LANG=="ur"?"ایڈوانس: ":"Advance: ")+"Rs. "+a+"<br><b>"+(LANG=="ur"?"باقی رقم: ":"Remaining Amount: ")+"Rs. "+r+"</b>";
 return{total:t,advance:a,remaining:r};}
-var CARIMG={"Honda Civic":"honda civic.jpg","Honda City":"honda city.jpg","Toyota Corolla":"Toyota corolla.jpg","Toyota Fortuner":"Toyota fortuner.jpg","Suzuki Alto":"Suzuki alto.jpg","Suzuki Cultus":"Suzuki cultus.jpg","Kia Sportage":"kia sportage.jpg"};
+var CARIMG={"Honda Civic":"Honda civic.jpg","Honda City":"Honda city.jpg","Toyota Corolla":"Toyota corolla.jpg","Toyota Fortuner":"Toyota fortuner.jpg","Suzuki Alto":"Suzuki alto.jpg","Suzuki Cultus":"Suzuki cultus.jpg","Kia Sportage":"kia sportage.jpg"};
 function carChanged(){var c=el("fCar").value;el("carPreview").src=CARIMG[c]||CARIMG["Honda Civic"];el("carPreviewName").innerText=c;}
 function verifyOTP(){if(el("o1").value&&el("o2").value){otpDone=true;el("otpOk").innerText=LANG=="ur"?"او ٹی پی کی تصدیق ہو گئی ہے":"The OTP has been verified";checkSlip()}else msg("Please enter both OTP codes","براہ کرم دونوں او ٹی پی درج کریں");}
 function payNow(){if(!otpDone){msg("Please verify the OTP first","براہ کرم پہلے او ٹی پی کی تصدیق کریں");return}payDone=true;el("payOk").innerText=LANG=="ur"?"ادائیگی کامیاب ہو گئی ہے":"The payment has been successful";checkSlip();}
