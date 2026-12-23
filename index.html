@@ -49,7 +49,7 @@ D.querySelectorAll("[data-en]").forEach(function(x){x.innerText=l=="ur"?x.getAtt
 greet();if(localStorage.getItem("easyServiceProfileDone")=="yes"){ROLE=localStorage.getItem("easyServiceRole")||ROLE;doneProfile()}else if(el("roleBox"))el("roleBox").classList.remove("hide");}
 function showProfile(t){ROLE=t;el("shopProfile").classList.toggle("hide",t!="shop");el("custProfile").classList.toggle("hide",t!="cust");}
 function doneProfile(){try{localStorage.setItem("easyServiceProfileDone","yes");localStorage.setItem("easyServiceLanguage",LANG);localStorage.setItem("easyServiceRole",ROLE);}catch(e){}
-isShopkeeper=ROLE=="shop";updateModeText();el("pageFirst").classList.add("hide");el("pageMain").classList.remove("hide");greet();openSection("secOnline");}
+isShopkeeper=ROLE=="shop";makeUserId();updateModeText();el("pageFirst").classList.add("hide");el("pageMain").classList.remove("hide");greet();openSection("secOnline");}
 function openSection(id){["secOnline","secVerify","secLocation","secAddCars"].forEach(function(x){el(x).classList.toggle("hide",x!=id)});closeAll();updateAdAccess();setTimeout(function(){el(id).scrollIntoView({behavior:"smooth"})},60);}
 function updateAdAccess(){if(!el("postAdForm"))return;el("postAdForm").classList.toggle("hide",!isShopkeeper);el("customerAdNotice").classList.toggle("hide",isShopkeeper);}
 function goBack(){["secOnline","secVerify","secLocation","secAddCars"].forEach(function(x){el(x).classList.add("hide")});closeAll();scrollTo({top:0,behavior:"smooth"});}
@@ -142,10 +142,8 @@ el("pageFirst").classList.remove("hide");},2600);});
 <div id="sideMenu" style="display:none;position:fixed;top:0;left:0;width:min(430px,100%);height:100dvh;background:linear-gradient(180deg,#02181f,#063b2e,#0b3d91);color:#fff;z-index:9999;overflow-y:auto;padding-bottom:30px">
 <div style="background:linear-gradient(90deg,#065f46,#0B5ED7);padding:13px;display:flex;gap:10px;align-items:center">
 <button type="button" onclick="closeAll()" style="background:#fff;border:none;width:38px;height:38px;border-radius:50%">⬅️</button>
-<b data-en="Prayer Times" data-ur="نماز کے اوقات">Prayer Times</b></div>
-<div class="prayer">🕌<br><b data-en="Prayer is the key to success" data-ur="نماز کامیابی کی کنجی ہے">Prayer is the key to success</b><br>
-<span data-en="Fajr" data-ur="فجر">Fajr</span> 5:30 | <span data-en="Dhuhr" data-ur="ظہر">Dhuhr</span> 12:15 | <span data-en="Asr" data-ur="عصر">Asr</span> 3:45<br>
-<span data-en="Maghrib" data-ur="مغرب">Maghrib</span> 6:30 | <span data-en="Isha" data-ur="عشاء">Isha</span> 8:00</div>
+
+<div style="background:linear-gradient(160deg,#064e3b,#0b8a5f);border:2px solid gold;border-radius:16px;padding:14px;text-align:center;color:#fff;margin:10px 0;box-shadow:0 4px 14px rgba(0,0,0,.25)"><div style="font-size:30px">🕌</div><b data-en="Prayer is the key to success" data-ur="نماز کامیابی کی کنجی ہے" style="color:gold;font-size:17px">Prayer is the key to success</b><br><span data-en="Prayer Times" data-ur="نماز کے اوقات" style="font-size:13px">Prayer Times</span><div style="background:rgba(255,255,255,.14);border-radius:10px;padding:8px;margin-top:10px;text-align:left;line-height:1.9"><span data-en="Fajr" data-ur="فجر">Fajr</span> <b style="float:right">5:30</b><br><span data-en="Dhuhr" data-ur="ظہر">Dhuhr</span> <b style="float:right">12:15</b><br><span data-en="Asr" data-ur="عصر">Asr</span> <b style="float:right">3:45</b><br><span data-en="Maghrib" data-ur="مغرب">Maghrib</span> <b style="float:right">6:30</b><br><span data-en="Isha" data-ur="عشاء">Isha</span> <b style="float:right">8:00</b></div></div>
 <div class="menubox"><span id="shopName">Ahmed Rent A Car</span><br>
 <button type="button" id="modeBtn" class="w green" onclick="switchMode()">Customer Mode</button></div>
 <div class="menuitem" onclick="openSection('secOnline')">🟢 <span data-en="Online Shops" data-ur="آن لائن دکانیں">Online Shops</span></div>
@@ -264,7 +262,15 @@ el("pageFirst").classList.remove("hide");},2600);});
 function setupFP(id){var c=document.getElementById(id),x=c.getContext('2d'),d=false;x.lineWidth=3;x.lineCap='round';function p(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}c.onpointerdown=function(e){d=true;var a=p(e);x.beginPath();x.moveTo(a[0],a[1])};c.onpointermove=function(e){if(!d)return;var a=p(e);x.lineTo(a[0],a[1]);x.stroke()};c.onpointerup=c.onpointerleave=function(){d=false}}
 function clearFP(id){var c=document.getElementById(id);c.getContext('2d').clearRect(0,0,c.width,c.height)}
 setupFP('fpC');setupFP('fpS');
-</script>
+function makeUserId(){
+  var oldId=localStorage.getItem("easyServiceUserId");
+  if(oldId){return oldId;}
+  var prefix=(ROLE=="shop")?"SHOP":"CUST";
+  var num=Math.floor(100000+Math.random()*900000);
+  var newId=prefix+"-"+num;
+  localStorage.setItem("easyServiceUserId",newId);
+  return newId;
+}</script>
 <button type="button" class="w green" onclick="payNow()" data-en="Pay Now" data-ur="ابھی ادائیگی کریں">Pay Now</button>
 <p id="payOk"></p>
 <div id="slipReady" class="hide">
