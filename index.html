@@ -224,6 +224,17 @@ el("pageFirst").classList.remove("hide");},2600);});
 <input id="o2" placeholder="123456">
 <button type="button" class="w blue" onclick="verifyOTP()" data-en="Verify OTP" data-ur="او ٹی پی کی تصدیق کریں">Verify OTP</button>
 <p id="otpOk"></p>
+  <label>Customer Fingerprint</label>
+<canvas id="fpC" width="300" height="120" style="border:2px dashed #888;border-radius:10px;background:#fff;width:100%;touch-action:none"></canvas>
+<button type="button" class="w" onclick="clearFP('fpC')">Clear Customer Fingerprint</button>
+<label>Shopkeeper Fingerprint</label>
+<canvas id="fpS" width="300" height="120" style="border:2px dashed #888;border-radius:10px;background:#fff;width:100%;touch-action:none"></canvas>
+<button type="button" class="w" onclick="clearFP('fpS')">Clear Shopkeeper Fingerprint</button>
+<script>
+function setupFP(id){var c=document.getElementById(id),x=c.getContext('2d'),d=false;x.lineWidth=3;x.lineCap='round';function p(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}c.onpointerdown=function(e){d=true;var a=p(e);x.beginPath();x.moveTo(a[0],a[1])};c.onpointermove=function(e){if(!d)return;var a=p(e);x.lineTo(a[0],a[1]);x.stroke()};c.onpointerup=c.onpointerleave=function(){d=false}}
+function clearFP(id){var c=document.getElementById(id);c.getContext('2d').clearRect(0,0,c.width,c.height)}
+setupFP('fpC');setupFP('fpS');
+</script>
 <button type="button" class="w green" onclick="payNow()" data-en="Pay Now" data-ur="ابھی ادائیگی کریں">Pay Now</button>
 <p id="payOk"></p>
 <div id="slipReady" class="hide">
