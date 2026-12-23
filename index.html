@@ -71,7 +71,7 @@ function calcFinal(){if(!el("fDays"))return{total:0,advance:0,remaining:0};
 var d=+el("fDays").value||0,p=+el("fPerDay").value||0,a=+el("fAdv").value||0,t=p?d/(1/p):0,r=Math.max(0,t-a);
 el("calcBox").innerHTML=(LANG=="ur"?"کل کرایہ: ":"Total Rent: ")+"Rs. "+t+"<br>"+(LANG=="ur"?"ایڈوانس: ":"Advance: ")+"Rs. "+a+"<br><b>"+(LANG=="ur"?"باقی رقم: ":"Remaining Amount: ")+"Rs. "+r+"</b>";
 return{total:t,advance:a,remaining:r};}
-var CARIMG={"Honda Civic":"https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800","Honda City":"Toyota corolla.jpg","Toyota Corolla":"Toyota corolla.jpg","Toyota Fortuner":"Toyota fortuner.jpg","Suzuki Alto":"Suzuki alto.jpg","Suzuki Cultus":"Suzuki cultus.jpg","Kia Sportage":"honda civic.jpg"};
+var CARIMG={"Honda Civic":"honda civic.jpg","Honda City":"honda city.jpg","Toyota Corolla":"Toyota corolla.jpg","Toyota Fortuner":"Toyota fortuner.jpg","Suzuki Alto":"Suzuki alto.jpg","Suzuki Cultus":"Suzuki cultus.jpg","Kia Sportage":"kia sportage.jpg"};
 function carChanged(){var c=el("fCar").value;el("carPreview").src=CARIMG[c]||CARIMG["Honda Civic"];el("carPreviewName").innerText=c;}
 function verifyOTP(){if(el("o1").value&&el("o2").value){otpDone=true;el("otpOk").innerText=LANG=="ur"?"او ٹی پی کی تصدیق ہو گئی ہے":"The OTP has been verified";checkSlip()}else msg("Please enter both OTP codes","براہ کرم دونوں او ٹی پی درج کریں");}
 function payNow(){if(!otpDone){msg("Please verify the OTP first","براہ کرم پہلے او ٹی پی کی تصدیق کریں");return}payDone=true;el("payOk").innerText=LANG=="ur"?"ادائیگی کامیاب ہو گئی ہے":"The payment has been successful";checkSlip();}
@@ -269,7 +269,7 @@ el("pageFirst").classList.remove("hide");},2600);});
 <button type="button" class="back" onclick="goBack()">⬅️ <span data-en="Back" data-ur="واپس">Back</span></button>
 <h2>📍 <span data-en="Live Location" data-ur="لائیو مقام">Live Location</span></h2>
 <div class="card"><b>Honda Civic</b><br>Ahmed Rent A Car
-<button type="button" class="w blue" onclick="showLoc('Ahmed Rent A Car','Honda Civic','https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800')" data-en="See Location" data-ur="مقام دیکھیں">See Location</button></div>
+<button type="button" class="w blue" onclick="showLoc('Ahmed Rent A Car','Honda Civic','honda civic.jpg')" data-en="See Location" data-ur="مقام دیکھیں">See Location</button></div>
 <div class="card"><b>Toyota Corolla</b><br>Ali Motors
 <button type="button" class="w blue" onclick="showLoc('Ali Motors','Toyota Corolla','https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800')" data-en="See Location" data-ur="مقام دیکھیں">See Location</button></div>
 <div class="card"><b>Suzuki Alto</b><br>Bilal Rent A Car
