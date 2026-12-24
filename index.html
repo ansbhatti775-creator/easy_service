@@ -21,7 +21,7 @@ body{margin:0;font-family:sans-serif;padding:0;background:linear-gradient(160deg
 .back{background:linear-gradient(90deg,#0B5ED7,#16a34a);color:#fff;border:none;border-radius:14px;padding:11px 18px;font-weight:900;margin-bottom:12px}
 input,select{width:100%;padding:13px;margin:6px 0;border-radius:14px;border:2px solid #bae6fd;font-size:16px;background:#f0fdf4}
 label{font-size:14px;color:#065f46;font-weight:900;display:block;margin-top:10px}
-.card{border:2px solid #a7f3d0;border-radius:20px;padding:15px;margin:12px 0;background:linear-gradient(160deg,#eff6ff,#ecfdf5);line-height:1.9;font-size:15px;box-shadow:0 10px 24px #0b5ed722}
+  .card{border:2px solid #a7f3d0;border-radius:20px;padding:15px;margin:12px 0;background:linear-gradient(160deg,#eff6ff,#ecfdf5);line-height:1.9;font-size:15px;box-shadow:0 10px 24px #0b5ed722}
 .card img{width:100%;height:170px;object-fit:cover;border-radius:16px;border:2px solid #38bdf8}
 .badge{background:#dcfce7;color:#166534;padding:4px 11px;border-radius:20px;font-size:12px;font-weight:900;border:1px solid #22c55e}
 .menuitem{padding:16px 18px;border-bottom:1px solid #164e63;cursor:pointer;font-weight:700}
@@ -106,16 +106,40 @@ function audioCall(){msg("Calling "+el("chatName").innerText+"..."," "+el("chatN
 addNotif("Audio call to "+el("chatName").innerText," "+el("chatName").innerText+" کو آڈیو کال کی گئی");}
 function videoCall(){msg("Video calling "+el("chatName").innerText+"..."," "+el("chatName").innerText+" کو ویڈیو کال کی جا رہی ہے۔۔۔");
 addNotif("Video call to "+el("chatName").innerText," "+el("chatName").innerText+" کو ویڈیو کال کی گئی");}
-function getLoc(){if(!navigator.geolocation){msg("Location is not available","مقام دستیاب نہیں ہے");return}
+  function getLoc(){if(!navigator.geolocation){msg("Location is not available","مقام دستیاب نہیں ہے");return}
 navigator.geolocation.getCurrentPosition(function(p){el("locText").innerText=(LANG=="ur"?"مقام شامل ہو گیا ہے: ":"Location has been added: ")+p.coords.latitude+", "+p.coords.longitude;
 addNotif("Your location has been added","آپ کا مقام شامل ہو گیا ہے");},function(){msg("Please turn on your location","براہ کرم اپنا مقام جاری کریں")});}
 function calcFinal(){if(!el("fDays"))return{total:0,advance:0,remaining:0};
 var d=+el("fDays").value||0,p=+el("fPerDay").value||0,a=+el("fAdv").value||0,t=p?d/(1/p):0,r=Math.max(0,t-a);
 el("calcBox").innerHTML=(LANG=="ur"?"کل کرایہ: ":"Total Rent: ")+"Rs. "+t+"<br>"+(LANG=="ur"?"ایڈوانس: ":"Advance: ")+"Rs. "+a+"<br><b>"+(LANG=="ur"?"باقی رقم: ":"Remaining Amount: ")+"Rs. "+r+"</b>";
 return{total:t,advance:a,remaining:r};}
-var CARIMG={"Honda Civic":"Honda civic.jpg","Honda City":"Honda city.jpg","Honda Accord":"Honda accord.jpg","Honda BR-V":"Honda br-v.jpg","Honda HR-V":"Honda hr-v.jpg","Honda CR-V":"Honda cr-v.jpg","Toyota Corolla":"Toyota corolla.jpg","Toyota Yaris":"Toyota yaris.jpg","Toyota Camry":"Toyota camry.jpg","Toyota Fortuner":"Toyota fortuner.jpg","Toyota Revo":"Toyota revo.jpg","Toyota Land Cruiser":"Toyota land cruiser.jpg","Toyota Prado":"Toyota prado.jpg","Toyota Hiace":"Toyota hiace.jpg","Suzuki Alto":"Suzuki alto.jpg","Suzuki Cultus":"Suzuki cultus.jpg","Suzuki Wagon R":"Suzuki wagon r.jpg","Suzuki Swift":"Suzuki swift.jpg","Suzuki Mehran":"Suzuki mehran.jpg","Suzuki Bolan":"Suzuki bolan.jpg","Suzuki Every":"Suzuki every.jpg","Kia Picanto":"Kia picanto.jpg","Kia Sportage":"Kia sportage.jpg"};
-function carChanged(){var c=el("fCar").value;el("carPreview").src=CARIMG[c]||CARIMG["Honda Civic"];el("carPreviewName").innerText=c;}
-function previewSelfie(i){if(i.files&&i.files[0]){var r=new FileReader();r.onload=function(e){el("selfiePreview").src=e.target.result;el("selfiePreview").classList.remove("hide")};r.readAsDataURL(i.files[0]);
+var CARIMG={
+"Honda Civic":"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800",
+"Honda City":"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800",
+"Honda Accord":"https://images.unsplash.com/photo-1550355291-bbee04a92027?w=800",
+"Honda BR-V":"https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800",
+"Honda HR-V":"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800",
+"Honda CR-V":"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800",
+"Toyota Corolla":"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800",
+"Toyota Yaris":"https://images.unsplash.com/photo-1542362567-b07e54358753?w=800",
+"Toyota Camry":"https://images.unsplash.com/photo-1626668893632-6f3d4466d22f?w=800",
+"Toyota Fortuner":"https://images.unsplash.com/photo-1568844293986-8d0400bd4745?w=800",
+"Toyota Revo":"https://images.unsplash.com/photo-1559416523-140ddc3d238c?w=800",
+"Toyota Land Cruiser":"https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?w=800",
+"Toyota Prado":"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800",
+"Toyota Hiace":"https://images.unsplash.com/photo-1464219789935-c2d9d9aba644?w=800",
+"Suzuki Alto":"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800",
+"Suzuki Cultus":"https://images.unsplash.com/photo-1471479917193-f00955256257?w=800",
+"Suzuki Wagon R":"https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=800",
+"Suzuki Swift":"https://images.unsplash.com/photo-1542362567-b07e54358753?w=800",
+"Suzuki Mehran":"https://images.unsplash.com/photo-1471479917193-f00955256257?w=800",
+"Suzuki Bolan":"https://images.unsplash.com/photo-1464219789935-c2d9d9aba644?w=800",
+"Suzuki Every":"https://images.unsplash.com/photo-1527786356703-4b100091cd2c?w=800",
+"Kia Picanto":"https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=800",
+"Kia Sportage":"https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800"
+};
+function carChanged(){var c=el("fCar").value;var img=el("carPreview");img.onerror=function(){img.onerror=null;img.src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800"};img.src=CARIMG[c]||CARIMG["Honda Civic"];el("carPreviewName").innerText=c;}
+  function previewSelfie(i){if(i.files&&i.files[0]){var r=new FileReader();r.onload=function(e){el("selfiePreview").src=e.target.result;el("selfiePreview").classList.remove("hide")};r.readAsDataURL(i.files[0]);
 addNotif("Customer selfie has been added","گاہک کی سیلفی شامل ہو گئی ہے");}}
 function previewCarVideo(i){if(i.files&&i.files[0]){el("carVideoPreview").src=URL.createObjectURL(i.files[0]);el("carVideoPreview").classList.remove("hide");
 addNotif("Car video has been added","گاڑی کی ویڈیو شامل ہو گئی ہے");}}
@@ -152,226 +176,152 @@ el("pageFirst").classList.remove("hide");},2600);});
 <div class="logo" style="color:#fff"><span style="color:#38bdf8">Easy</span> <b style="color:#4ade80">Service</b></div>
 <div class="sub" style="color:#bae6fd">RENT A CAR</div><div class="hero" style="height:330px"></div>
 <div class="greet"><span id="greetText">Assalam-o-Alaikum</span><br><small id="greetSub">Have a Nice Day</small></div></div>
-<div id="pageFirst" class="box hide">
+<div id="pageFirst" class="hide"><div class="box">
+<div class="logo"><span>Easy</span> <b>Service</b></div><div class="sub">RENT A CAR</div><div class="hero"></div>
+<h2 class="center">Assalam-o-Alaikum</h2>
+<div class="row"><button class="btn blue" onclick="setLang('en')">English</button><button class="btn green" onclick="setLang('ur')">اردو</button></div>
+<div id="roleBox" class="hide"><h3 class="center" data-en="Who are you?" data-ur="آپ کون ہیں؟">Who are you?</h3>
+<div class="row"><button class="btn blue" data-en="Shopkeeper" data-ur="دکاندار" onclick="showProfile('shop')">Shopkeeper</button><button class="btn green" data-en="Customer" data-ur="گاہک" onclick="showProfile('cust')">Customer</button></div></div>
+<div id="shopProfile" class="hide"><h3 data-en="Shopkeeper Profile" data-ur="دکاندار کی پروفائل">Shopkeeper Profile</h3>
+<label data-en="Shop Name" data-ur="دکان کا نام">Shop Name</label><input value="Ahmed Rent A Car">
+<label data-en="Owner Name" data-ur="مالک کا نام">Owner Name</label><input value="Ahmed Ali">
+<label data-en="Shop Address" data-ur="دکان کا پتہ">Shop Address</label><input value="Lahore">
+<label data-en="Phone Number" data-ur="فون نمبر">Phone Number</label><input value="0300-1234567">
+<label data-en="CNIC" data-ur="شناختی کارڈ">CNIC</label><input value="35202-1234567-1">
+<button class="w blue" data-en="Save and Enter" data-ur="محفوظ کریں اور داخل ہوں" onclick="doneProfile()">Save and Enter</button></div>
+<div id="custProfile" class="hide"><h3 data-en="Customer Profile" data-ur="گاہک کی پروفائل">Customer Profile</h3>
+<label data-en="Customer Name" data-ur="گاہک کا نام">Customer Name</label><input value="Ali Raza">
+<label data-en="Address" data-ur="پتہ">Address</label><input value="Lahore">
+<label data-en="Phone Number" data-ur="فون نمبر">Phone Number</label><input value="0321-7654321">
+<label data-en="CNIC" data-ur="شناختی کارڈ">CNIC</label><input value="35202-7654321-3">
+<button class="w green" data-en="Save and Enter" data-ur="محفوظ کریں اور داخل ہوں" onclick="doneProfile()">Save and Enter</button></div>
+</div></div>
+<div id="pageMain" class="hide"><div class="box">
 <div class="logo"><span>Easy</span> <b>Service</b></div><div class="sub">RENT A CAR</div><div class="hero"></div>
 <div class="greet"><span id="greetText2">Assalam-o-Alaikum</span><br><small id="greetSub2">Have a Nice Day</small></div>
-<h3 class="center" data-en="Choose Your Language" data-ur="اپنی زبان منتخب کریں">Choose Your Language</h3>
-<div class="row" style="direction:ltr"><button type="button" class="btn blue" onclick="setLang('en')">English</button>
-<button type="button" class="btn green" onclick="setLang('ur')">اردو</button></div>
-<div id="roleBox" class="hide">
-<h3 class="center" data-en="Who Are You?" data-ur="آپ کون ہیں؟">Who Are You?</h3>
-<div class="row"><button type="button" class="btn green" onclick="showProfile('shop')" data-en="Shopkeeper" data-ur="دکاندار">Shopkeeper</button>
-<button type="button" class="btn blue" onclick="showProfile('cust')" data-en="Customer" data-ur="گاہک">Customer</button></div>
-<div id="shopProfile" class="hide"><h3 data-en="Shopkeeper Profile" data-ur="دکاندار کی پروفائل">Shopkeeper Profile</h3>
-<label data-en="Phone Number" data-ur="فون نمبر">Phone Number</label><input value="+92">
-<button type="button" class="w blue" onclick="sendOTPMsg()" data-en="Send OTP" data-ur="او ٹی پی بھیجیں">Send OTP</button>
-<label data-en="Enter OTP" data-ur="او ٹی پی درج کریں">Enter OTP</label><input placeholder="123456">
-<label data-en="CNIC Number" data-ur="شناختی کارڈ نمبر">CNIC Number</label><input placeholder="35202-1234567-1">
-<label data-en="Your Name" data-ur="آپ کا نام">Your Name</label><input>
-<label data-en="Shop Name" data-ur="دکان کا نام">Shop Name</label><input placeholder="Ahmed Rent A Car">
-<button type="button" class="w green" onclick="getLoc()" data-en="Add Location" data-ur="مقام شامل کریں">Add Location</button><p id="locText"></p>
-<label data-en="Shop Picture or Selfie" data-ur="دکان کی تصویر یا سیلفی">Shop Picture or Selfie</label><input type="file" accept="image/png,image/jpeg">
-<button type="button" class="w green" onclick="doneProfile()" data-en="Complete Profile" data-ur="پروفائل مکمل کریں">Complete Profile</button></div>
-<div id="custProfile" class="hide"><h3 data-en="Customer Profile" data-ur="گاہک کی پروفائل">Customer Profile</h3>
-<label data-en="Phone Number" data-ur="فون نمبر">Phone Number</label><input value="+92">
-<button type="button" class="w blue" onclick="sendOTPMsg()" data-en="Send OTP" data-ur="او ٹی پی بھیجیں">Send OTP</button>
-<label data-en="Enter OTP" data-ur="او ٹی پی درج کریں">Enter OTP</label><input placeholder="123456">
-<label data-en="CNIC Number" data-ur="شناختی کارڈ نمبر">CNIC Number</label><input placeholder="35202-1234567-1">
-<label data-en="Your Name" data-ur="آپ کا نام">Your Name</label><input>
-<button type="button" class="w green" onclick="getLoc()" data-en="Add Location" data-ur="مقام شامل کریں">Add Location</button>
-<label data-en="Your Selfie" data-ur="آپ کی سیلفی">Your Selfie</label><input type="file" accept="image/png,image/jpeg">
-<button type="button" class="w green" onclick="doneProfile()" data-en="Complete Profile" data-ur="پروفائل مکمل کریں">Complete Profile</button></div>
+<div class="card center"><span class="badge">Ahmed Rent A Car</span><h3 id="shopName">Ahmed Rent A Car</h3><p id="modeLabel">Shopkeeper Mode</p><p id="profileUserId" style="font-weight:900;color:#0B5ED7"></p><button class="w green" id="modeBtn" onclick="switchMode()">Switch to Customer</button></div>
 </div></div>
-<div id="pageMain" class="hide">
-<div style="max-width:430px;margin:0 auto;background:linear-gradient(180deg,#082f2e,#0b3d91);border-radius:0 0 26px 26px;overflow:hidden;position:relative;box-shadow:0 20px 50px #0009;padding-bottom:100px">
-<div style="padding:14px;display:flex;align-items:center;gap:13px;direction:ltr">
-<button type="button" onclick="openMenu()" style="background:#16a34a;border:none;color:#fff;width:46px;height:46px;border-radius:14px;font-size:27px">☰</button>
-<b style="font-size:23px">Easy <span style="color:#4ade80">Service</span></b>
-<button type="button" onclick="openNotifs()" style="margin-left:auto;position:relative;background:linear-gradient(90deg,#0B5ED7,#16a34a);border:2px solid #4ade80;color:#fff;width:48px;height:48px;border-radius:50%;font-size:21px">🔔
-<span id="bellBadge" style="display:none;position:absolute;top:-4px;right:-4px;background:#dc2626;color:#fff;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:900;align-items:center;justify-content:center;border:2px solid #fff">0</span></button></div>
-<div class="hero" style="margin:0 12px;height:190px"></div>
-<div id="bottomBar">
-<button type="button" class="navbtn" data-sec="secOnline" onclick="openSection('secOnline')"><span class="ic">🟢</span><span data-en="Online" data-ur="آن لائن">Online</span></button>
-<button type="button" class="navbtn" data-sec="secVerify" onclick="openSection('secVerify')"><span class="ic">✅</span><span data-en="Verification" data-ur="تصدیق">Verification</span></button>
-<button type="button" class="navbtn" data-sec="secAddCars" onclick="openSection('secAddCars')"><span class="ic">🚗</span><span data-en="Car Ads" data-ur="گاڑی کے اشتہار">Car Ads</span></button>
-<button type="button" class="navbtn" data-sec="secLocation" onclick="openSection('secLocation')"><span class="ic">📍</span><span data-en="Location" data-ur="مقام">Location</span></button>
-<button type="button" class="navbtn" data-sec="chat" onclick="openMessenger()"><span class="ic">💬</span><span data-en="Chat" data-ur="چیٹ">Chat</span></button></div>
-<div id="sideMenu" style="display:none;position:fixed;top:0;left:0;width:min(430px,100%);height:100dvh;background:linear-gradient(180deg,#02181f,#063b2e,#0b3d91);color:#fff;z-index:9999;overflow-y:auto;padding-bottom:110px">
-<div style="background:linear-gradient(90deg,#065f46,#0B5ED7);padding:13px;display:flex;gap:10px;align-items:center">
-<button type="button" onclick="closeAll()" style="background:#fff;border:none;width:38px;height:38px;border-radius:50%;flex:none">⬅️</button>
-<b style="font-size:20px">Easy <span style="color:#4ade80">Service</span></b></div>
-<div style="background:linear-gradient(160deg,#064e3b,#0b8a5f);border:2px solid gold;border-radius:16px;padding:14px;text-align:center;color:#fff;margin:12px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25);position:relative">
-<button type="button" id="azanBtn" onclick="toggleAzan()" style="position:absolute;top:10px;right:10px;background:#fff;border:none;width:42px;height:42px;border-radius:50%;font-size:20px">🔊</button>
-<div style="font-size:30px">🕌</div><b data-en="Prayer is the key to success" data-ur="نماز کامیابی کی کنجی ہے" style="color:gold;font-size:17px">Prayer is the key to success</b><br><span data-en="Prayer Times" data-ur="نماز کے اوقات" style="font-size:13px">Prayer Times</span>
-<div style="background:rgba(255,255,255,.14);border-radius:10px;padding:8px 12px;margin-top:10px;text-align:left;line-height:1.9">
-<span data-en="Fajr" data-ur="فجر">Fajr</span> <b style="float:right">5:30</b><br>
-<span data-en="Dhuhr" data-ur="ظہر">Dhuhr</span> <b style="float:right">12:15</b><br>
-<span data-en="Asr" data-ur="عصر">Asr</span> <b style="float:right">3:45</b><br>
-<span data-en="Maghrib" data-ur="مغرب">Maghrib</span> <b style="float:right">6:30</b><br>
-<span data-en="Isha" data-ur="عشاء">Isha</span> <b style="float:right">8:00</b></div></div>
-<div class="menubox"><span id="shopName">Ahmed Rent A Car</span><br>
-<div id="modeLabel" style="color:gold;font-weight:bold;font-size:15px">Shopkeeper Mode</div>
-<div id="profileUserId" style="color:#fff;font-weight:bold;font-size:14px;margin:6px 0">ID: </div>
-<button type="button" id="modeBtn" class="w green" onclick="switchMode()">Switch to Customer</button></div>
-<div class="menuitem" onclick="closeAll();msg('Profile','پروفائل')">👤 <span data-en="Profile" data-ur="پروفائل">Profile</span></div>
-<div class="menuitem" onclick="openNotifs()">🔔 <span data-en="Notifications" data-ur="اطلاعات">Notifications</span></div>
-<div class="menuitem" onclick="closeAll();msg('Statement','اسٹیٹمنٹ')">🧾 <span data-en="Statement" data-ur="اسٹیٹمنٹ">Statement</span></div>
-<div class="menuitem" onclick="openSection('secOnline')">🟢 <span data-en="Online Shops" data-ur="آن لائن دکانیں">Online Shops</span></div>
-<div class="menuitem" onclick="openSection('secVerify')">✅ <span data-en="Verification" data-ur="تصدیق">Verification</span></div>
-<div class="menuitem" onclick="openSection('secAddCars')">🚗 <span data-en="Car Ads" data-ur="گاڑی کے اشتہار">Car Ads</span></div>
-<div class="menuitem" onclick="openSection('secLocation')">📍 <span data-en="Live Location" data-ur="لائیو مقام">Live Location</span></div>
-<div class="menuitem" onclick="openMessenger()">💬 <span data-en="Chat" data-ur="چیٹ">Chat</span></div>
+<div id="secOnline" class="hide"><div class="topbar"><button class="backbtn" onclick="goBack()">←</button><h2>🚕 <span data-en="Online" data-ur="آن لائن">Online</span></h2><div style="width:46px"></div></div>
+<div class="hero"></div><div class="greet"><span id="greetText2">Assalam-o-Alaikum</span><br><small id="greetSub2">Have a Nice Day</small></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800"><h3>Honda Civic 2022</h3><p>Ahmed Rent A Car • Lahore</p><p><b>Rs. 8,000</b> / day</p><span class="badge">● Online</span>
+<button class="w blue" data-en="Message Shopkeeper" data-ur="دکاندار کو پیغام بھیجیں" onclick="openChat('Ahmed Rent A Car')">Message Shopkeeper</button>
+<button class="w green" data-en="Audio Call" data-ur="آڈیو کال" onclick="audioCall()">Audio Call</button>
+<button class="w green" data-en="Video Call" data-ur="ویڈیو کال" onclick="videoCall()">Video Call</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800"><h3>Toyota Corolla 2021</h3><p>City Rent A Car • Lahore</p><p><b>Rs. 6,500</b> / day</p><span class="badge">● Online</span>
+<button class="w blue" data-en="Message Shopkeeper" data-ur="دکاندار کو پیغام بھیجیں" onclick="openChat('City Rent A Car')">Message Shopkeeper</button>
+<button class="w green" data-en="Audio Call" data-ur="آڈیو کال" onclick="audioCall()">Audio Call</button>
+<button class="w green" data-en="Video Call" data-ur="ویڈیو کال" onclick="videoCall()">Video Call</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"><h3>Suzuki Alto 2023</h3><p>Al Madina Rent A Car • Lahore</p><p><b>Rs. 3,500</b> / day</p><span class="badge">● Online</span>
+<button class="w blue" data-en="Message Shopkeeper" data-ur="دکاندار کو پیغام بھیجیں" onclick="openChat('Al Madina Rent A Car')">Message Shopkeeper</button>
+<button class="w green" data-en="Audio Call" data-ur="آڈیو کال" onclick="audioCall()">Audio Call</button>
+<button class="w green" data-en="Video Call" data-ur="ویڈیو کال" onclick="videoCall()">Video Call</button></div>
 </div>
-<div id="notifBox" class="fullpage">
-<button type="button" class="back" onclick="closeAll()">⬅️ <span data-en="Back" data-ur="واپس">Back</span></button>
-<h3>🔔 <span data-en="Notifications" data-ur="اطلاعات">Notifications</span></h3>
+<div id="secVerify" class="hide"><div class="topbar"><button class="backbtn" onclick="goBack()">←</button><h2>🧾 <span data-en="Verification Paper" data-ur="تصدیقی پرچی">Verification Paper</span></h2><div style="width:46px"></div></div>
+<div class="hero"></div><div class="card"><span class="badge" data-en="Secure Verification" data-ur="محفوظ تصدیق">Secure Verification</span><h3 id="verifyUserId" style="color:#0B5ED7"></h3>
+<div id="verifyNotice" class="hide" style="background:#fee2e2;color:#b91c1c;padding:12px;border-radius:14px;font-weight:800" data-en="Not Allowed. Only Shopkeeper can use Verification Paper." data-ur="اجازت نہیں ہے۔ تصدیقی پرچی صرف دکاندار استعمال کر سکتا ہے۔">Not Allowed. Only Shopkeeper can use Verification Paper.</div>
+<label data-en="Shopkeeper ID" data-ur="دکاندار کی آئی ڈی">Shopkeeper ID</label><input id="vShopId">
+<label data-en="Customer ID" data-ur="گاہک کی آئی ڈی">Customer ID</label><input id="vCustId" placeholder="ES-CUST-0001">
+<label data-en="Shopkeeper OTP" data-ur="دکاندار کا او ٹی پی">Shopkeeper OTP</label><input id="o1">
+<label data-en="Customer OTP" data-ur="گاہک کا او ٹی پی">Customer OTP</label><input id="o2">
+<div class="row"><button class="btn blue" data-en="Send OTP" data-ur="او ٹی پی بھیجیں" onclick="sendOTPMsg()">Send OTP</button><button class="btn green" data-en="Verify OTP" data-ur="او ٹی پی کی تصدیق کریں" onclick="verifyOTP()">Verify OTP</button></div>
+<p id="otpOk" style="color:green;font-weight:800"></p>
+<label data-en="Shop Name" data-ur="دکان کا نام">Shop Name</label><input id="fShop" value="Ahmed Rent A Car">
+<label data-en="Customer Name" data-ur="گاہک کا نام">Customer Name</label><input id="fCust" value="Ali Raza">
+<label data-en="Car Model" data-ur="گاڑی کا ماڈل">Car Model</label><select id="fCar" onchange="carChanged()">
+<option>Honda Civic</option><option>Honda City</option><option>Honda Accord</option><option>Honda BR-V</option><option>Honda HR-V</option><option>Honda CR-V</option>
+<option>Toyota Corolla</option><option>Toyota Yaris</option><option>Toyota Camry</option><option>Toyota Fortuner</option><option>Toyota Revo</option><option>Toyota Land Cruiser</option><option>Toyota Prado</option><option>Toyota Hiace</option>
+<option>Suzuki Alto</option><option>Suzuki Cultus</option><option>Suzuki Wagon R</option><option>Suzuki Swift</option><option>Suzuki Mehran</option><option>Suzuki Bolan</option><option>Suzuki Every</option>
+<option>Kia Picanto</option><option>Kia Sportage</option></select>
+<img id="carPreview" class="carprev"><h3 id="carPreviewName" class="center"></h3>
+<label data-en="Car Number" data-ur="گاڑی کا نمبر">Car Number</label><input id="fCarNo" value="LEA-123">
+<label data-en="Customer Selfie" data-ur="گاہک کی سیلفی">Customer Selfie</label><input type="file" accept="image/*" onchange="previewSelfie(this)"><img id="selfiePreview" class="carprev hide">
+<label data-en="Car Video" data-ur="گاڑی کی ویڈیو">Car Video</label><input type="file" accept="video/*" onchange="previewCarVideo(this)"><video id="carVideoPreview" controls class="hide" style="width:100%;border-radius:16px;margin:8px 0"></video>
+<label data-en="Number of Days" data-ur="دنوں کی تعداد">Number of Days</label><input id="fDays" type="number" value="3" oninput="calcFinal()">
+<label data-en="Rent Per Day" data-ur="روزانہ کا کرایہ">Rent Per Day</label><input id="fPerDay" type="number" value="8000" oninput="calcFinal()">
+<label data-en="Advance Amount" data-ur="ایڈوانس رقم">Advance Amount</label><input id="fAdv" type="number" value="10000" oninput="calcFinal()">
+<div id="calcBox" class="card"></div>
+<label data-en="Payment Bank" data-ur="ادائیگی کا بینک">Payment Bank</label><select id="fBank"><option>EasyPaisa</option><option>JazzCash</option><option>Meezan Bank</option><option>HBL</option><option>UBL</option><option>MCB</option></select>
+<button class="w green" data-en="Pay Now" data-ur="ابھی ادائیگی کریں" onclick="payNow()">Pay Now</button><p id="payOk" style="color:green;font-weight:800"></p>
+<div id="slipReady" class="hide"><button class="w blue" data-en="Create Slip" data-ur="پرچی بنائیں" onclick="showSlip()">Create Slip</button><button class="w green" data-en="Download Slip" data-ur="پرچی ڈاؤن لوڈ کریں" onclick="downloadSlip()">Download Slip</button></div>
+</div>
+<div id="finalLetter" class="card hide"><div id="watermark"></div>
+<div class="center"><div class="logo" style="font-size:30px"><span>Easy</span> <b>Service</b></div><div class="sub" style="font-size:12px">RENT A CAR</div>
+<h3 id="lhShopName">AHMED RENT A CAR</h3><p>Verification Paper</p></div>
+<img id="slipCarImg" class="carprev"><div id="letterBody"></div>
+<p><b>Sign:</b> _______________ &nbsp; <b>Stamp:</b> [ SEAL ]</p></div>
+</div>
+<div id="secAddCars" class="hide"><div class="topbar"><button class="backbtn" onclick="goBack()">←</button><h2>➕ <span data-en="Add Cars" data-ur="گاڑیاں شامل کریں">Add Cars</span></h2><div style="width:46px"></div></div>
+<div class="hero"></div>
+<div id="customerAdNotice" class="card hide center"><h3>🔒</h3><p data-en="Only Shopkeeper can post a car ad." data-ur="گاڑی کا اشتہار صرف دکاندار لگا سکتا ہے۔">Only Shopkeeper can post a car ad.</p></div>
+<div id="postAdForm" class="card"><h3 data-en="Post a Car Ad" data-ur="گاڑی کا اشتہار لگائیں">Post a Car Ad</h3>
+<label data-en="Car Model" data-ur="گاڑی کا ماڈل">Car Model</label><input value="Honda Civic 2022">
+<label data-en="Car Number" data-ur="گاڑی کا نمبر">Car Number</label><input value="LEA-123">
+<label data-en="Rent Per Day" data-ur="روزانہ کا کرایہ">Rent Per Day</label><input type="number" value="8000">
+<label data-en="Car Photo" data-ur="گاڑی کی تصویر">Car Photo</label><input type="file" accept="image/*">
+<label data-en="Car Video" data-ur="گاڑی کی ویڈیو">Car Video</label><input type="file" accept="video/*">
+<button class="w green" data-en="Post Ad" data-ur="اشتہار لگائیں" onclick="postAd()">Post Ad</button></div></div>
+<div id="secLocation" class="hide"><div class="topbar"><button class="backbtn" onclick="goBack()">←</button><h2>📍 <span data-en="Location" data-ur="مقام">Location</span></h2><div style="width:46px"></div></div>
+<div class="hero"></div><div class="card"><h3 data-en="My Location" data-ur="میرا مقام">My Location</h3><p id="locText">Lahore</p>
+<button class="w green" data-en="Add My Location" data-ur="میرا مقام شامل کریں" onclick="getLoc()">Add My Location</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800"><h3>Honda Civic 2022</h3><p>Ahmed Rent A Car</p><span class="badge">GPS Live</span>
+<button class="w blue" data-en="See Location" data-ur="مقام دیکھیں" onclick="showLoc('Ahmed Rent A Car','Honda Civic 2022','https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800')">See Location</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800"><h3>Toyota Corolla 2021</h3><p>City Rent A Car</p><span class="badge">GPS Live</span>
+<button class="w blue" data-en="See Location" data-ur="مقام دیکھیں" onclick="showLoc('City Rent A Car','Toyota Corolla 2021','https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800')">See Location</button></div>
+<div id="locDetail" class="card hide"></div></div>
+<div id="sideMenu" class="fullpage" style="display:none">
+<div class="topbar" style="color:#fff"><button class="backbtn" onclick="closeAll()">←</button><h2>☰ Easy Service</h2><button class="backbtn" id="azanBtn" onclick="toggleAzan()">🔊</button></div>
+<div class="menubox center"><b id="shopName2">Ahmed Rent A Car</b><br><span id="profileUserId2"></span></div>
+<div class="menuitem" onclick="closeAll();openSection('secOnline')">🚕 <span data-en="Online" data-ur="آن لائن">Online</span></div>
+<div class="menuitem" onclick="closeAll();openSection('secVerify')">🧾 <span data-en="Verification Paper" data-ur="تصدیقی پرچی">Verification Paper</span></div>
+<div class="menuitem" onclick="closeAll();openSection('secAddCars')">➕ <span data-en="Add Cars" data-ur="گاڑیاں شامل کریں">Add Cars</span></div>
+<div class="menuitem" onclick="closeAll();openSection('secLocation')">📍 <span data-en="Location" data-ur="مقام">Location</span></div>
+<div class="menuitem" onclick="openMessenger()">💬 <span data-en="Messenger" data-ur="میسنجر">Messenger</span></div>
+<div class="menuitem" onclick="openNotifs()">🔔 <span data-en="Notifications" data-ur="اطلاعات">Notifications</span></div>
+<div class="menuitem" onclick="switchMode()">🔄 <span data-en="Switch Mode" data-ur="موڈ بدلیں">Switch Mode</span></div>
+<div class="menuitem" onclick="setLang(LANG=='en'?'ur':'en')">🌐 English / اردو</div>
+<div class="menubox">Easy Service Rent A Car<br>Lahore, Pakistan<br>0300-1234567</div>
+</div>
+<div id="messengerBox" class="fullpage" style="display:none">
+<div class="topbar" style="color:#fff"><button class="backbtn" onclick="closeAll();openSection('secOnline')">←</button><h2>💬 Messenger</h2><div style="width:46px"></div></div>
+<div class="menuitem" onclick="openChat('Ahmed Rent A Car')">🟢 Ahmed Rent A Car<br><small>Honda Civic 2022</small></div>
+<div class="menuitem" onclick="openChat('City Rent A Car')">🟢 City Rent A Car<br><small>Toyota Corolla 2021</small></div>
+<div class="menuitem" onclick="openChat('Al Madina Rent A Car')">🟢 Al Madina Rent A Car<br><small>Suzuki Alto 2023</small></div>
+<div class="menuitem" onclick="openChat('Ali Raza')">🟢 Ali Raza<br><small>Customer</small></div>
+</div>
+<div id="chatBox" class="fullpage" style="display:none">
+<div class="topbar" style="color:#fff"><button class="backbtn" onclick="openMessenger()">←</button><h2 id="chatName">Ahmed Rent A Car</h2><div>
+<button class="backbtn" onclick="audioCall()">📞</button><button class="backbtn" onclick="videoCall()">🎥</button></div></div>
+<div id="chatMessages"><div style="background:rgba(255,255,255,.15);padding:11px;border-radius:15px;max-width:78%;margin:9px 0">Assalam-o-Alaikum, car is available.</div></div>
+<div style="display:flex;gap:6px;align-items:center;margin-top:12px">
+<label class="btn blue" style="padding:12px">📷<input type="file" accept="image/*" class="hide" onchange="sendPicture(this)"></label>
+<label class="btn blue" style="padding:12px">🎬<input type="file" accept="video/*" class="hide" onchange="sendVideo(this)"></label>
+<input id="msgInput" placeholder="Type message" style="flex:1;margin:0">
+<button class="btn green" style="padding:13px 16px" onclick="sendMsg()">➤</button></div>
+</div>
+<div id="notifBox" class="fullpage" style="display:none">
+<div class="topbar" style="color:#fff"><button class="backbtn" onclick="closeAll();openSection('secOnline')">←</button><h2>🔔 <span data-en="Notifications" data-ur="اطلاعات">Notifications</span></h2><div style="width:46px"></div></div>
 <div id="notifList"></div>
 </div>
-<div id="messengerBox" class="fullpage">
-<button type="button" class="back" onclick="closeAll()">⬅️ <span data-en="Back" data-ur="واپس">Back</span></button>
-<h3>💬 <span data-en="Chat" data-ur="چیٹ">Chat</span></h3>
-<div class="menuitem" onclick="openChat('Ahmed Rent A Car')">🟢 Ahmed Rent A Car</div>
-<div class="menuitem" onclick="openChat('Ali Motors')">🟢 Ali Motors</div>
-<div class="menuitem" onclick="openChat('Bilal Rent A Car')">🟢 Bilal Rent A Car</div>
-</div>
-<div id="chatBox" class="fullpage">
-<div style="display:flex;align-items:center;gap:8px">
-<button type="button" class="back" style="margin:0" onclick="openMessenger()">⬅️</button>
-<h3 id="chatName" style="flex:1;margin:0">Ahmed Rent A Car</h3>
-<button type="button" onclick="audioCall()" style="background:#16a34a;border:2px solid #4ade80;color:#fff;width:46px;height:46px;border-radius:50%;font-size:20px">📞</button>
-<button type="button" onclick="videoCall()" style="background:#0B5ED7;border:2px solid #38bdf8;color:#fff;width:46px;height:46px;border-radius:50%;font-size:20px">📹</button></div>
-<div id="chatMessages"></div>
-<input id="msgInput" placeholder="Type a message">
-<button type="button" class="w green" onclick="sendMsg()" data-en="Send" data-ur="بھیجیں">Send</button>
-<div class="row" style="margin-top:10px">
-<button type="button" class="btn blue" onclick="document.getElementById('picInput').click()">🖼️ <span data-en="Send Picture" data-ur="تصویر بھیجیں">Send Picture</span></button>
-<button type="button" class="btn green" onclick="document.getElementById('vidInput').click()">🎬 <span data-en="Send Video" data-ur="ویڈیو بھیجیں">Send Video</span></button></div>
-<input id="picInput" type="file" accept="image/png,image/jpeg" style="display:none" onchange="sendPicture(this)">
-<input id="vidInput" type="file" accept="video/mp4" style="display:none" onchange="sendVideo(this)">
-</div>
-<div id="secOnline" class="hide">
-<button type="button" class="back" onclick="goBack()">⬅️ <span data-en="Back" data-ur="واپس">Back</span></button>
-<h2>🟢 <span data-en="Online Shops" data-ur="آن لائن دکانیں">Online Shops</span></h2>
-<div class="card"><img src="Toyota fortuner.jpg"><br>
-<b>Ahmed Rent A Car</b> <span class="badge">🟢 Online</span><br>
-🚗 Honda Civic<br>💰 Rs. 8,000 / <span data-en="Day" data-ur="دن">Day</span><br>
-📍 Lahore<br>⭐⭐⭐⭐⭐
-<button type="button" class="w green" onclick="openChat('Ahmed Rent A Car')" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button></div>
-<div class="card"><img src="Honda civic.jpg"><br>
-<b>Ali Motors</b> <span class="badge">🟢 Online</span><br>
-🚗 Toyota Corolla<br>💰 Rs. 7,000 / <span data-en="Day" data-ur="دن">Day</span><br>
-📍 Lahore<br>⭐⭐⭐⭐
-<button type="button" class="w green" onclick="openChat('Ali Motors')" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button></div>
-<div class="card"><img src="Toyota corolla.jpg"><br>
-<b>Bilal Rent A Car</b> <span class="badge">🟢 Online</span><br>
-🚗 Suzuki Alto<br>💰 Rs. 4,500 / <span data-en="Day" data-ur="دن">Day</span><br>
-📍 Lahore<br>⭐⭐⭐⭐
-<button type="button" class="w green" onclick="openChat('Bilal Rent A Car')" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button></div>
-</div>
-<div id="secVerify" class="hide">
-<button type="button" class="back" onclick="goBack()">⬅️ <span data-en="Back" data-ur="واپس">Back</span></button>
-<h2>✅ <span data-en="Verification" data-ur="تصدیق">Verification</span></h2>
-<div id="verifyNotice" class="hide" style="background:#dc2626;color:#fff;font-weight:bold;padding:12px;border-radius:12px;text-align:center;margin:10px 0">Not Allowed. Only Shopkeeper can use Verification Paper.</div>
-<div id="verifyUserId" style="background:#16a34a;color:#fff;font-weight:bold;padding:10px;border-radius:12px;text-align:center;margin:10px 0">ID: </div>
-<label>Shopkeeper ID</label><input id="vShopId" placeholder="SHOP-123456">
-<label>Customer ID</label><input id="vCustId" placeholder="CUST-123456">
-<label data-en="Shop Name" data-ur="دکان کا نام">Shop Name</label>
-<input id="fShop" value="Ahmed Rent A Car">
-<label data-en="Customer Name" data-ur="گاہک کا نام">Customer Name</label>
-<input id="fCust" value="Ali Raza">
-<label data-en="Customer Selfie" data-ur="گاہک کی سیلفی">Customer Selfie</label>
-<input type="file" accept="image/png,image/jpeg" onchange="previewSelfie(this)">
-<img id="selfiePreview" class="hide" style="width:100%;height:200px;object-fit:cover;border-radius:16px;border:2px solid #22c55e;margin:8px 0">
-<label data-en="Car Model" data-ur="گاڑی کا ماڈل">Car Model</label>
-<select id="fCar" onchange="carChanged()">
-<option>Honda Civic</option><option>Honda City</option><option>Honda Accord</option><option>Honda BR-V</option><option>Honda HR-V</option><option>Honda CR-V</option>
-<option>Toyota Corolla</option><option>Toyota Yaris</option><option>Toyota Camry</option><option>Toyota Fortuner</option><option>Toyota Revo</option><option>Toyota Land Cruiser</option>
-<option>Toyota Prado</option><option>Toyota Hiace</option><option>Suzuki Alto</option><option>Suzuki Cultus</option><option>Suzuki Wagon R</option><option>Suzuki Swift</option>
-<option>Suzuki Mehran</option><option>Suzuki Bolan</option><option>Suzuki Every</option><option>Kia Picanto</option><option>Kia Sportage</option></select>
-<div class="card"><img id="carPreview"><br><b id="carPreviewName">Honda Civic</b></div>
-<label data-en="Car Video" data-ur="گاڑی کی ویڈیو">Car Video</label>
-<input type="file" accept="video/mp4,video/*" onchange="previewCarVideo(this)">
-<video id="carVideoPreview" class="hide" controls style="width:100%;border-radius:16px;border:2px solid #38bdf8;margin:8px 0"></video>
-<label data-en="Car Number" data-ur="گاڑی کا نمبر">Car Number</label><input id="fCarNo" value="LEA-123">
-<label data-en="Days" data-ur="دن">Days</label><input id="fDays" type="number" value="3" oninput="calcFinal()">
-<label data-en="Rent Per Day" data-ur="ایک دن کا کرایہ">Rent Per Day</label><input id="fPerDay" type="number" value="8000" oninput="calcFinal()">
-<label data-en="Advance" data-ur="ایڈوانس">Advance</label><input id="fAdv" type="number" value="10000" oninput="calcFinal()">
-<div class="card" id="calcBox"></div>
-<label data-en="Bank" data-ur="بینک">Bank</label>
-<select id="fBank"><option>ABHI Microfinance Bank</option><option>Al Baraka Bank</option><option>Allied Bank</option><option>Apna Microfinance Bank</option>
-<option>ASA Microfinance Bank</option><option>Askari Bank</option><option>Bank AL Habib</option><option>Bank Alfalah</option><option>Bank Makramah</option><option>Bank of China</option>
-<option>Bank of Khyber</option><option>Bank of Punjab</option><option>BankIslami</option><option>Citibank Pakistan</option><option>Deutsche Bank</option><option>Dubai Islamic Bank</option>
-<option>EasyPaisa</option><option>Faysal Bank</option><option>First Women Bank</option><option>Halan Microfinance Bank</option><option>Habib Metropolitan Bank</option><option>HBL</option>
-<option>HBL Microfinance Bank</option><option>ICBC Pakistan</option><option>JazzCash</option><option>JS Bank</option><option>Khushhali Bank</option><option>LOLC Microfinance Bank</option>
-<option>Mashreq Bank</option><option>MCB Bank</option><option>MCB Islamic Bank</option><option>Meezan Bank</option><option>Mobilink Microfinance Bank</option><option>National Bank of Pakistan</option>
-<option>NayaPay</option><option>NRSP Microfinance Bank</option><option>Punjab Provincial Cooperative Bank</option><option>Raqami Islamic Digital Bank</option><option>SadaPay</option><option>Samba Bank</option>
-<option>Sindh Bank</option><option>Sindh Microfinance Bank</option><option>Soneri Bank</option><option>Standard Chartered Bank</option><option>U Bank</option><option>UBL</option>
-<option>Zarai Taraqiati Bank</option></select>
-<label data-en="Shopkeeper OTP" data-ur="دکاندار کا او ٹی پی">Shopkeeper OTP</label><input id="o1" placeholder="123456">
-<label data-en="Customer OTP" data-ur="گاہک کا او ٹی پی">Customer OTP</label><input id="o2" placeholder="123456">
-<button type="button" class="w blue" onclick="verifyOTP()" data-en="Verify OTP" data-ur="او ٹی پی کی تصدیق کریں">Verify OTP</button>
-<p id="otpOk"></p>
-<label>Customer Fingerprint</label>
-<canvas id="fpC" width="300" height="120" style="border:2px dashed #888;border-radius:10px;background:#fff;width:100%;touch-action:none"></canvas>
-<button type="button" class="w" onclick="clearFP('fpC')">Clear Customer Fingerprint</button>
-<label>Shopkeeper Fingerprint</label>
-<canvas id="fpS" width="300" height="120" style="border:2px dashed #888;border-radius:10px;background:#fff;width:100%;touch-action:none"></canvas>
-<button type="button" class="w" onclick="clearFP('fpS')">Clear Shopkeeper Fingerprint</button>
-<script>
-function setupFP(id){var c=document.getElementById(id),x=c.getContext('2d'),d=false;x.lineWidth=3;x.lineCap='round';function p(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}c.onpointerdown=function(e){d=true;var a=p(e);x.beginPath();x.moveTo(a[0],a[1])};c.onpointermove=function(e){if(!d)return;var a=p(e);x.lineTo(a[0],a[1]);x.stroke()};c.onpointerup=c.onpointerleave=function(){d=false}}
-function clearFP(id){var c=document.getElementById(id);c.getContext('2d').clearRect(0,0,c.width,c.height)}
-setupFP('fpC');setupFP('fpS');
-function makeUserId(){var oldId=localStorage.getItem("easyServiceUserId");if(oldId){return oldId;}
-var prefix=(ROLE=="shop")?"SHOP":"CUST";var num=Math.floor(100000+Math.random()*900000);
-var newId=prefix+"-"+num;localStorage.setItem("easyServiceUserId",newId);return newId;}
-</script>
-<button type="button" class="w green" onclick="payNow()" data-en="Pay Now" data-ur="ابھی ادائیگی کریں">Pay Now</button>
-<p id="payOk"></p>
-<div id="slipReady" class="hide">
-<button type="button" class="w blue" onclick="showSlip()" data-en="Show Slip" data-ur="پرچی دیکھیں">Show Slip</button>
-<button type="button" class="w green" onclick="downloadSlip()" data-en="Download Slip" data-ur="پرچی ڈاؤن لوڈ کریں">Download Slip</button>
-</div>
-<div id="finalLetter" class="card hide">
-<div id="watermark"></div>
-<div class="logo"><span>Easy</span> <b>Service</b></div><div class="sub">RENT A CAR</div>
-<h3 class="center" id="lhShopName">AHMED RENT A CAR</h3>
-<img id="slipCarImg"><p id="letterBody"></p>
+<div id="callBox" class="fullpage hide" style="display:none;text-align:center">
+<div class="topbar" style="color:#fff"><div style="width:46px"></div><h2 id="callTitle">Audio Call</h2><div style="width:46px"></div></div>
+<div class="hero" style="height:300px;margin-top:20px"></div>
+<h2 id="callName">Ahmed Rent A Car</h2>
+<p id="callStatus">Calling...</p>
+<p id="callTimer" style="font-size:28px;font-weight:900">00:00</p>
+<div class="row" style="margin-top:30px">
+<button class="btn blue" onclick="msg('Microphone is on','مائیک جاری ہے')">🎤</button>
+<button class="btn blue" onclick="msg('Speaker is on','اسپیکر جاری ہے')">🔊</button>
+<button class="btn" style="background:#dc2626;color:#fff" onclick="endCall()">📞 End</button>
 </div>
 </div>
-<div id="secAddCars" class="hide">
-<button type="button" class="back" onclick="goBack()">⬅️ <span data-en="Back" data-ur="واپس">Back</span></button>
-<h2>🚗 <span data-en="Car Ads" data-ur="گاڑی کے اشتہار">Car Ads</span></h2>
-<div id="customerAdNotice" class="card hide"><b data-en="Only shopkeepers can post car ads" data-ur="صرف دکاندار گاڑی کا اشتہار لگا سکتے ہیں">Only shopkeepers can post car ads</b></div>
-<div id="postAdForm">
-<label data-en="Car Model" data-ur="گاڑی کا ماڈل">Car Model</label>
-<select><option>Honda Civic</option><option>Honda City</option><option>Honda Accord</option><option>Honda BR-V</option><option>Honda HR-V</option><option>Honda CR-V</option>
-<option>Toyota Corolla</option><option>Toyota Yaris</option><option>Toyota Camry</option><option>Toyota Fortuner</option><option>Toyota Revo</option><option>Toyota Land Cruiser</option>
-<option>Toyota Prado</option><option>Toyota Hiace</option><option>Suzuki Alto</option><option>Suzuki Cultus</option><option>Suzuki Wagon R</option><option>Suzuki Swift</option>
-<option>Suzuki Mehran</option><option>Suzuki Bolan</option><option>Suzuki Every</option><option>Kia Picanto</option><option>Kia Sportage</option></select>
-<label data-en="Rent Per Day" data-ur="ایک دن کا کرایہ">Rent Per Day</label><input type="number" value="8000">
-<label data-en="Out of City Rent Per Day" data-ur="شہر سے باہر کا ایک دن کا کرایہ">Out of City Rent Per Day</label><input id="outRent" type="number" value="12000">
-<label data-en="Shop Location" data-ur="دکان کی لوکیشن">Shop Location</label><input id="adLocation" type="text" placeholder="Area, City">
-<label data-en="Shopkeeper Mobile Number" data-ur="دکاندار کا موبائل نمبر">Shopkeeper Mobile Number</label><input id="adPhone" type="tel" placeholder="03xx-xxxxxxx">
-<label data-en="Car Picture" data-ur="گاڑی کی تصویر">Car Picture</label><input type="file" accept="image/png,image/jpeg">
-<button type="button" class="w green" onclick="postAd()" data-en="Post Ad" data-ur="اشتہار لگائیں">Post Ad</button>
+<div id="bottomNav" class="hide">
+<button onclick="openMenu()">☰<br><small data-en="Menu" data-ur="مینیو">Menu</small></button>
+<button onclick="openSection('secOnline')">🚕<br><small data-en="Online" data-ur="آن لائن">Online</small></button>
+<button onclick="openSection('secVerify')">🧾<br><small data-en="Verify" data-ur="تصدیق">Verify</small></button>
+<button onclick="openSection('secAddCars')">➕<br><small data-en="Add Cars" data-ur="گاڑیاں">Add Cars</small></button>
+<button onclick="openSection('secLocation')">📍<br><small data-en="Location" data-ur="مقام">Location</small></button>
+<button onclick="openMessenger()">💬<br><small data-en="Chat" data-ur="چیٹ">Chat</small></button>
+<button onclick="openNotifs()" style="position:relative">🔔<span id="bellDot" class="hide" style="position:absolute;top:2px;right:18px;background:#dc2626;color:#fff;border-radius:50%;padding:1px 6px;font-size:10px">!</span><br><small data-en="Alerts" data-ur="اطلاعات">Alerts</small></button>
 </div>
-<div class="card"><img src="Honda city.jpg"><br><b>Toyota Fortuner</b> <span class="badge">🟢 Online</span><br>
-💰 Rs. 25,000 / <span data-en="Day" data-ur="دن">Day</span><br>📍 Lahore
-<button type="button" class="w green" onclick="openChat('Ahmed Rent A Car')" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button></div>
-<div class="card"><img src="Suzuki cultus.jpg"><br><b>Kia Sportage</b> <span class="badge">🟢 Online</span><br>
-💰 Rs. 15,000 / <span data-en="Day" data-ur="دن">Day</span><br>📍 Lahore
-<button type="button" class="w green" onclick="openChat('Ali Motors')" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button></div>
 </div>
-<div id="secLocation" class="hide">
-<button type="button" class="back" onclick="goBack()">⬅️ <span data-en="Back" data-ur="واپس">Back</span></button>
-<h2>📍 <span data-en="Live Location" data-ur="لائیو مقام">Live Location</span></h2>
-<div class="card"><b>Honda Civic</b><br>Ahmed Rent A Car <span class="badge">🟢 In City</span><br>Rate: Rs 8,000 / Day<br>
-<button type="button" class="w blue" onclick="showLoc('Ahmed Rent A Car','Honda Civic','honda civic.jpg')" data-en="See Location" data-ur="مقام دیکھیں">See Location</button></div>
-<div class="card"><b>Toyota Corolla</b><br>Ali Motors <span style="background:gold;color:#000;padding:2px 8px;border-radius:10px;font-weight:bold">⭐ Out of City</span><br>Out of City Rate: Rs 12,000 / Day<br>
-<button type="button" class="w blue" onclick="showLoc('Ali Motors','Toyota Corolla','https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800')" data-en="See Location" data-ur="مقام دیکھیں">See Location</button></div>
-<div class="card"><b>Suzuki Alto</b><br>Bilal Rent A Car <span class="badge">🟢 In City</span><br>Rate: Rs 5,000 / Day<br>
-<button type="button" class="w blue" onclick="showLoc('Bilal Rent A Car','Suzuki Alto','https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800')" data-en="See Location" data-ur="مقام دیکھیں">See Location</button></div>
-<div id="locDetail" class="card hide"></div>
-</div>
-</div></div></div>
 </body></html>
