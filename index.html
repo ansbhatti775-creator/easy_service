@@ -11,7 +11,7 @@ body{margin:0;font-family:sans-serif;background:linear-gradient(160deg,#02181f,#
 .logo span{color:#0B5ED7}.logo b{color:#16a34a}
 .sub{letter-spacing:7px;color:#0B5ED7;font-weight:900;text-align:center}
 .hero{height:210px;border-radius:22px;margin:14px 0;background-size:cover;background-position:center;animation:slide 16s infinite;border:2px solid #38bdf8;background-image:url('Toyota fortuner.jpg')}
-@keyframes slide{0%,22%{background-image:url('Toyota fortuner.jpg')}25%,47%{background-image:url(https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=900)}50%,72%{background-image:url(https://images.unsplash.com/photo-1568844293986-8d0400bd4745?w=900)}75%,100%{background-image:url(https://images.unsplash.com/photo-1550355291-bbee04a92027?w=900)}}
+@keyframes slide{0%,22%{background-image:url('Toyota fortuner.jpg')}25%,47%{background-image:url('Honda civic.jpg')}50%,72%{background-image:url('Toyota corolla.jpg')}75%,100%{background-image:url('kia sportage.jpg')}}
 .greet{background:linear-gradient(90deg,#0B5ED7,#16a34a);color:#fff;padding:16px;border-radius:18px;margin:14px 0;font-weight:900;text-align:center;font-size:24px}
 .greet small{font-size:15px}
 .row{display:flex;gap:9px}button{cursor:pointer}
@@ -98,31 +98,33 @@ function calcFinal(){if(!el("fDays"))return{total:0,advance:0,remaining:0};
 var d=+el("fDays").value||0,p=+el("fPerDay").value||0,a=+el("fAdv").value||0,t=d*p,r=Math.max(0,t-a);
 el("calcBox").innerHTML=(LANG=="ur"?"کل کرایہ: ":"Total Rent: ")+"Rs. "+t+"<br>"+(LANG=="ur"?"ایڈوانس: ":"Advance: ")+"Rs. "+a+"<br><b>"+(LANG=="ur"?"باقی رقم: ":"Remaining Amount: ")+"Rs. "+r+"</b>";
 return{total:t,advance:a,remaining:r};}
- var CARIMG={
-"Honda Civic":"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800",
-"Honda City":"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800",
-"Honda Accord":"https://images.unsplash.com/photo-1550355291-bbee04a92027?w=800",
-"Honda BR-V":"https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800",
-"Honda HR-V":"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800",
-"Honda CR-V":"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800",
-"Toyota Corolla":"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800",
-"Toyota Yaris":"https://images.unsplash.com/photo-1542362567-b07e54358753?w=800",
-"Toyota Camry":"https://images.unsplash.com/photo-1626668893632-6f3d4466d22f?w=800",
-"Toyota Fortuner":"https://images.unsplash.com/photo-1568844293986-8d0400bd4745?w=800",
-"Toyota Revo":"https://images.unsplash.com/photo-1559416523-140ddc3d238c?w=800",
-"Toyota Land Cruiser":"https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?w=800",
-"Toyota Prado":"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800",
-"Toyota Hiace":"https://images.unsplash.com/photo-1464219789935-c2d9d9aba644?w=800",
-"Suzuki Alto":"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800",
-"Suzuki Cultus":"https://images.unsplash.com/photo-1471479917193-f00955256257?w=800",
-"Suzuki Wagon R":"https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=800",
-"Suzuki Swift":"https://images.unsplash.com/photo-1542362567-b07e54358753?w=800",
-"Suzuki Mehran":"https://images.unsplash.com/photo-1471479917193-f00955256257?w=800",
-"Suzuki Bolan":"https://images.unsplash.com/photo-1464219789935-c2d9d9aba644?w=800",
-"Suzuki Every":"https://images.unsplash.com/photo-1527786356703-4b100091cd2c?w=800",
-"Kia Picanto":"https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=800",
-"Kia Sportage":"https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800"};
-function carChanged(){if(!el("fCar"))return;var c=el("fCar").value,img=el("carPreview");img.onerror=function(){img.onerror=null;img.src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800"};img.src=CARIMG[c]||CARIMG["Honda Civic"];el("carPreviewName").innerText=c;}
+var CARIMG={
+"Honda Civic":"Honda civic.jpg",
+"Honda City":"Honda city.jpg",
+"Honda Accord":"Honda accord.jpg",
+"Honda BR-V":"Honda BRV.jpg",
+"Honda HR-V":"Honda HRV.jpg",
+"Honda CR-V":"Honda CRV.jpg",
+"Toyota Corolla":"Toyota corolla.jpg",
+"Toyota Yaris":"Toyota yaris.jpg",
+"Toyota Camry":"Toyota camry.jpg",
+"Toyota Fortuner":"Toyota fortuner.jpg",
+"Toyota Revo":"Toyota revo.jpg",
+"Toyota Land Cruiser":"Toyota land cruiser.jpg",
+"Toyota Prado":"Toyota prado.jpg",
+"Toyota Hiace":"Toyota hiace.jpg",
+"Suzuki Alto":"Suzuki alto.jpg",
+"Suzuki Cultus":"Suzuki cultus.jpg",
+"Suzuki Wagon R":"Suzuki wagon R.jpg",
+"Suzuki Swift":"Suzuki swift.jpg",
+"Suzuki Mehran":"Suzuki mehran.jpg",
+"Suzuki Bolan":"Suzuki bolan.jpg",
+"Suzuki Every":"Suzuki every.jpg",
+"Kia Picanto":"Kia picanto.jpg",
+"Kia Sportage":"kia sportage.jpg"
+};
+ 
+function carChanged(){if(!el("fCar"))return;var c=el("fCar").value,img=el("carPreview");img.onerror=function(){img.onerror=null;img.src="Honda civic.jpg"};img.src=CARIMG[c]||CARIMG["Honda Civic"];el("carPreviewName").innerText=c;}
 function previewSelfie(i){if(i.files&&i.files[0]){var r=new FileReader();r.onload=function(e){el("selfiePreview").src=e.target.result;el("selfiePreview").classList.remove("hide")};r.readAsDataURL(i.files[0]);}}
 function previewCarVideo(i){if(i.files&&i.files[0]){el("carVideoPreview").src=URL.createObjectURL(i.files[0]);el("carVideoPreview").classList.remove("hide");}}
 function verifyOTP(){if(!isShopkeeper)return notAllowed();
@@ -253,13 +255,13 @@ Fajr <b style="float:right">5:30</b><br>Dhuhr <b style="float:right">12:15</b><b
 <div id="secOnline" class="hide">
 <button type="button" class="back" onclick="goBack()">⬅️ <span data-en="Back" data-ur="واپس">Back</span></button>
 <h2>🟢 <span data-en="Online Shops" data-ur="آن لائن دکانیں">Online Shops</span></h2>
-<div class="card"><img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800"><br>
+<div class="card"><img src="Honda civic.jpg"><br>
 <b>Ahmed Rent A Car</b> <span class="badge">🟢 Online</span><br>🚗 Honda Civic<br>💰 Rs. 8,000 / <span data-en="Day" data-ur="دن">Day</span><br>📍 Lahore<br>⭐⭐⭐⭐⭐
 <button type="button" class="w green" onclick="openChat('Ahmed Rent A Car')" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800"><br>
+<div class="card"><img src="Toyota corolla.jpg"><br>
 <b>Ali Motors</b> <span class="badge">🟢 Online</span><br>🚗 Toyota Corolla<br>💰 Rs. 7,000 / <span data-en="Day" data-ur="دن">Day</span><br>📍 Lahore<br>⭐⭐⭐⭐
 <button type="button" class="w green" onclick="openChat('Ali Motors')" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"><br>
+<div class="card"><img src="Suzuki alto.jpg"><br>
 <b>Bilal Rent A Car</b> <span class="badge">🟢 Online</span><br>🚗 Suzuki Alto<br>💰 Rs. 4,500 / <span data-en="Day" data-ur="دن">Day</span><br>📍 Lahore<br>⭐⭐⭐⭐
 <button type="button" class="w green" onclick="openChat('Bilal Rent A Car')" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button></div></div>
 <div id="secVerify" class="hide">
@@ -332,21 +334,21 @@ Fajr <b style="float:right">5:30</b><br>Dhuhr <b style="float:right">12:15</b><b
 <label data-en="Shopkeeper Mobile Number" data-ur="دکاندار کا موبائل نمبر">Shopkeeper Mobile Number</label><input id="adPhone" type="tel" placeholder="03xx-xxxxxxx">
 <label data-en="Car Picture" data-ur="گاڑی کی تصویر">Car Picture</label><input type="file" accept="image/*">
 <button type="button" class="w green" onclick="postAd()" data-en="Post Ad" data-ur="اشتہار لگائیں">Post Ad</button></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1568844293986-8d0400bd4745?w=800"><br><b>Toyota Fortuner</b> <span class="badge">🟢 Online</span><br>
+<div class="card"><img src="Toyota fortuner.jpg"><br><b>Toyota Fortuner</b> <span class="badge">🟢 Online</span><br>
 💰 Rs. 25,000 / <span data-en="Day" data-ur="دن">Day</span><br>📍 Lahore
 <button type="button" class="w green" onclick="openChat('Ahmed Rent A Car')" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800"><br><b>Kia Sportage</b> <span class="badge">🟢 Online</span><br>
+<div class="card"><img src="kia sportage.jpg"><br><b>Kia Sportage</b> <span class="badge">🟢 Online</span><br>
 💰 Rs. 15,000 / <span data-en="Day" data-ur="دن">Day</span><br>📍 Lahore
 <button type="button" class="w green" onclick="openChat('Ali Motors')" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button></div></div>
 <div id="secLocation" class="hide">
 <button type="button" class="back" onclick="goBack()">⬅️ <span data-en="Back" data-ur="واپس">Back</span></button>
 <h2>📍 <span data-en="Live Location" data-ur="لائیو مقام">Live Location</span></h2>
 <div class="card"><b>Honda Civic</b><br>Ahmed Rent A Car <span class="badge">🟢 In City</span><br>Rate: Rs 8,000 / Day<br>
-<button type="button" class="w blue" onclick="showLoc('Ahmed Rent A Car','Honda Civic','https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800')" data-en="See Location" data-ur="مقام دیکھیں">See Location</button></div>
+<button type="button" class="w blue" onclick="showLoc('Ahmed Rent A Car','Honda Civic','Honda civic.jpg')" data-en="See Location" data-ur="مقام دیکھیں">See Location</button></div>
 <div class="card"><b>Toyota Corolla</b><br>Ali Motors <span style="background:gold;color:#000;padding:2px 8px;border-radius:10px;font-weight:bold">⭐ Out of City</span><br>Out of City Rate: Rs 12,000 / Day<br>
-<button type="button" class="w blue" onclick="showLoc('Ali Motors','Toyota Corolla','https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800')" data-en="See Location" data-ur="مقام دیکھیں">See Location</button></div>
+<button type="button" class="w blue" onclick="showLoc('Ali Motors','Toyota Corolla','Toyota corolla.jpg')" data-en="See Location" data-ur="مقام دیکھیں">See Location</button></div>
 <div class="card"><b>Suzuki Alto</b><br>Bilal Rent A Car <span class="badge">🟢 In City</span><br>Rate: Rs 5,000 / Day<br>
-<button type="button" class="w blue" onclick="showLoc('Bilal Rent A Car','Suzuki Alto','https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800')" data-en="See Location" data-ur="مقام دیکھیں">See Location</button></div>
+<button type="button" class="w blue" onclick="showLoc('Bilal Rent A Car','Suzuki Alto','Suzuki alto.jpg')" data-en="See Location" data-ur="مقام دیکھیں">See Location</button></div>
 <div id="locDetail" class="card hide"></div></div>
 </div></div>
 </body></html>
