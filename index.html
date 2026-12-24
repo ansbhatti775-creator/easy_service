@@ -3,87 +3,81 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Easy Service - Rent A Car</title>
 <style>
-html,body,div,button,input,select,label,p,h2,h3,span,b,img,video{box-sizing:border-box}
-body{margin:0;font-family:sans-serif;padding:0;background:linear-gradient(160deg,#02181f,#063b2e 45%,#0b3d91);min-height:100vh;color:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:sans-serif;background:linear-gradient(160deg,#02181f,#063b2e 45%,#0b3d91);min-height:100vh;color:#fff}
 .box{background:rgba(255,255,255,.96);color:#0f172a;max-width:430px;margin:14px auto;padding:20px;border-radius:26px;box-shadow:0 20px 50px #0009;border:2px solid #22c55e}
 .center{text-align:center}.hide{display:none!important}
 .logo{font-size:42px;font-weight:900;text-align:center;line-height:1.05}
 .logo span{color:#0B5ED7}.logo b{color:#16a34a}
 .sub{letter-spacing:7px;color:#0B5ED7;font-weight:900;text-align:center}
-.hero{height:210px;border-radius:22px;margin:14px 0;background-size:cover;background-position:center;animation:slide 16s infinite;box-shadow:inset 0 -70px 70px #000a,0 12px 30px #0006;border:2px solid #38bdf8}
-@keyframes slide{0%,22%{background-image:url(https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=900)}25%,47%{background-image:url(range rover.jpg)}50%,72%{background-image:url(toyota fortuner.jpg)}75%,97%{background-image:url(kia sportage.jpg)}100%{background-image:url(mercedes.jpg)}}
-.greet{background:linear-gradient(90deg,#0B5ED7,#16a34a);color:#fff;padding:16px;border-radius:18px;margin:14px 0;font-weight:900;text-align:center;font-size:24px;box-shadow:0 10px 24px #16a34a66}
-.greet small{font-size:15px;font-weight:700}
-.row{display:flex;gap:9px}button{cursor:pointer;transition:.15s}button:active{transform:scale(.96)}
-.btn{flex:1;padding:16px;border:none;border-radius:16px;font-weight:900;font-size:17px;color:#fff;box-shadow:0 8px 20px #0004}
+.hero{height:210px;border-radius:22px;margin:14px 0;background-size:cover;background-position:center;animation:slide 16s infinite;border:2px solid #38bdf8;background-image:url(https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=900)}
+@keyframes slide{0%,22%{background-image:url(https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=900)}25%,47%{background-image:url(https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=900)}50%,72%{background-image:url(https://images.unsplash.com/photo-1568844293986-8d0400bd4745?w=900)}75%,100%{background-image:url(https://images.unsplash.com/photo-1550355291-bbee04a92027?w=900)}}
+.greet{background:linear-gradient(90deg,#0B5ED7,#16a34a);color:#fff;padding:16px;border-radius:18px;margin:14px 0;font-weight:900;text-align:center;font-size:24px}
+.greet small{font-size:15px}
+.row{display:flex;gap:9px}button{cursor:pointer}
+.btn{flex:1;padding:16px;border:none;border-radius:16px;font-weight:900;font-size:17px;color:#fff}
 .blue{background:linear-gradient(90deg,#0B5ED7,#0284c7)}.green{background:linear-gradient(90deg,#16a34a,#059669)}
-.w{width:100%;padding:15px;border:none;border-radius:16px;font-weight:900;font-size:16px;color:#fff;margin-top:10px;box-shadow:0 8px 20px #0003}
+.w{width:100%;padding:15px;border:none;border-radius:16px;font-weight:900;font-size:16px;color:#fff;margin-top:10px;background:#64748b}
+.w.blue{background:linear-gradient(90deg,#0B5ED7,#0284c7)}.w.green{background:linear-gradient(90deg,#16a34a,#059669)}
 .back{background:linear-gradient(90deg,#0B5ED7,#16a34a);color:#fff;border:none;border-radius:14px;padding:11px 18px;font-weight:900;margin-bottom:12px}
-input,select{width:100%;padding:13px;margin:6px 0;border-radius:14px;border:2px solid #bae6fd;font-size:16px;background:#f0fdf4}
+input,select{width:100%;padding:13px;margin:6px 0;border-radius:14px;border:2px solid #bae6fd;font-size:16px;background:#f0fdf4;color:#0f172a}
 label{font-size:14px;color:#065f46;font-weight:900;display:block;margin-top:10px}
-.card{border:2px solid #a7f3d0;border-radius:20px;padding:15px;margin:12px 0;background:linear-gradient(160deg,#eff6ff,#ecfdf5);line-height:1.9;font-size:15px;box-shadow:0 10px 24px #0b5ed722}
+.card{border:2px solid #a7f3d0;border-radius:20px;padding:15px;margin:12px 0;background:linear-gradient(160deg,#eff6ff,#ecfdf5);line-height:1.9;font-size:15px;color:#0f172a}
 .card img{width:100%;height:170px;object-fit:cover;border-radius:16px;border:2px solid #38bdf8}
 .badge{background:#dcfce7;color:#166534;padding:4px 11px;border-radius:20px;font-size:12px;font-weight:900;border:1px solid #22c55e}
 .menuitem{padding:16px 18px;border-bottom:1px solid #164e63;cursor:pointer;font-weight:700}
 .menubox{background:#082f2e;margin:8px 14px;padding:13px;border-radius:14px;font-size:14px;line-height:1.9;border:1px solid #22c55e}
 #splash{max-width:430px;margin:0 auto;min-height:100vh;padding:28px 18px;text-align:center}
 .road{height:150px;border-radius:18px;background:linear-gradient(#38bdf8 0 45%,#14532d 45% 58%,#1e293b 58%);position:relative;overflow:hidden;border:2px solid #38bdf8}
-.road:before{content:"";position:absolute;left:0;right:0;top:76%;height:7px;background:repeating-linear-gradient(90deg,#fff 0 42px,transparent 42px 84px);animation:roadmove .7s linear infinite}
-@keyframes roadmove{to{background-position-x:-84px}}
 .runcar{position:absolute;bottom:12px;left:-130px;width:150px;border-radius:14px;animation:drive 5s linear infinite}
 @keyframes drive{to{left:105%}}
 #finalLetter{position:relative;overflow:hidden}
 #watermark{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
 #watermark div{position:absolute;transform:rotate(-28deg);color:rgba(220,38,38,.20);font-weight:900;font-size:17px;white-space:nowrap}
-.blurred{filter:blur(14px)}
 .fullpage{display:none;position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:100dvh;background:linear-gradient(180deg,#02181f,#063b2e,#0b3d91);color:#fff;z-index:9998;overflow-y:auto;padding:16px;padding-bottom:100px}
 .notif{background:rgba(255,255,255,.12);border:1px solid #22c55e;border-radius:14px;padding:12px;margin:10px 0;line-height:1.7}
-.notif small{color:#bae6fd}
-#bottomBar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);display:flex;padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:#111827;border-top:1px solid #22c55e;z-index:10000;direction:ltr;box-shadow:0 -8px 24px #0009}
-.navbtn{flex:1;background:none;border:none;color:#cbd5e1;font-size:11px;font-weight:700;padding:4px 1px;line-height:1.35}
-.navbtn .ic{display:block;font-size:23px;line-height:1.15}
+#bottomBar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);display:flex;padding:8px 4px;background:#111827;border-top:1px solid #22c55e;z-index:10000;direction:ltr}
+.navbtn{flex:1;background:none;border:none;color:#cbd5e1;font-size:11px;font-weight:700;padding:4px 1px}
+.navbtn .ic{display:block;font-size:23px}
 .navbtn.active{color:#4ade80}
- <script>
-var D=window["doc"+"ument"];
+#secOnline,#secVerify,#secAddCars,#secLocation{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:100dvh;overflow-y:auto;background:linear-gradient(180deg,#ffffff,#ecfdf5);color:#0f172a;z-index:9997;padding:18px;padding-bottom:110px}
+</style>
+<script>
 var LANG="en",ROLE="shop",isShopkeeper=true,otpDone=false,payDone=false;
-function el(id){return D.getElementById(id)}
-function greet(){var h=new Date().getHours(),g,s;
-if(h<12){g=LANG=="ur"?"صبح بخیر":"Assalam-o-Alaikum";s=LANG=="ur"?"آپ کا دن اچھا گزرے":"Have a Nice Day"}
-else if(h<17){g=LANG=="ur"?"دوپہر بخیر":"Assalam-o-Alaikum";s=LANG=="ur"?"آپ کا دن اچھا گزرے":"Have a Nice Day"}
-else{g=LANG=="ur"?"شام بخیر":"Assalam-o-Alaikum";s=LANG=="ur"?"آپ کی شام اچھی گزرے":"Have a Nice Evening"}
+function el(id){return document.getElementById(id)}
+function makeUserId(){try{var o=localStorage.getItem("easyServiceUserId");if(o)return o;var id=(ROLE=="shop"?"SHOP":"CUST")+"-"+Math.floor(100000+Math.random()*900000);localStorage.setItem("easyServiceUserId",id);return id}catch(e){return "SHOP-123456"}}
+function greet(){var h=new Date().getHours(),g="Assalam-o-Alaikum",s=h<17?"Have a Nice Day":"Have a Nice Evening";
+if(LANG=="ur"){g=h<12?"صبح بخیر":h<17?"دوپہر بخیر":"شام بخیر";s="آپ کا دن اچھا گزرے"}
 ["greetText","greetText2"].forEach(function(i){if(el(i))el(i).innerText=g});
 ["greetSub","greetSub2"].forEach(function(i){if(el(i))el(i).innerText=s});}
-function setLang(l){LANG=l;D.body.style.direction=l=="ur"?"rtl":"ltr";
-D.querySelectorAll("[data-en]").forEach(function(x){x.innerText=l=="ur"?x.getAttribute("data-ur"):x.getAttribute("data-en")});
-greet();if(localStorage.getItem("easyServiceProfileDone")=="yes"){ROLE=localStorage.getItem("easyServiceRole")||ROLE;doneProfile()}else if(el("roleBox"))el("roleBox").classList.remove("hide");}
+function setLang(l){LANG=l;document.body.style.direction=l=="ur"?"rtl":"ltr";
+document.querySelectorAll("[data-en]").forEach(function(x){x.innerText=l=="ur"?x.getAttribute("data-ur"):x.getAttribute("data-en")});
+greet();if(el("roleBox"))el("roleBox").classList.remove("hide");}
 function showProfile(t){ROLE=t;el("shopProfile").classList.toggle("hide",t!="shop");el("custProfile").classList.toggle("hide",t!="cust");}
-function doneProfile(){try{localStorage.setItem("easyServiceProfileDone","yes");localStorage.setItem("easyServiceLanguage",LANG);localStorage.setItem("easyServiceRole",ROLE);}catch(e){}
-isShopkeeper=ROLE=="shop";makeUserId();updateModeText();showUserId();el("pageFirst").classList.add("hide");el("pageMain").classList.remove("hide");greet();openSection("secOnline");
+function doneProfile(){try{localStorage.setItem("easyServiceProfileDone","yes");localStorage.setItem("easyServiceLanguage",LANG);localStorage.setItem("easyServiceRole",ROLE)}catch(e){}
+isShopkeeper=ROLE=="shop";updateModeText();showUserId();
+el("pageFirst").classList.add("hide");el("splash").classList.add("hide");el("pageMain").classList.remove("hide");greet();openSection("secOnline");
 addNotif("Welcome to Easy Service. Your ID is "+makeUserId(),"Easy Service میں خوش آمدید۔ آپ کی آئی ڈی "+makeUserId()+" ہے");}
-function setActive(id){D.querySelectorAll(".navbtn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-sec")==id)});}
-function openSection(id){closeAll();setActive(id);["secOnline","secVerify","secLocation","secAddCars"].forEach(function(x){el(x).classList.toggle("hide",x!=id)});updateAdAccess();showUserId();el(id).scrollTop=0;}
+function setActive(id){document.querySelectorAll(".navbtn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-sec")==id)});}
+function openSection(id){closeAll();setActive(id);["secOnline","secVerify","secLocation","secAddCars"].forEach(function(x){if(el(x))el(x).classList.toggle("hide",x!=id)});updateAdAccess();showUserId();if(el(id))el(id).scrollTop=0;}
 function updateAdAccess(){if(!el("postAdForm"))return;el("postAdForm").classList.toggle("hide",!isShopkeeper);el("customerAdNotice").classList.toggle("hide",isShopkeeper);}
-function goBack(){["secOnline","secVerify","secLocation","secAddCars"].forEach(function(x){el(x).classList.add("hide")});closeAll();setActive("");scrollTo({top:0,behavior:"smooth"});}
+function goBack(){["secOnline","secVerify","secLocation","secAddCars"].forEach(function(x){el(x).classList.add("hide")});closeAll();setActive("");window.scrollTo({top:0,behavior:"smooth"});}
 function closeAll(){["sideMenu","messengerBox","chatBox","notifBox"].forEach(function(x){if(el(x))el(x).style.display="none"})}
-function openMenu(){closeAll();showUserId();updateAzanBtn();el("sideMenu").style.display="block";el("sideMenu").scrollTop=0;}
-function toggleAzan(){var off=localStorage.getItem("easyServiceAzanOff")=="yes";try{localStorage.setItem("easyServiceAzanOff",off?"no":"yes")}catch(e){}updateAzanBtn();
-msg(off?"Azan sound is ON":"Azan sound is OFF",off?"اذان کی آواز چالو ہو گئی ہے":"اذان کی آواز بند ہو گئی ہے");}
-function updateAzanBtn(){if(el("azanBtn"))el("azanBtn").innerText=localStorage.getItem("easyServiceAzanOff")=="yes"?"🔇":"🔊";}
-function openMessenger(){closeAll();setActive("chat");["secOnline","secVerify","secLocation","secAddCars"].forEach(function(x){el(x).classList.add("hide")});el("messengerBox").style.display="block";el("messengerBox").scrollTop=0;}
-function openChat(n){closeAll();setActive("chat");el("chatName").innerText=n;el("chatBox").style.display="block";el("chatBox").scrollTop=0;}
+function openMenu(){closeAll();showUserId();updateAzanBtn();el("sideMenu").style.display="block";}
+function toggleAzan(){var off=false;try{off=localStorage.getItem("easyServiceAzanOff")=="yes";localStorage.setItem("easyServiceAzanOff",off?"no":"yes")}catch(e){}updateAzanBtn();msg(off?"Azan sound is ON":"Azan sound is OFF",off?"اذان کی آواز چالو ہو گئی ہے":"اذان کی آواز بند ہو گئی ہے");}
+function updateAzanBtn(){if(el("azanBtn")){var off=false;try{off=localStorage.getItem("easyServiceAzanOff")=="yes"}catch(e){}el("azanBtn").innerText=off?"🔇":"🔊";}}
+function openMessenger(){closeAll();setActive("chat");["secOnline","secVerify","secLocation","secAddCars"].forEach(function(x){el(x).classList.add("hide")});el("messengerBox").style.display="block";}
+function openChat(n){closeAll();setActive("chat");el("chatName").innerText=n;el("chatBox").style.display="block";}
 function getNotifs(){try{return JSON.parse(localStorage.getItem("easyServiceNotifs")||"[]")}catch(e){return[]}}
-function addNotif(en,ur){var list=getNotifs();list.unshift({en:en,ur:ur,time:new Date().toLocaleString(),read:false});
-try{localStorage.setItem("easyServiceNotifs",JSON.stringify(list.slice(0,50)))}catch(e){}updateBell();}
-function updateBell(){var n=getNotifs().filter(function(x){return !x.read}).length;
-if(el("bellBadge")){el("bellBadge").innerText=n;el("bellBadge").style.display=n?"flex":"none";}}
+function addNotif(en,ur){var list=getNotifs();list.unshift({en:en,ur:ur,time:new Date().toLocaleString(),read:false});try{localStorage.setItem("easyServiceNotifs",JSON.stringify(list.slice(0,50)))}catch(e){}updateBell();}
+function updateBell(){var n=getNotifs().filter(function(x){return !x.read}).length;if(el("bellBadge")){el("bellBadge").innerText=n;el("bellBadge").style.display=n?"flex":"none";}}
 function openNotifs(){closeAll();var list=getNotifs();
 el("notifList").innerHTML=list.length?list.map(function(x){return '<div class="notif">🔔 '+(LANG=="ur"?x.ur:x.en)+"<br><small>"+x.time+"</small></div>"}).join(""):'<div class="notif">'+(LANG=="ur"?"کوئی اطلاع نہیں ہے":"No notifications")+"</div>";
-el("notifBox").style.display="block";el("notifBox").scrollTop=0;
-list.forEach(function(x){x.read=true});try{localStorage.setItem("easyServiceNotifs",JSON.stringify(list))}catch(e){}updateBell();}
+el("notifBox").style.display="block";list.forEach(function(x){x.read=true});try{localStorage.setItem("easyServiceNotifs",JSON.stringify(list))}catch(e){}updateBell();}
 function msg(en,ur){alert(LANG=="ur"?ur:en)}
 function sendOTPMsg(){msg("The OTP has been sent","او ٹی پی بھیج دیا گیا ہے");addNotif("OTP has been sent to your number","آپ کے نمبر پر او ٹی پی بھیج دیا گیا ہے");}
 function notAllowed(){msg("Not Allowed. Only Shopkeeper can use Verification Paper.","اجازت نہیں ہے۔ تصدیقی پرچی صرف دکاندار استعمال کر سکتا ہے۔");return false;}
-function updateModeText(){el("shopName").style.display="inline";el("shopName").innerText=isShopkeeper?"Ahmed Rent A Car":(LANG=="ur"?"گاہک":"Customer");
+function updateModeText(){if(!el("shopName"))return;el("shopName").innerText=isShopkeeper?"Ahmed Rent A Car":(LANG=="ur"?"گاہک":"Customer");
 el("modeLabel").innerText=isShopkeeper?(LANG=="ur"?"دکاندار موڈ":"Shopkeeper Mode"):(LANG=="ur"?"گاہک موڈ":"Customer Mode");
 el("modeBtn").innerText=isShopkeeper?(LANG=="ur"?"گاہک بنیں":"Switch to Customer"):(LANG=="ur"?"دکاندار بنیں":"Switch to Shopkeeper");
 if(el("verifyNotice"))el("verifyNotice").classList.toggle("hide",isShopkeeper);updateAdAccess();}
@@ -91,27 +85,20 @@ function switchMode(){isShopkeeper=!isShopkeeper;ROLE=isShopkeeper?"shop":"cust"
 function showUserId(){var id=makeUserId();if(el("profileUserId"))el("profileUserId").innerText="ID: "+id;
 if(el("verifyUserId"))el("verifyUserId").innerText="ID: "+id;
 if(isShopkeeper&&el("vShopId"))el("vShopId").value=id;
-if(!isShopkeeper&&el("vCustId"))el("vCustId").value=id;
 if(el("verifyNotice"))el("verifyNotice").classList.toggle("hide",isShopkeeper);}
-function addChat(t){el("chatMessages").innerHTML+='<div style="background:linear-gradient(90deg,#0B5ED7,#16a34a);padding:11px;border-radius:15px;max-width:78%;margin:9px 0 9px auto">'+t+"</div>";}
-function sendMsg(){var m=el("msgInput").value;if(!m)return;addChat(m);el("msgInput").value="";
-addNotif("Your message has been sent to "+el("chatName").innerText,"آپ کا پیغام "+el("chatName").innerText+" کو بھیج دیا گیا ہے");}
-function sendPicture(i){if(i.files&&i.files[0]){var r=new FileReader();r.onload=function(e){addChat('<img src="'+e.target.result+'" style="width:100%;border-radius:12px">')};r.readAsDataURL(i.files[0]);
-addNotif("Picture has been sent","تصویر بھیج دی گئی ہے");}}
-function sendVideo(i){if(i.files&&i.files[0]){addChat('<video controls style="width:100%;border-radius:12px" src="'+URL.createObjectURL(i.files[0])+'"></video>');
-addNotif("Video has been sent","ویڈیو بھیج دی گئی ہے");}}
-function audioCall(){msg("Calling "+el("chatName").innerText+"..."," "+el("chatName").innerText+" کو کال کی جا رہی ہے۔۔۔");
-addNotif("Audio call to "+el("chatName").innerText," "+el("chatName").innerText+" کو آڈیو کال کی گئی");}
-function videoCall(){msg("Video calling "+el("chatName").innerText+"..."," "+el("chatName").innerText+" کو ویڈیو کال کی جا رہی ہے۔۔۔");
-addNotif("Video call to "+el("chatName").innerText," "+el("chatName").innerText+" کو ویڈیو کال کی گئی");}
+function addChat(t){el("chatMessages").innerHTML+='<div style="background:linear-gradient(90deg,#0B5ED7,#16a34a);color:#fff;padding:11px;border-radius:15px;max-width:78%;margin:9px 0 9px auto">'+t+"</div>";}
+function sendMsg(){var m=el("msgInput").value;if(!m)return;addChat(m);el("msgInput").value="";addNotif("Your message has been sent to "+el("chatName").innerText,"آپ کا پیغام بھیج دیا گیا ہے");}
+function sendPicture(i){if(i.files&&i.files[0]){var r=new FileReader();r.onload=function(e){addChat('<img src="'+e.target.result+'" style="width:100%;border-radius:12px">')};r.readAsDataURL(i.files[0]);}}
+function sendVideo(i){if(i.files&&i.files[0])addChat('<video controls style="width:100%;border-radius:12px" src="'+URL.createObjectURL(i.files[0])+'"></video>');}
+function audioCall(){msg("Calling "+el("chatName").innerText+"...","کال کی جا رہی ہے۔۔۔");}
+function videoCall(){msg("Video calling "+el("chatName").innerText+"...","ویڈیو کال کی جا رہی ہے۔۔۔");}
 function getLoc(){if(!navigator.geolocation){msg("Location is not available","مقام دستیاب نہیں ہے");return}
-navigator.geolocation.getCurrentPosition(function(p){el("locText").innerText=(LANG=="ur"?"مقام شامل ہو گیا ہے: ":"Location has been added: ")+p.coords.latitude+", "+p.coords.longitude;
-addNotif("Your location has been added","آپ کا مقام شامل ہو گیا ہے");},function(){msg("Please turn on your location","براہ کرم اپنا مقام جاری کریں")});}
+navigator.geolocation.getCurrentPosition(function(p){if(el("locText"))el("locText").innerText="Location: "+p.coords.latitude+", "+p.coords.longitude;addNotif("Your location has been added","آپ کا مقام شامل ہو گیا ہے");},function(){msg("Please turn on your location","براہ کرم اپنا مقام جاری کریں")});}
 function calcFinal(){if(!el("fDays"))return{total:0,advance:0,remaining:0};
-var d=+el("fDays").value||0,p=+el("fPerDay").value||0,a=+el("fAdv").value||0,t=p?d/(1/p):0,r=Math.max(0,t-a);
+var d=+el("fDays").value||0,p=+el("fPerDay").value||0,a=+el("fAdv").value||0,t=d*p,r=Math.max(0,t-a);
 el("calcBox").innerHTML=(LANG=="ur"?"کل کرایہ: ":"Total Rent: ")+"Rs. "+t+"<br>"+(LANG=="ur"?"ایڈوانس: ":"Advance: ")+"Rs. "+a+"<br><b>"+(LANG=="ur"?"باقی رقم: ":"Remaining Amount: ")+"Rs. "+r+"</b>";
 return{total:t,advance:a,remaining:r};}
-var CARIMG={
+ var CARIMG={
 "Honda Civic":"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800",
 "Honda City":"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800",
 "Honda Accord":"https://images.unsplash.com/photo-1550355291-bbee04a92027?w=800",
@@ -134,47 +121,47 @@ var CARIMG={
 "Suzuki Bolan":"https://images.unsplash.com/photo-1464219789935-c2d9d9aba644?w=800",
 "Suzuki Every":"https://images.unsplash.com/photo-1527786356703-4b100091cd2c?w=800",
 "Kia Picanto":"https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=800",
-"Kia Sportage":"https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800"
-};
-function carChanged(){var c=el("fCar").value;var img=el("carPreview");img.onerror=function(){img.onerror=null;img.src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800"};img.src=CARIMG[c]||CARIMG["Honda Civic"];el("carPreviewName").innerText=c;}
-function previewSelfie(i){if(i.files&&i.files[0]){var r=new FileReader();r.onload=function(e){el("selfiePreview").src=e.target.result;el("selfiePreview").classList.remove("hide")};r.readAsDataURL(i.files[0]);
-addNotif("Customer selfie has been added","گاہک کی سیلفی شامل ہو گئی ہے");}}
-function previewCarVideo(i){if(i.files&&i.files[0]){el("carVideoPreview").src=URL.createObjectURL(i.files[0]);el("carVideoPreview").classList.remove("hide");
-addNotif("Car video has been added","گاڑی کی ویڈیو شامل ہو گئی ہے");}}
+"Kia Sportage":"https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800"};
+function carChanged(){if(!el("fCar"))return;var c=el("fCar").value,img=el("carPreview");img.onerror=function(){img.onerror=null;img.src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800"};img.src=CARIMG[c]||CARIMG["Honda Civic"];el("carPreviewName").innerText=c;}
+function previewSelfie(i){if(i.files&&i.files[0]){var r=new FileReader();r.onload=function(e){el("selfiePreview").src=e.target.result;el("selfiePreview").classList.remove("hide")};r.readAsDataURL(i.files[0]);}}
+function previewCarVideo(i){if(i.files&&i.files[0]){el("carVideoPreview").src=URL.createObjectURL(i.files[0]);el("carVideoPreview").classList.remove("hide");}}
 function verifyOTP(){if(!isShopkeeper)return notAllowed();
-if(!el("vShopId").value||!el("vCustId").value){msg("Please enter Shopkeeper ID and Customer ID","براہ کرم دکاندار اور گاہک دونوں کی آئی ڈی درج کریں");return}
-if(el("o1").value&&el("o2").value){otpDone=true;el("otpOk").innerText=LANG=="ur"?"او ٹی پی کی تصدیق ہو گئی ہے":"The OTP has been verified";checkSlip();
-addNotif("OTP verified for Customer "+el("vCustId").value,"گاہک "+el("vCustId").value+" کے او ٹی پی کی تصدیق ہو گئی ہے");}else msg("Please enter both OTP codes","براہ کرم دونوں او ٹی پی درج کریں");}
+if(!el("vShopId").value||!el("vCustId").value){msg("Please enter Shopkeeper ID and Customer ID","براہ کرم دونوں آئی ڈی درج کریں");return}
+if(el("o1").value&&el("o2").value){otpDone=true;el("otpOk").innerText=LANG=="ur"?"او ٹی پی کی تصدیق ہو گئی ہے":"The OTP has been verified";checkSlip();}else msg("Please enter both OTP codes","براہ کرم دونوں او ٹی پی درج کریں");}
 function payNow(){if(!isShopkeeper)return notAllowed();if(!otpDone){msg("Please verify the OTP first","براہ کرم پہلے او ٹی پی کی تصدیق کریں");return}
-payDone=true;el("payOk").innerText=LANG=="ur"?"ادائیگی کامیاب ہو گئی ہے":"The payment has been successful";checkSlip();
-addNotif("Payment successful. Booking slip is ready","ادائیگی کامیاب ہو گئی ہے۔ بکنگ کی پرچی تیار ہے");}
+payDone=true;el("payOk").innerText=LANG=="ur"?"ادائیگی کامیاب ہو گئی ہے":"The payment has been successful";checkSlip();}
 function checkSlip(){if(otpDone&&payDone)el("slipReady").classList.remove("hide")}
 function makeWatermark(){var t=el("vShopId").value+"  "+new Date().toLocaleString(),h="";
-for(var i=0;i<12;i++){h+='<div style="top:'+(i*90-40)+'px;left:-30px">'+t+"</div>";}
+for(var i=0;i<12;i++)h+='<div style="top:'+(i*90-40)+'px;left:-30px">'+t+"</div>";
 el("watermark").innerHTML=h;}
 function showSlip(){if(!isShopkeeper)return notAllowed();
 var c=calcFinal(),shop=el("fShop").value||"Ahmed Rent A Car";
 el("finalLetter").classList.remove("hide");el("lhShopName").innerText=shop.toUpperCase();el("slipCarImg").src=CARIMG[el("fCar").value]||CARIMG["Honda Civic"];
 el("letterBody").innerHTML="<b>"+(LANG=="ur"?"بکنگ کی تصدیق والی پرچی":"Booking Verification Slip")+"</b><br>Shopkeeper ID: "+el("vShopId").value+"<br>Customer ID: "+el("vCustId").value+"<br>"+(LANG=="ur"?"دکان کا نام: ":"Shop Name: ")+shop+"<br>"+(LANG=="ur"?"گاہک کا نام: ":"Customer Name: ")+(el("fCust").value||"Ali Raza")+"<br>"+(LANG=="ur"?"گاڑی کا ماڈل: ":"Car Model: ")+el("fCar").value+"<br>"+(LANG=="ur"?"گاڑی کا نمبر: ":"Car Number: ")+(el("fCarNo").value||"LEA-123")+"<br>"+(LANG=="ur"?"بینک: ":"Bank: ")+el("fBank").value+"<br>"+(LANG=="ur"?"کل کرایہ: ":"Total Rent: ")+"Rs. "+c.total+"<br>"+(LANG=="ur"?"ایڈوانس: ":"Advance: ")+"Rs. "+c.advance+"<br><b>"+(LANG=="ur"?"باقی رقم: ":"Remaining Amount: ")+"Rs. "+c.remaining+"</b>";
-makeWatermark();
-addNotif("Booking slip created for "+el("fCar").value," "+el("fCar").value+" کی بکنگ پرچی بن گئی ہے");}
+makeWatermark();el("finalLetter").scrollIntoView({behavior:"smooth"});}
 function downloadSlip(){if(!isShopkeeper)return notAllowed();if(!payDone)return;showSlip();msg("The slip has been downloaded","پرچی ڈاؤن لوڈ ہو گئی ہے");}
 function postAd(){msg("Your ad has been posted","آپ کا اشتہار لگ گیا ہے");addNotif("Your car ad has been posted","آپ کی گاڑی کا اشتہار لگ گیا ہے");}
-function showLoc(name,car,img){el("locDetail").classList.remove("hide");el("locDetail").innerHTML="<b>"+car+"</b><br>"+name+"<br><span class='badge'>GPS Live</span><div class='road'><img class='runcar' src='"+img+"'></div>";}
-D.addEventListener("visibilitychange",function(){if(el("secVerify"))el("secVerify").classList.toggle("blurred",D.hidden);});
-addEventListener("blur",function(){if(el("secVerify"))el("secVerify").classList.add("blurred");});
-addEventListener("focus",function(){if(el("secVerify"))el("secVerify").classList.remove("blurred");});
-addEventListener("load",function(){greet();calcFinal();if(el("fCar"))carChanged();updateAzanBtn();updateBell();
+function showLoc(name,car,img){el("locDetail").classList.remove("hide");el("locDetail").innerHTML="<b>"+car+"</b><br>"+name+"<br><span class='badge'>GPS Live</span><div class='road'><img class='runcar' src='"+img+"'></div>";el("locDetail").scrollIntoView({behavior:"smooth"});}
+function setupFP(id){var c=el(id);if(!c)return;var x=c.getContext('2d'),d=false;x.lineWidth=3;x.lineCap='round';
+function p(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+c.onpointerdown=function(e){d=true;var a=p(e);x.beginPath();x.moveTo(a[0],a[1])};
+c.onpointermove=function(e){if(!d)return;var a=p(e);x.lineTo(a[0],a[1]);x.stroke()};
+c.onpointerup=c.onpointerleave=function(){d=false}}
+function clearFP(id){var c=el(id);c.getContext('2d').clearRect(0,0,c.width,c.height)}
+window.addEventListener("load",function(){
+greet();calcFinal();carChanged();updateAzanBtn();updateBell();setupFP('fpC');setupFP('fpS');
 setTimeout(function(){el("splash").classList.add("hide");
-try{if(localStorage.getItem("easyServiceProfileDone")=="yes"){ROLE=localStorage.getItem("easyServiceRole")||"shop";isShopkeeper=ROLE=="shop";LANG=localStorage.getItem("easyServiceLanguage")||"en";setLang(LANG);return;}}catch(e){}
-el("pageFirst").classList.remove("hide");},2600);});
+var done=false;try{done=localStorage.getItem("easyServiceProfileDone")=="yes"}catch(e){}
+if(done){try{ROLE=localStorage.getItem("easyServiceRole")||"shop";LANG=localStorage.getItem("easyServiceLanguage")||"en"}catch(e){}
+isShopkeeper=ROLE=="shop";setLang(LANG);doneProfile();}
+else{el("pageFirst").classList.remove("hide");}
+},1800);});
 </script></head><body>
-<div id="app">
 <div id="splash">
 <div class="logo" style="color:#fff"><span style="color:#38bdf8">Easy</span> <b style="color:#4ade80">Service</b></div>
 <div class="sub" style="color:#bae6fd">RENT A CAR</div><div class="hero" style="height:330px"></div>
 <div class="greet"><span id="greetText">Assalam-o-Alaikum</span><br><small id="greetSub">Have a Nice Day</small></div></div>
-                             <div id="pageFirst" class="box hide">
+<div id="pageFirst" class="box hide">
 <div class="logo"><span>Easy</span> <b>Service</b></div><div class="sub">RENT A CAR</div><div class="hero"></div>
 <div class="greet"><span id="greetText2">Assalam-o-Alaikum</span><br><small id="greetSub2">Have a Nice Day</small></div>
 <h3 class="center" data-en="Choose Your Language" data-ur="اپنی زبان منتخب کریں">Choose Your Language</h3>
@@ -192,7 +179,7 @@ el("pageFirst").classList.remove("hide");},2600);});
 <label data-en="Your Name" data-ur="آپ کا نام">Your Name</label><input>
 <label data-en="Shop Name" data-ur="دکان کا نام">Shop Name</label><input placeholder="Ahmed Rent A Car">
 <button type="button" class="w green" onclick="getLoc()" data-en="Add Location" data-ur="مقام شامل کریں">Add Location</button><p id="locText"></p>
-<label data-en="Shop Picture or Selfie" data-ur="دکان کی تصویر یا سیلفی">Shop Picture or Selfie</label><input type="file" accept="image/png,image/jpeg">
+<label data-en="Shop Picture or Selfie" data-ur="دکان کی تصویر یا سیلفی">Shop Picture or Selfie</label><input type="file" accept="image/*">
 <button type="button" class="w green" onclick="doneProfile()" data-en="Complete Profile" data-ur="پروفائل مکمل کریں">Complete Profile</button></div>
 <div id="custProfile" class="hide"><h3 data-en="Customer Profile" data-ur="گاہک کی پروفائل">Customer Profile</h3>
 <label data-en="Phone Number" data-ur="فون نمبر">Phone Number</label><input value="+92">
@@ -201,11 +188,11 @@ el("pageFirst").classList.remove("hide");},2600);});
 <label data-en="CNIC Number" data-ur="شناختی کارڈ نمبر">CNIC Number</label><input placeholder="35202-1234567-1">
 <label data-en="Your Name" data-ur="آپ کا نام">Your Name</label><input>
 <button type="button" class="w green" onclick="getLoc()" data-en="Add Location" data-ur="مقام شامل کریں">Add Location</button>
-<label data-en="Your Selfie" data-ur="آپ کی سیلفی">Your Selfie</label><input type="file" accept="image/png,image/jpeg">
+<label data-en="Your Selfie" data-ur="آپ کی سیلفی">Your Selfie</label><input type="file" accept="image/*">
 <button type="button" class="w green" onclick="doneProfile()" data-en="Complete Profile" data-ur="پروفائل مکمل کریں">Complete Profile</button></div>
 </div></div>
 <div id="pageMain" class="hide">
-<div style="max-width:430px;margin:0 auto;background:linear-gradient(180deg,#082f2e,#0b3d91);border-radius:0 0 26px 26px;overflow:hidden;position:relative;box-shadow:0 20px 50px #0009;padding-bottom:100px">
+<div style="max-width:430px;margin:0 auto;background:linear-gradient(180deg,#082f2e,#0b3d91);border-radius:0 0 26px 26px;overflow:hidden;position:relative;padding-bottom:100px">
 <div style="padding:14px;display:flex;align-items:center;gap:13px;direction:ltr">
 <button type="button" onclick="openMenu()" style="background:#16a34a;border:none;color:#fff;width:46px;height:46px;border-radius:14px;font-size:27px">☰</button>
 <b style="font-size:23px">Easy <span style="color:#4ade80">Service</span></b>
@@ -220,20 +207,16 @@ el("pageFirst").classList.remove("hide");},2600);});
 <button type="button" class="navbtn" data-sec="chat" onclick="openMessenger()"><span class="ic">💬</span><span data-en="Chat" data-ur="چیٹ">Chat</span></button></div>
 <div id="sideMenu" style="display:none;position:fixed;top:0;left:0;width:min(430px,100%);height:100dvh;background:linear-gradient(180deg,#02181f,#063b2e,#0b3d91);color:#fff;z-index:9999;overflow-y:auto;padding-bottom:110px">
 <div style="background:linear-gradient(90deg,#065f46,#0B5ED7);padding:13px;display:flex;gap:10px;align-items:center">
-<button type="button" onclick="closeAll()" style="background:#fff;border:none;width:38px;height:38px;border-radius:50%;flex:none">⬅️</button>
+<button type="button" onclick="closeAll()" style="background:#fff;border:none;width:38px;height:38px;border-radius:50%">⬅️</button>
 <b style="font-size:20px">Easy <span style="color:#4ade80">Service</span></b></div>
-<div style="background:linear-gradient(160deg,#064e3b,#0b8a5f);border:2px solid gold;border-radius:16px;padding:14px;text-align:center;color:#fff;margin:12px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25);position:relative">
+<div style="background:linear-gradient(160deg,#064e3b,#0b8a5f);border:2px solid gold;border-radius:16px;padding:14px;text-align:center;margin:12px 14px;position:relative">
 <button type="button" id="azanBtn" onclick="toggleAzan()" style="position:absolute;top:10px;right:10px;background:#fff;border:none;width:42px;height:42px;border-radius:50%;font-size:20px">🔊</button>
-<div style="font-size:30px">🕌</div><b data-en="Prayer is the key to success" data-ur="نماز کامیابی کی کنجی ہے" style="color:gold;font-size:17px">Prayer is the key to success</b><br><span data-en="Prayer Times" data-ur="نماز کے اوقات" style="font-size:13px">Prayer Times</span>
-<div style="background:rgba(255,255,255,.14);border-radius:10px;padding:8px 12px;margin-top:10px;text-align:left;line-height:1.9">
-<span data-en="Fajr" data-ur="فجر">Fajr</span> <b style="float:right">5:30</b><br>
-<span data-en="Dhuhr" data-ur="ظہر">Dhuhr</span> <b style="float:right">12:15</b><br>
-<span data-en="Asr" data-ur="عصر">Asr</span> <b style="float:right">3:45</b><br>
-<span data-en="Maghrib" data-ur="مغرب">Maghrib</span> <b style="float:right">6:30</b><br>
-<span data-en="Isha" data-ur="عشاء">Isha</span> <b style="float:right">8:00</b></div></div>
+<div style="font-size:30px">🕌</div><b data-en="Prayer is the key to success" data-ur="نماز کامیابی کی کنجی ہے" style="color:gold">Prayer is the key to success</b><br><span data-en="Prayer Times" data-ur="نماز کے اوقات">Prayer Times</span>
+<div style="background:rgba(255,255,255,.14);border-radius:10px;padding:8px 12px;margin-top:10px;text-align:left;line-height:1.9;direction:ltr">
+Fajr <b style="float:right">5:30</b><br>Dhuhr <b style="float:right">12:15</b><br>Asr <b style="float:right">3:45</b><br>Maghrib <b style="float:right">6:30</b><br>Isha <b style="float:right">8:00</b></div></div>
 <div class="menubox"><span id="shopName">Ahmed Rent A Car</span><br>
-<div id="modeLabel" style="color:gold;font-weight:bold;font-size:15px">Shopkeeper Mode</div>
-<div id="profileUserId" style="color:#fff;font-weight:bold;font-size:14px;margin:6px 0">ID: </div>
+<div id="modeLabel" style="color:gold;font-weight:bold">Shopkeeper Mode</div>
+<div id="profileUserId" style="font-weight:bold;margin:6px 0">ID: </div>
 <button type="button" id="modeBtn" class="w green" onclick="switchMode()">Switch to Customer</button></div>
 <div class="menuitem" onclick="closeAll();msg('Profile','پروفائل')">👤 <span data-en="Profile" data-ur="پروفائل">Profile</span></div>
 <div class="menuitem" onclick="openNotifs()">🔔 <span data-en="Notifications" data-ur="اطلاعات">Notifications</span></div>
@@ -244,18 +227,15 @@ el("pageFirst").classList.remove("hide");},2600);});
 <div class="menuitem" onclick="openSection('secLocation')">📍 <span data-en="Live Location" data-ur="لائیو مقام">Live Location</span></div>
 <div class="menuitem" onclick="openMessenger()">💬 <span data-en="Chat" data-ur="چیٹ">Chat</span></div>
 </div>
-     <div id="notifBox" class="fullpage">
+<div id="notifBox" class="fullpage">
 <button type="button" class="back" onclick="closeAll()">⬅️ <span data-en="Back" data-ur="واپس">Back</span></button>
-<h3>🔔 <span data-en="Notifications" data-ur="اطلاعات">Notifications</span></h3>
-<div id="notifList"></div>
-</div>
+<h3>🔔 <span data-en="Notifications" data-ur="اطلاعات">Notifications</span></h3><div id="notifList"></div></div>
 <div id="messengerBox" class="fullpage">
 <button type="button" class="back" onclick="closeAll()">⬅️ <span data-en="Back" data-ur="واپس">Back</span></button>
 <h3>💬 <span data-en="Chat" data-ur="چیٹ">Chat</span></h3>
 <div class="menuitem" onclick="openChat('Ahmed Rent A Car')">🟢 Ahmed Rent A Car</div>
 <div class="menuitem" onclick="openChat('Ali Motors')">🟢 Ali Motors</div>
-<div class="menuitem" onclick="openChat('Bilal Rent A Car')">🟢 Bilal Rent A Car</div>
-</div>
+<div class="menuitem" onclick="openChat('Bilal Rent A Car')">🟢 Bilal Rent A Car</div></div>
 <div id="chatBox" class="fullpage">
 <div style="display:flex;align-items:center;gap:8px">
 <button type="button" class="back" style="margin:0" onclick="openMessenger()">⬅️</button>
@@ -268,28 +248,20 @@ el("pageFirst").classList.remove("hide");},2600);});
 <div class="row" style="margin-top:10px">
 <button type="button" class="btn blue" onclick="document.getElementById('picInput').click()">🖼️ <span data-en="Send Picture" data-ur="تصویر بھیجیں">Send Picture</span></button>
 <button type="button" class="btn green" onclick="document.getElementById('vidInput').click()">🎬 <span data-en="Send Video" data-ur="ویڈیو بھیجیں">Send Video</span></button></div>
-<input id="picInput" type="file" accept="image/png,image/jpeg" style="display:none" onchange="sendPicture(this)">
-<input id="vidInput" type="file" accept="video/mp4" style="display:none" onchange="sendVideo(this)">
-</div>
+<input id="picInput" type="file" accept="image/*" style="display:none" onchange="sendPicture(this)">
+<input id="vidInput" type="file" accept="video/*" style="display:none" onchange="sendVideo(this)"></div>
 <div id="secOnline" class="hide">
 <button type="button" class="back" onclick="goBack()">⬅️ <span data-en="Back" data-ur="واپس">Back</span></button>
 <h2>🟢 <span data-en="Online Shops" data-ur="آن لائن دکانیں">Online Shops</span></h2>
-<div class="card"><img src="Toyota fortuner.jpg"><br>
-<b>Ahmed Rent A Car</b> <span class="badge">🟢 Online</span><br>
-🚗 Honda Civic<br>💰 Rs. 8,000 / <span data-en="Day" data-ur="دن">Day</span><br>
-📍 Lahore<br>⭐⭐⭐⭐⭐
+<div class="card"><img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800"><br>
+<b>Ahmed Rent A Car</b> <span class="badge">🟢 Online</span><br>🚗 Honda Civic<br>💰 Rs. 8,000 / <span data-en="Day" data-ur="دن">Day</span><br>📍 Lahore<br>⭐⭐⭐⭐⭐
 <button type="button" class="w green" onclick="openChat('Ahmed Rent A Car')" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button></div>
-<div class="card"><img src="Honda civic.jpg"><br>
-<b>Ali Motors</b> <span class="badge">🟢 Online</span><br>
-🚗 Toyota Corolla<br>💰 Rs. 7,000 / <span data-en="Day" data-ur="دن">Day</span><br>
-📍 Lahore<br>⭐⭐⭐⭐
+<div class="card"><img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800"><br>
+<b>Ali Motors</b> <span class="badge">🟢 Online</span><br>🚗 Toyota Corolla<br>💰 Rs. 7,000 / <span data-en="Day" data-ur="دن">Day</span><br>📍 Lahore<br>⭐⭐⭐⭐
 <button type="button" class="w green" onclick="openChat('Ali Motors')" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button></div>
-<div class="card"><img src="Toyota corolla.jpg"><br>
-<b>Bilal Rent A Car</b> <span class="badge">🟢 Online</span><br>
-🚗 Suzuki Alto<br>💰 Rs. 4,500 / <span data-en="Day" data-ur="دن">Day</span><br>
-📍 Lahore<br>⭐⭐⭐⭐
-<button type="button" class="w green" onclick="openChat('Bilal Rent A Car')" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button></div>
-</div>
+<div class="card"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"><br>
+<b>Bilal Rent A Car</b> <span class="badge">🟢 Online</span><br>🚗 Suzuki Alto<br>💰 Rs. 4,500 / <span data-en="Day" data-ur="دن">Day</span><br>📍 Lahore<br>⭐⭐⭐⭐
+<button type="button" class="w green" onclick="openChat('Bilal Rent A Car')" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button></div></div>
 <div id="secVerify" class="hide">
 <button type="button" class="back" onclick="goBack()">⬅️ <span data-en="Back" data-ur="واپس">Back</span></button>
 <h2>✅ <span data-en="Verification" data-ur="تصدیق">Verification</span></h2>
@@ -297,12 +269,10 @@ el("pageFirst").classList.remove("hide");},2600);});
 <div id="verifyUserId" style="background:#16a34a;color:#fff;font-weight:bold;padding:10px;border-radius:12px;text-align:center;margin:10px 0">ID: </div>
 <label>Shopkeeper ID</label><input id="vShopId" placeholder="SHOP-123456">
 <label>Customer ID</label><input id="vCustId" placeholder="CUST-123456">
-<label data-en="Shop Name" data-ur="دکان کا نام">Shop Name</label>
-<input id="fShop" value="Ahmed Rent A Car">
-<label data-en="Customer Name" data-ur="گاہک کا نام">Customer Name</label>
-<input id="fCust" value="Ali Raza">
+<label data-en="Shop Name" data-ur="دکان کا نام">Shop Name</label><input id="fShop" value="Ahmed Rent A Car">
+<label data-en="Customer Name" data-ur="گاہک کا نام">Customer Name</label><input id="fCust" value="Ali Raza">
 <label data-en="Customer Selfie" data-ur="گاہک کی سیلفی">Customer Selfie</label>
-<input type="file" accept="image/png,image/jpeg" onchange="previewSelfie(this)">
+<input type="file" accept="image/*" onchange="previewSelfie(this)">
 <img id="selfiePreview" class="hide" style="width:100%;height:200px;object-fit:cover;border-radius:16px;border:2px solid #22c55e;margin:8px 0">
 <label data-en="Car Model" data-ur="گاڑی کا ماڈل">Car Model</label>
 <select id="fCar" onchange="carChanged()">
@@ -312,14 +282,14 @@ el("pageFirst").classList.remove("hide");},2600);});
 <option>Suzuki Mehran</option><option>Suzuki Bolan</option><option>Suzuki Every</option><option>Kia Picanto</option><option>Kia Sportage</option></select>
 <div class="card"><img id="carPreview"><br><b id="carPreviewName">Honda Civic</b></div>
 <label data-en="Car Video" data-ur="گاڑی کی ویڈیو">Car Video</label>
-<input type="file" accept="video/mp4,video/*" onchange="previewCarVideo(this)">
+<input type="file" accept="video/*" onchange="previewCarVideo(this)">
 <video id="carVideoPreview" class="hide" controls style="width:100%;border-radius:16px;border:2px solid #38bdf8;margin:8px 0"></video>
 <label data-en="Car Number" data-ur="گاڑی کا نمبر">Car Number</label><input id="fCarNo" value="LEA-123">
 <label data-en="Days" data-ur="دن">Days</label><input id="fDays" type="number" value="3" oninput="calcFinal()">
 <label data-en="Rent Per Day" data-ur="ایک دن کا کرایہ">Rent Per Day</label><input id="fPerDay" type="number" value="8000" oninput="calcFinal()">
 <label data-en="Advance" data-ur="ایڈوانس">Advance</label><input id="fAdv" type="number" value="10000" oninput="calcFinal()">
 <div class="card" id="calcBox"></div>
-     <label data-en="Bank" data-ur="بینک">Bank</label>
+<label data-en="Bank" data-ur="بینک">Bank</label>
 <select id="fBank"><option>ABHI Microfinance Bank</option><option>Al Baraka Bank</option><option>Allied Bank</option><option>Apna Microfinance Bank</option>
 <option>ASA Microfinance Bank</option><option>Askari Bank</option><option>Bank AL Habib</option><option>Bank Alfalah</option><option>Bank Makramah</option><option>Bank of China</option>
 <option>Bank of Khyber</option><option>Bank of Punjab</option><option>BankIslami</option><option>Citibank Pakistan</option><option>Deutsche Bank</option><option>Dubai Islamic Bank</option>
@@ -331,34 +301,20 @@ el("pageFirst").classList.remove("hide");},2600);});
 <option>Zarai Taraqiati Bank</option></select>
 <label data-en="Shopkeeper OTP" data-ur="دکاندار کا او ٹی پی">Shopkeeper OTP</label><input id="o1" placeholder="123456">
 <label data-en="Customer OTP" data-ur="گاہک کا او ٹی پی">Customer OTP</label><input id="o2" placeholder="123456">
-<button type="button" class="w blue" onclick="verifyOTP()" data-en="Verify OTP" data-ur="او ٹی پی کی تصدیق کریں">Verify OTP</button>
-<p id="otpOk"></p>
+<button type="button" class="w blue" onclick="verifyOTP()" data-en="Verify OTP" data-ur="او ٹی پی کی تصدیق کریں">Verify OTP</button><p id="otpOk"></p>
 <label>Customer Fingerprint</label>
 <canvas id="fpC" width="300" height="120" style="border:2px dashed #888;border-radius:10px;background:#fff;width:100%;touch-action:none"></canvas>
 <button type="button" class="w" onclick="clearFP('fpC')">Clear Customer Fingerprint</button>
 <label>Shopkeeper Fingerprint</label>
 <canvas id="fpS" width="300" height="120" style="border:2px dashed #888;border-radius:10px;background:#fff;width:100%;touch-action:none"></canvas>
 <button type="button" class="w" onclick="clearFP('fpS')">Clear Shopkeeper Fingerprint</button>
-<script>
-function setupFP(id){var c=document.getElementById(id),x=c.getContext('2d'),d=false;x.lineWidth=3;x.lineCap='round';function p(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}c.onpointerdown=function(e){d=true;var a=p(e);x.beginPath();x.moveTo(a[0],a[1])};c.onpointermove=function(e){if(!d)return;var a=p(e);x.lineTo(a[0],a[1]);x.stroke()};c.onpointerup=c.onpointerleave=function(){d=false}}
-function clearFP(id){var c=document.getElementById(id);c.getContext('2d').clearRect(0,0,c.width,c.height)}
-setupFP('fpC');setupFP('fpS');
-function makeUserId(){var oldId=localStorage.getItem("easyServiceUserId");if(oldId){return oldId;}
-var prefix=(ROLE=="shop")?"SHOP":"CUST";var num=Math.floor(100000+Math.random()*900000);
-var newId=prefix+"-"+num;localStorage.setItem("easyServiceUserId",newId);return newId;}
-</script>
-<button type="button" class="w green" onclick="payNow()" data-en="Pay Now" data-ur="ابھی ادائیگی کریں">Pay Now</button>
-<p id="payOk"></p>
+<button type="button" class="w green" onclick="payNow()" data-en="Pay Now" data-ur="ابھی ادائیگی کریں">Pay Now</button><p id="payOk"></p>
 <div id="slipReady" class="hide">
 <button type="button" class="w blue" onclick="showSlip()" data-en="Show Slip" data-ur="پرچی دیکھیں">Show Slip</button>
-<button type="button" class="w green" onclick="downloadSlip()" data-en="Download Slip" data-ur="پرچی ڈاؤن لوڈ کریں">Download Slip</button>
-</div>
-<div id="finalLetter" class="card hide">
-<div id="watermark"></div>
+<button type="button" class="w green" onclick="downloadSlip()" data-en="Download Slip" data-ur="پرچی ڈاؤن لوڈ کریں">Download Slip</button></div>
+<div id="finalLetter" class="card hide"><div id="watermark"></div>
 <div class="logo"><span>Easy</span> <b>Service</b></div><div class="sub">RENT A CAR</div>
-<h3 class="center" id="lhShopName">AHMED RENT A CAR</h3>
-<img id="slipCarImg"><p id="letterBody"></p>
-</div>
+<h3 class="center" id="lhShopName">AHMED RENT A CAR</h3><img id="slipCarImg"><p id="letterBody"></p></div>
 </div>
 <div id="secAddCars" class="hide">
 <button type="button" class="back" onclick="goBack()">⬅️ <span data-en="Back" data-ur="واپس">Back</span></button>
@@ -374,28 +330,23 @@ var newId=prefix+"-"+num;localStorage.setItem("easyServiceUserId",newId);return 
 <label data-en="Out of City Rent Per Day" data-ur="شہر سے باہر کا ایک دن کا کرایہ">Out of City Rent Per Day</label><input id="outRent" type="number" value="12000">
 <label data-en="Shop Location" data-ur="دکان کی لوکیشن">Shop Location</label><input id="adLocation" type="text" placeholder="Area, City">
 <label data-en="Shopkeeper Mobile Number" data-ur="دکاندار کا موبائل نمبر">Shopkeeper Mobile Number</label><input id="adPhone" type="tel" placeholder="03xx-xxxxxxx">
-<label data-en="Car Picture" data-ur="گاڑی کی تصویر">Car Picture</label><input type="file" accept="image/png,image/jpeg">
-<button type="button" class="w green" onclick="postAd()" data-en="Post Ad" data-ur="اشتہار لگائیں">Post Ad</button>
-</div>
-<div class="card"><img src="Honda city.jpg"><br><b>Toyota Fortuner</b> <span class="badge">🟢 Online</span><br>
+<label data-en="Car Picture" data-ur="گاڑی کی تصویر">Car Picture</label><input type="file" accept="image/*">
+<button type="button" class="w green" onclick="postAd()" data-en="Post Ad" data-ur="اشتہار لگائیں">Post Ad</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1568844293986-8d0400bd4745?w=800"><br><b>Toyota Fortuner</b> <span class="badge">🟢 Online</span><br>
 💰 Rs. 25,000 / <span data-en="Day" data-ur="دن">Day</span><br>📍 Lahore
 <button type="button" class="w green" onclick="openChat('Ahmed Rent A Car')" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button></div>
-<div class="card"><img src="Suzuki cultus.jpg"><br><b>Kia Sportage</b> <span class="badge">🟢 Online</span><br>
+<div class="card"><img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800"><br><b>Kia Sportage</b> <span class="badge">🟢 Online</span><br>
 💰 Rs. 15,000 / <span data-en="Day" data-ur="دن">Day</span><br>📍 Lahore
-<button type="button" class="w green" onclick="openChat('Ali Motors')" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button></div>
-</div>
+<button type="button" class="w green" onclick="openChat('Ali Motors')" data-en="Send Message" data-ur="پیغام بھیجیں">Send Message</button></div></div>
 <div id="secLocation" class="hide">
 <button type="button" class="back" onclick="goBack()">⬅️ <span data-en="Back" data-ur="واپس">Back</span></button>
 <h2>📍 <span data-en="Live Location" data-ur="لائیو مقام">Live Location</span></h2>
 <div class="card"><b>Honda Civic</b><br>Ahmed Rent A Car <span class="badge">🟢 In City</span><br>Rate: Rs 8,000 / Day<br>
-<button type="button" class="w blue" onclick="showLoc('Ahmed Rent A Car','Honda Civic','honda civic.jpg')" data-en="See Location" data-ur="مقام دیکھیں">See Location</button></div>
+<button type="button" class="w blue" onclick="showLoc('Ahmed Rent A Car','Honda Civic','https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800')" data-en="See Location" data-ur="مقام دیکھیں">See Location</button></div>
 <div class="card"><b>Toyota Corolla</b><br>Ali Motors <span style="background:gold;color:#000;padding:2px 8px;border-radius:10px;font-weight:bold">⭐ Out of City</span><br>Out of City Rate: Rs 12,000 / Day<br>
 <button type="button" class="w blue" onclick="showLoc('Ali Motors','Toyota Corolla','https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800')" data-en="See Location" data-ur="مقام دیکھیں">See Location</button></div>
 <div class="card"><b>Suzuki Alto</b><br>Bilal Rent A Car <span class="badge">🟢 In City</span><br>Rate: Rs 5,000 / Day<br>
 <button type="button" class="w blue" onclick="showLoc('Bilal Rent A Car','Suzuki Alto','https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800')" data-en="See Location" data-ur="مقام دیکھیں">See Location</button></div>
-<div id="locDetail" class="card hide"></div>
-</div>
-</div></div></div>
-</body></html>                          
-#secOnline,#secVerify,#secAddCars,#secLocation{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:100dvh;overflow-y:auto;background:linear-gradient(180deg,#ffffff,#ecfdf5);color:#0f172a;z-index:9997;padding:18px;padding-bottom:110px}
-</style>
+<div id="locDetail" class="card hide"></div></div>
+</div></div>
+</body></html>
