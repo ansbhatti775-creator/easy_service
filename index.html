@@ -113,8 +113,12 @@ function calcFinal(){if(!el("fDays"))return{total:0,advance:0,remaining:0};
 var d=+el("fDays").value||0,p=+el("fPerDay").value||0,a=+el("fAdv").value||0,t=p?d/(1/p):0,r=Math.max(0,t-a);
 el("calcBox").innerHTML=(LANG=="ur"?"کل کرایہ: ":"Total Rent: ")+"Rs. "+t+"<br>"+(LANG=="ur"?"ایڈوانس: ":"Advance: ")+"Rs. "+a+"<br><b>"+(LANG=="ur"?"باقی رقم: ":"Remaining Amount: ")+"Rs. "+r+"</b>";
 return{total:t,advance:a,remaining:r};}
-var CARIMG={"Honda Civic":"civic.jpg","Honda City":"city.jpg","Honda Accord":"accord.jpg","Honda BR-V":"brv.jpg","Honda HR-V":"hrv.jpg","Honda CR-V":"crv.jpg","Toyota Corolla":"corolla.jpg","Toyota Yaris":"yaris.jpg","Toyota Camry":"camry.jpg","Toyota Fortuner":"fortuner.jpg","Toyota Revo":"revo.jpg","Toyota Land Cruiser":"landcruiser.jpg","Toyota Prado":"prado.jpg","Toyota Hiace":"hiace.jpg","Suzuki Alto":"alto.jpg","Suzuki Cultus":"cultus.jpg","Suzuki Wagon R":"wagonr.jpg","Suzuki Swift":"swift.jpg","Suzuki Mehran":"mehran.jpg","Suzuki Bolan":"bolan.jpg","Suzuki Every":"every.jpg","Kia Picanto":"picanto.jpg","Kia Sportage":"sportage.jpg"};
+var CARIMG={"Honda Civic":"Honda civic.jpg","Honda City":"Honda city.jpg","Honda Accord":"Honda accord.jpg","Honda BR-V":"Honda br-v.jpg","Honda HR-V":"Honda hr-v.jpg","Honda CR-V":"Honda cr-v.jpg","Toyota Corolla":"Toyota corolla.jpg","Toyota Yaris":"Toyota yaris.jpg","Toyota Camry":"Toyota camry.jpg","Toyota Fortuner":"Toyota fortuner.jpg","Toyota Revo":"Toyota revo.jpg","Toyota Land Cruiser":"Toyota land cruiser.jpg","Toyota Prado":"Toyota prado.jpg","Toyota Hiace":"Toyota hiace.jpg","Suzuki Alto":"Suzuki alto.jpg","Suzuki Cultus":"Suzuki cultus.jpg","Suzuki Wagon R":"Suzuki wagon r.jpg","Suzuki Swift":"Suzuki swift.jpg","Suzuki Mehran":"Suzuki mehran.jpg","Suzuki Bolan":"Suzuki bolan.jpg","Suzuki Every":"Suzuki every.jpg","Kia Picanto":"Kia picanto.jpg","Kia Sportage":"Kia sportage.jpg"};
 function carChanged(){var c=el("fCar").value;el("carPreview").src=CARIMG[c]||CARIMG["Honda Civic"];el("carPreviewName").innerText=c;}
+function previewSelfie(i){if(i.files&&i.files[0]){var r=new FileReader();r.onload=function(e){el("selfiePreview").src=e.target.result;el("selfiePreview").classList.remove("hide")};r.readAsDataURL(i.files[0]);
+addNotif("Customer selfie has been added","گاہک کی سیلفی شامل ہو گئی ہے");}}
+function previewCarVideo(i){if(i.files&&i.files[0]){el("carVideoPreview").src=URL.createObjectURL(i.files[0]);el("carVideoPreview").classList.remove("hide");
+addNotif("Car video has been added","گاڑی کی ویڈیو شامل ہو گئی ہے");}}
 function verifyOTP(){if(!isShopkeeper)return notAllowed();
 if(!el("vShopId").value||!el("vCustId").value){msg("Please enter Shopkeeper ID and Customer ID","براہ کرم دکاندار اور گاہک دونوں کی آئی ڈی درج کریں");return}
 if(el("o1").value&&el("o2").value){otpDone=true;el("otpOk").innerText=LANG=="ur"?"او ٹی پی کی تصدیق ہو گئی ہے":"The OTP has been verified";checkSlip();
@@ -275,6 +279,9 @@ el("pageFirst").classList.remove("hide");},2600);});
 <input id="fShop" value="Ahmed Rent A Car">
 <label data-en="Customer Name" data-ur="گاہک کا نام">Customer Name</label>
 <input id="fCust" value="Ali Raza">
+<label data-en="Customer Selfie" data-ur="گاہک کی سیلفی">Customer Selfie</label>
+<input type="file" accept="image/png,image/jpeg" onchange="previewSelfie(this)">
+<img id="selfiePreview" class="hide" style="width:100%;height:200px;object-fit:cover;border-radius:16px;border:2px solid #22c55e;margin:8px 0">
 <label data-en="Car Model" data-ur="گاڑی کا ماڈل">Car Model</label>
 <select id="fCar" onchange="carChanged()">
 <option>Honda Civic</option><option>Honda City</option><option>Honda Accord</option><option>Honda BR-V</option><option>Honda HR-V</option><option>Honda CR-V</option>
@@ -282,6 +289,9 @@ el("pageFirst").classList.remove("hide");},2600);});
 <option>Toyota Prado</option><option>Toyota Hiace</option><option>Suzuki Alto</option><option>Suzuki Cultus</option><option>Suzuki Wagon R</option><option>Suzuki Swift</option>
 <option>Suzuki Mehran</option><option>Suzuki Bolan</option><option>Suzuki Every</option><option>Kia Picanto</option><option>Kia Sportage</option></select>
 <div class="card"><img id="carPreview"><br><b id="carPreviewName">Honda Civic</b></div>
+<label data-en="Car Video" data-ur="گاڑی کی ویڈیو">Car Video</label>
+<input type="file" accept="video/mp4,video/*" onchange="previewCarVideo(this)">
+<video id="carVideoPreview" class="hide" controls style="width:100%;border-radius:16px;border:2px solid #38bdf8;margin:8px 0"></video>
 <label data-en="Car Number" data-ur="گاڑی کا نمبر">Car Number</label><input id="fCarNo" value="LEA-123">
 <label data-en="Days" data-ur="دن">Days</label><input id="fDays" type="number" value="3" oninput="calcFinal()">
 <label data-en="Rent Per Day" data-ur="ایک دن کا کرایہ">Rent Per Day</label><input id="fPerDay" type="number" value="8000" oninput="calcFinal()">
