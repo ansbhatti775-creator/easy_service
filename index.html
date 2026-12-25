@@ -375,46 +375,109 @@ var big=(i===2);
 b.innerHTML='<span style="display:flex;align-items:center;justify-content:center;width:'+(big?76:60)+'px;height:'+(big?76:60)+'px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#64b5f6,#1565c0 65%,#0d47a1);border:2px solid rgba(255,255,255,.65);box-shadow:0 4px 10px rgba(0,0,0,.35);margin-top:-30px;">'+icons[i]+'</span><span style="color:#fff;font-size:13px;font-weight:bold;margin-top:3px;">'+labels[i]+'</span>';
 });
 })();
-</script>
- <script>
+<script>
 (function(){
 var sm=document.getElementById('sideMenu'); if(!sm)return;
 var id=(typeof makeUserId==='function')?makeUserId():(localStorage.getItem('easyServiceUserId')||'');
-var mode=(typeof isShopkeeper!=='undefined'&&isShopkeeper)?'دکاندار موڈ':'کسٹمر موڈ';
-var name=localStorage.getItem('myName')||'Ahmed Rent A Car';
-function btn(icon,label,page){return '<button onclick="showPage(\''+page+'\')" style="display:flex;align-items:center;gap:14px;width:100%;padding:15px 18px;background:#fff;border:none;border-bottom:1px solid #eee;font-size:17px;font-weight:bold;color:#123;cursor:pointer;"><span style="font-size:22px;">'+icon+'</span>'+label+'<span style="margin-right:auto;color:#999;">‹</span></button>';}
-sm.innerHTML='<div style="height:100%;overflow-y:auto;background:#fff;font-family:sans-serif;">'
-+'<div style="background:linear-gradient(135deg,#00a651,#007a3d);color:#fff;text-align:center;padding:26px 10px 18px;">'
-+'<div style="width:92px;height:92px;border-radius:50%;background:#fff;font-size:42px;display:flex;align-items:center;justify-content:center;margin:0 auto;border:4px solid #ffd600;">👤</div>'
+var shop=(typeof isShopkeeper!=='undefined'&&isShopkeeper);
+var mode=shop?'شاپ کیپر':'کسٹمر';
+var g=function(k,d){return localStorage.getItem(k)||d||'';};
+var name=g('myName',shop?'Ahmed Rent A Car':'');
+function btn(i,l,p){return '<button onclick="openPage(\''+p+'\')" style="display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;background:#fff;border:none;border-bottom:1px solid #eee;font-size:17px;font-weight:bold;color:#123;cursor:pointer;text-align:right;"><span style="font-size:22px;">'+i+'</span>'+l+'</button>';}
+sm.innerHTML='<div style="height:100%;overflow-y:auto;background:#fff;font-family:sans-serif;direction:rtl;">'
++'<div style="background:linear-gradient(135deg,#00a651,#007a3d);color:#fff;text-align:center;padding:24px 10px 16px;">'
++'<img id="smPhoto" src="'+g('myPhoto')+'" style="width:92px;height:92px;border-radius:50%;object-fit:cover;background:#fff;border:4px solid #ffd600;display:'+(g('myPhoto')?'block':'none')+';margin:0 auto;">'
++'<div id="smIcon" style="width:92px;height:92px;border-radius:50%;background:#fff;font-size:42px;display:'+(g('myPhoto')?'none':'flex')+';align-items:center;justify-content:center;margin:0 auto;border:4px solid #ffd600;">👤</div>'
 +'<div style="font-size:22px;font-weight:bold;margin-top:10px;">'+name+'</div>'
-+'<div style="color:#ffd600;font-size:18px;">★★★★★</div>'
++'<div style="color:#ffd600;">★★★★★</div>'
 +'<div style="font-size:14px;">'+mode+' • ID: '+id+'</div></div>'
++'<div style="background:#e8f5e9;color:#007a3d;text-align:center;padding:6px;font-size:13px;font-weight:bold;border-bottom:1px solid #c8e6c9;">🕌 اذان: '+(g('azanOn','1')==='1'?'آن':'آف')+'</div>'
 +btn('👤','پروفائل','profile')+btn('🔔','نوٹیفکیشن','notif')
 +btn('📄','اسٹیٹمنٹ','statement')+btn('⚙️','سیٹنگ','settings')
 +btn('🎧','سپورٹ','support')+btn('👥','انوائٹ فرینڈ','invite')
 +'<div style="display:flex;gap:10px;padding:16px;">'
-+'<button style="flex:1;padding:14px;border:none;border-radius:12px;background:#00a651;color:#fff;font-size:16px;font-weight:bold;">کسٹمر موڈ</button>'
-+'<button style="flex:1;padding:14px;border:none;border-radius:12px;background:#1565c0;color:#fff;font-size:16px;font-weight:bold;">شاپ کیپر موڈ</button></div>'
-+'<div style="text-align:center;padding:6px 0 20px;font-size:26px;">📘 &nbsp; 📷</div>'
-+'<div id="smPage" style="padding:0 16px 24px;"></div></div>';
-window.showPage=function(p){
-var el=document.getElementById('smPage'),h='';
-if(p==='profile')h='<h3>پروفائل</h3><p>آئی ڈی: <b>'+id+'</b></p><p>نام: <b>'+name+'</b></p><p>فون نمبر: '+(localStorage.getItem('myPhone')||'درج نہیں')+'</p><p>شناختی کارڈ: '+(localStorage.getItem('myCNIC')||'درج نہیں')+'</p><button onclick="editProfile()" style="width:100%;padding:12px;background:#00a651;color:#fff;border:none;border-radius:10px;font-weight:bold;">نام / دکان کا نام بدلیں</button>';
-if(p==='notif')h='<h3>نوٹیفکیشن</h3><p>ابھی کوئی نوٹیفکیشن نہیں۔ ایپ کی ہر اطلاع یہاں آئے گی۔</p>';
-if(p==='statement')h='<h3>اسٹیٹمنٹ</h3><p>آئی ڈی: <b>'+id+'</b></p><div style="display:flex;gap:6px;"><button style="flex:1;padding:10px;border-radius:8px;border:none;background:#00a651;color:#fff;font-weight:bold;">Day</button><button style="flex:1;padding:10px;border-radius:8px;border:1px solid #ccc;background:#fff;">Week</button><button style="flex:1;padding:10px;border-radius:8px;border:1px solid #ccc;background:#fff;">Month</button></div><div style="text-align:center;margin:18px 0;"><div style="color:#555;">آج کی خالص آمدنی</div><div style="font-size:34px;font-weight:bold;color:#007a3d;">PKR 0</div></div><p>لیٹر ہیڈ: 0 • کسٹمر: 0 • فی گاڑی: PKR 0</p><p>Received: PKR 0<br><small>فیس اور ٹیکس کٹ کر باقی: PKR 0</small></p><button onclick="showYear()" style="width:100%;padding:14px;background:#1565c0;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:bold;">1 Year</button><h4>پیپر ہسٹری</h4><p>جب تصدیقی پیپر نکلے گا تو اسی آئی ڈی کے ساتھ یہاں خود محفوظ ہو جائے گا۔</p>';
-if(p==='settings')h='<h3>سیٹنگ</h3><p>زبان: اردو / English</p><p>نوٹیفکیشن: آن</p><p>اذان کی آواز: آن</p><p>لوکیشن: آن</p><p>پاس ورڈ بدلیں</p><p style="color:red;font-weight:bold;">لاگ آؤٹ</p>';
-if(p==='support')h='<h3>سپورٹ</h3><p>مدد کے لیے رابطہ کریں۔</p><button style="width:100%;padding:12px;background:#25d366;color:#fff;border:none;border-radius:10px;font-weight:bold;">واٹس ایپ پر رابطہ</button>';
-if(p==='invite')h='<h3>انوائٹ فرینڈ</h3><p>یہ لنک دوستوں کو بھیجو:</p><p style="word-break:break-all;background:#f1f8e9;padding:10px;border-radius:8px;">'+location.href+'</p><button onclick="shareApp()" style="width:100%;padding:12px;background:#1565c0;color:#fff;border:none;border-radius:10px;font-weight:bold;">لنک شیئر کریں</button>';
-el.innerHTML=h;el.scrollIntoView({behavior:'smooth'});
++'<button style="flex:1;padding:14px;border:none;border-radius:12px;background:#00a651;color:#fff;font-weight:bold;">کسٹمر موڈ</button>'
++'<button style="flex:1;padding:14px;border:none;border-radius:12px;background:#1565c0;color:#fff;font-weight:bold;">شاپ کیپر موڈ</button></div>'
++'<div style="text-align:center;font-size:26px;padding-bottom:20px;">📘 &nbsp; 📷</div></div>'
++'<div id="fullPage" style="display:none;position:fixed;inset:0;background:#f4f6f8;z-index:99999;overflow-y:auto;font-family:sans-serif;direction:rtl;"></div>';
+function head(t){return '<div style="background:linear-gradient(135deg,#00a651,#1565c0);color:#fff;padding:16px;display:flex;align-items:center;gap:12px;"><button onclick="closePage()" style="background:#fff;color:#007a3d;border:none;border-radius:8px;padding:8px 14px;font-weight:bold;">واپس</button><span style="font-size:20px;font-weight:bold;">'+t+'</span></div><div style="padding:16px;">';}
+function field(l,k,v,ph){return '<label style="font-weight:bold;">'+l+'</label><input id="'+k+'" value="'+v+'" placeholder="'+ph+'" style="width:100%;padding:13px;margin:6px 0 14px;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;">';}
+window.closePage=function(){document.getElementById('fullPage').style.display='none';};
+window.openPage=function(p){
+var fp=document.getElementById('fullPage'),h='';
+if(p==='profile'){h=head('پروفائل')
++'<div style="text-align:center;"><span style="background:'+(shop?'#1565c0':'#00a651')+';color:#fff;padding:6px 18px;border-radius:20px;font-weight:bold;">'+mode+'</span><p>آئی ڈی: <b>'+id+'</b></p>'
++'<label style="display:inline-block;background:#00a651;color:#fff;padding:12px 20px;border-radius:10px;font-weight:bold;cursor:pointer;">📷 تصویر لگائیں<input type="file" accept="image/*" onchange="setPhoto(this)" style="display:none;"></label></div><br>'
++field('پورا نام','fName',g('myFullName'),'اپنا نام لکھیں')
++(shop?field('دکان کا نام','fShop',name,'دکان کا نام لکھیں'):'')
++field('فون نمبر','fPhone',g('myPhone'),'03XX-XXXXXXX')
++field('شناختی کارڈ نمبر','fCNIC',g('myCNIC'),'XXXXX-XXXXXXX-X')
++'<button onclick="setFinger()" style="width:100%;padding:14px;background:#fff;border:2px solid #1565c0;color:#1565c0;border-radius:12px;font-size:16px;font-weight:bold;margin-bottom:12px;">👆 فنگر پرنٹ لگائیں '+(g('myFinger')?'✓ لگا ہوا ہے':'')+'</button>'
++'<button onclick="saveProfile()" style="width:100%;padding:15px;background:#00a651;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:bold;">محفوظ کریں</button></div>';}
+if(p==='notif'){h=head('اطلاعات');
+var list=[];try{list=JSON.parse(localStorage.getItem('notifications')||localStorage.getItem('notifs')||'[]');}catch(e){}
+if(!list.length)list=[{t:'Easy Service میں خوش آمدید، آپ کی آئی ڈی ہے '+id}];
+list.forEach(function(n){h+='<div style="background:linear-gradient(135deg,#00a651,#1565c0);color:#fff;padding:16px;border-radius:14px;margin-bottom:12px;font-weight:bold;">🔔 '+(n.t||n.text||n)+'</div>';});
+h+='</div>';}
+if(p==='statement'){h=head('اسٹیٹمنٹ')+statementHTML('day')+'</div>';}
+if(p==='settings'){h=head('سیٹنگ')
++tog('زبان اردو / English','lang')+tog('نوٹیفکیشن','notifOn')+tog('اذان کی آواز','azanOn')+tog('لوکیشن','locOn')
++'<button onclick="alert(\'پاس ورڈ بدلنے کا صفحہ جلد آئے گا\')" style="width:100%;padding:15px;background:#fff;border:1px solid #ddd;border-radius:12px;font-size:16px;font-weight:bold;margin-bottom:12px;">پاس ورڈ بدلیں</button>'
++'<button onclick="doLogout()" style="width:100%;padding:15px;background:#d32f2f;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:bold;">لاگ آؤٹ</button></div>';}
+if(p==='support'){h=head('سپورٹ')+'<p>مدد کے لیے رابطہ کریں، ہم جلد جواب دیں گے۔</p><button style="width:100%;padding:15px;background:#25d366;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:bold;">واٹس ایپ پر رابطہ</button></div>';}
+if(p==='invite'){h=head('انوائٹ فرینڈ')+'<p>یہ لنک دوستوں کو بھیجو، فیس بک، واٹس ایپ یا ای میل پر:</p><p style="word-break:break-all;background:#e8f5e9;padding:14px;border-radius:10px;">'+location.href+'</p><button onclick="shareApp()" style="width:100%;padding:15px;background:#1565c0;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:bold;">لنک شیئر کریں</button></div>';}
+fp.innerHTML=h;fp.style.display='block';fp.scrollTop=0;
 };
-window.editProfile=function(){var n=prompt('نیا نام / دکان کا نام',name);if(n){localStorage.setItem('myName',n);location.reload();}};
+function tog(l,k){var on=g(k,'1')==='1';return '<button onclick="flip(\''+k+'\')" style="display:flex;justify-content:space-between;width:100%;padding:15px;background:#fff;border:1px solid #ddd;border-radius:12px;font-size:16px;font-weight:bold;margin-bottom:12px;"><span>'+l+'</span><span style="color:'+(on?'#00a651':'#d32f2f')+';">'+(on?'آن':'آف')+'</span></button>';}
+window.flip=function(k){localStorage.setItem(k,g(k,'1')==='1'?'0':'1');openPage('settings');};
+window.doLogout=function(){closePage();alert('لاگ آؤٹ ہو گئے');location.reload();};
+window.setPhoto=function(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){localStorage.setItem('myPhoto',r.result);location.reload();};r.readAsDataURL(f);};
+window.setFinger=function(){localStorage.setItem('myFinger','1');alert('فنگر پرنٹ محفوظ ہو گیا');openPage('profile');};
+window.saveProfile=function(){
+localStorage.setItem('myFullName',document.getElementById('fName').value);
+var s=document.getElementById('fShop');if(s)localStorage.setItem('myName',s.value);
+localStorage.setItem('myPhone',document.getElementById('fPhone').value);
+localStorage.setItem('myCNIC',document.getElementById('fCNIC').value);
+alert('پروفائل محفوظ ہو گئی');location.reload();
+};
 window.shareApp=function(){if(navigator.share)navigator.share({title:'Easy Service',url:location.href});else{navigator.clipboard.writeText(location.href);alert('لنک کاپی ہو گیا');}};
+function papers(){try{return JSON.parse(localStorage.getItem('statement_'+id)||'[]');}catch(e){return[];}}
+window.addToStatement=function(amount,customerId){var a=papers();a.push({date:new Date().toISOString(),amount:amount||0,customer:customerId||'',shop:id});localStorage.setItem('statement_'+id,JSON.stringify(a));};
+function statementHTML(range){
+var now=new Date(),a=papers().filter(function(x){var d=new Date(x.date);
+if(range==='day')return d.toDateString()===now.toDateString();
+if(range==='week')return now-d<7*864e5;
+if(range==='month')return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();
+return true;});
+var total=a.reduce(function(s,x){return s+(+x.amount||0);},0);
+function tab(l,r){return '<button onclick="showStatement(\''+r+'\')" style="flex:1;padding:12px;border-radius:10px;border:none;font-weight:bold;background:'+(range===r?'#00a651':'#e0e0e0')+';color:'+(range===r?'#fff':'#333')+';">'+l+'</button>';}
+var h='<p style="text-align:center;">'+mode+' • آئی ڈی: <b>'+id+'</b></p>'
++'<div style="display:flex;gap:6px;">'+tab('Day','day')+tab('Week','week')+tab('Month','month')+'</div>'
++'<div style="background:#fff;border-radius:16px;text-align:center;padding:24px;margin:16px 0;"><div style="color:#555;">خالص آمدنی</div><div style="font-size:38px;font-weight:bold;color:#007a3d;">PKR '+total+'</div>'
++'<p>لیٹر ہیڈ: '+a.length+' &nbsp;•&nbsp; فی گاڑی: PKR '+(a.length?Math.round(total/a.length):0)+'</p>'
++'<p>Received: PKR '+total+'<br><small>فیس اور ٹیکس کٹ کر باقی: PKR '+total+'</small></p></div>'
++'<button onclick="showYear()" style="width:100%;padding:15px;background:#1565c0;color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:bold;">1 Year</button>'
++'<h3>پیپر ہسٹری</h3>';
+if(!a.length)h+='<p>ابھی کوئی لیٹر ہیڈ محفوظ نہیں۔</p>';
+a.forEach(function(x){h+='<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:10px;">📄 '+new Date(x.date).toLocaleDateString()+'<br>کسٹمر آئی ڈی: '+(x.customer||'—')+'<br><b>PKR '+x.amount+'</b></div>';});
+return h;
+}
+window.showStatement=function(r){document.getElementById('fullPage').innerHTML=head('اسٹیٹمنٹ')+statementHTML(r)+'</div>';};
 window.showYear=function(){
-var m=['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'],h='<h3>1 Year</h3><p>آئی ڈی: <b>'+id+'</b></p>';
-m.forEach(function(x){h+='<button onclick="showMonth(\''+x+'\')" style="display:flex;justify-content:space-between;width:100%;padding:14px;background:#fff;border:1px solid #ddd;border-radius:10px;margin-bottom:8px;font-size:16px;font-weight:bold;"><span>'+x+'</span><span style="color:#007a3d;">PKR 0</span></button>';});
-document.getElementById('smPage').innerHTML=h;
+var m=['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'],a=papers(),h=head('1 Year')+'<p>آئی ڈی: <b>'+id+'</b></p>';
+m.forEach(function(x,i){var t=a.filter(function(p){return new Date(p.date).getMonth()===i;}).reduce(function(s,p){return s+(+p.amount||0);},0);
+h+='<button onclick="showMonth('+i+')" style="display:flex;justify-content:space-between;width:100%;padding:16px;background:#fff;border:1px solid #ddd;border-radius:12px;margin-bottom:10px;font-size:17px;font-weight:bold;"><span>'+x+'</span><span style="color:#007a3d;">PKR '+t+'</span></button>';});
+document.getElementById('fullPage').innerHTML=h+'</div>';
 };
-window.showMonth=function(m){document.getElementById('smPage').innerHTML='<h3>'+m+'</h3><p>آمدنی: <b>PKR 0</b></p><p>اس مہینے کے لیٹر ہیڈ یہاں لائنوں میں آئیں گے، تاریخ اور آئی ڈی کے ساتھ۔</p><button onclick="showYear()" style="width:100%;padding:12px;background:#1565c0;color:#fff;border:none;border-radius:10px;font-weight:bold;">واپس 12 مہینے</button>';};
+window.showMonth=function(i){
+var m=['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
+var a=papers().filter(function(p){return new Date(p.date).getMonth()===i;});
+var h=head(m[i])+'<p>آمدنی: <b>PKR '+a.reduce(function(s,p){return s+(+p.amount||0);},0)+'</b></p><h3>اس مہینے کے لیٹر ہیڈ</h3>';
+if(!a.length)h+='<p>اس مہینے کوئی پیپر محفوظ نہیں۔</p>';
+a.forEach(function(x){h+='<div style="background:#fff;padding:14px;border-radius:12px;margin-bottom:10px;">📄 '+new Date(x.date).toLocaleDateString()+' • کسٹمر: '+(x.customer||'—')+'<br><b>PKR '+x.amount+'</b></div>';});
+h+='<button onclick="showYear()" style="width:100%;padding:14px;background:#1565c0;color:#fff;border:none;border-radius:12px;font-weight:bold;">واپس 12 مہینے</button></div>';
+document.getElementById('fullPage').innerHTML=h;
+};
 })();
 </script>
 </body></html>
