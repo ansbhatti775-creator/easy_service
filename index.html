@@ -379,14 +379,14 @@ b.innerHTML='<span style="display:flex;align-items:center;justify-content:center
 <script>
 (function(){
 function killOld(){
- document.querySelectorAll('body *').forEach(e=>{
-  if(e.closest('#newMenu,#newPage,#newBtn'))return;
-  const r=e.getBoundingClientRect(),t=(e.textContent||'');
-  const labels=['آن لائن','تصدیق','گاڑی','لائیو مقام','چیٹ'].filter(x=>t.includes(x)).length;
-  if(labels>=4&&r.height<130&&r.bottom>innerHeight-160)e.remove();
-  if(r.top<90&&r.right>innerWidth-110&&r.width<70&&r.height<70&&e.innerHTML.includes('🔔'))e.remove();
-  if(t.includes('پروفائل')&&t.includes('اطلاعات')&&t.includes('اسٹیٹمنٹ')&&r.width<450&&r.height>250&&r.height<innerHeight)e.remove();
- });
+var b=document.getElementById('bottomBar');
+if(b)b.remove();
+document.querySelectorAll('button').forEach(function(e){
+if(e.closest('#newMenu,#newPage'))return;
+var r=e.getBoundingClientRect();
+var oc=e.getAttribute('onclick')||'';
+if(r.top<90&&r.left>innerWidth/2&&r.width<80&&r.height<80&&oc.includes('Notification'))e.remove();
+});
 }
 setInterval(killOld,500);
 const get=(...k)=>{for(let x of k){let v=localStorage.getItem(x);if(v)return v}return''};
