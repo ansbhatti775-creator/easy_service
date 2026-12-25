@@ -381,29 +381,29 @@ b.innerHTML='<span style="display:flex;align-items:center;justify-content:center
 function killOld(){
  document.querySelectorAll('body *').forEach(e=>{
   if(e.closest('#newMenu,#newPage,#newBtn'))return;
-  const r=e.getBoundingClientRect(),t=(e.textContent||'').trim();
-  if(r.bottom>innerHeight-15&&r.top>innerHeight-140&&r.height>30&&r.height<130&&r.width>150)e.remove();
-  if(r.top<90&&r.right>innerWidth-120&&r.width<80&&r.height<80&&/🔔|اطلاع/.test(t+e.innerHTML))e.remove();
-  if(/پروفائل/.test(t)&&/اطلاعات/.test(t)&&/اسٹیٹمنٹ/.test(t)&&r.width<450&&r.height>250)e.remove();
+  const r=e.getBoundingClientRect(),t=(e.textContent||'');
+  const labels=['آن لائن','تصدیق','گاڑی','لائیو مقام','چیٹ'].filter(x=>t.includes(x)).length;
+  if(labels>=4&&r.height<130&&r.bottom>innerHeight-160)e.remove();
+  if(r.top<90&&r.right>innerWidth-110&&r.width<70&&r.height<70&&e.innerHTML.includes('🔔'))e.remove();
+  if(t.includes('پروفائل')&&t.includes('اطلاعات')&&t.includes('اسٹیٹمنٹ')&&r.width<450&&r.height>250&&r.height<innerHeight)e.remove();
  });
 }
-setInterval(killOld,300);
+setInterval(killOld,500);
 const get=(...k)=>{for(let x of k){let v=localStorage.getItem(x);if(v)return v}return''};
 let all=Object.values(localStorage).join(' ');
-const modeText=/shop|SHOP|دکاندار/i.test(all)?'Shopkeeper':'Customer';
-const name=get('name','userName')||'Your Name';
-const phone=get('phone','number','mobile')||'';
-const id=(all.match(/(SHOP|CUST|ID)[-\w]*/i)||[''])[0];
-const cnic=get('cnic','CNIC')||'';
+const modeText=/shop|دکاندار/i.test(all)?'Shopkeeper':'Customer';
+const name=get('name','userName')||'Your Name',phone=get('phone','number','mobile')||'';
+const id=(all.match(/(SHOP|CUST)[-\w]*/i)||[''])[0],cnic=get('cnic','CNIC')||'';
 const s=document.createElement('style');
-s.textContent=`#newBtn{position:fixed!important;top:12px;left:12px;z-index:2147483647;background:#067a43;color:#fff;border:2px solid gold;border-radius:12px;padding:10px 15px;font-size:20px}
-#newMenu{position:fixed!important;top:0;left:-310px;width:285px;height:100%;background:#fff;z-index:2147483646;transition:.3s;padding:20px;box-sizing:border-box;font-family:sans-serif;box-shadow:3px 0 20px #0006}
-#newMenu.open{left:0}#newMenu button{display:block;width:100%;text-align:left;padding:15px;margin:7px 0;border:0;border-radius:12px;background:#e9f6ee;font-size:16px;font-weight:bold}
-#modeBox{position:absolute;bottom:18px;left:20px;right:20px;background:#067a43;color:#fff;text-align:center;padding:15px;border-radius:12px;font-weight:bold;border:2px solid gold}
-#newPage{position:fixed!important;inset:0;background:#f4f8f5;z-index:2147483645;display:none;overflow:auto;padding:20px;font-family:sans-serif;box-sizing:border-box}
-.card{background:#fff;border-radius:16px;padding:18px;margin:12px 0}.row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #eee}
-.green{background:#067a43;color:#fff;border:0;padding:14px;border-radius:12px;width:100%;margin:8px 0;font-size:16px;display:block;text-align:center;text-decoration:none;box-sizing:border-box}
-.tab{padding:10px 17px;border:0;border-radius:20px;margin:3px;background:#ddd}.tab.on{background:#067a43;color:#fff}
+s.textContent=`#newBtn{position:fixed!important;top:12px;left:12px;z-index:2147483647;background:linear-gradient(135deg,#00c853,#2979ff);color:#fff;border:0;border-radius:12px;padding:10px 15px;font-size:20px;direction:ltr}
+#newMenu{position:fixed!important;top:0;left:-310px;width:285px;height:100%;background:#fff;z-index:2147483646;transition:.3s;padding:20px;box-sizing:border-box;font-family:sans-serif;box-shadow:3px 0 20px #0006;direction:ltr;text-align:left}
+#newMenu.open{left:0}#newMenu button{display:block;width:100%;text-align:left;padding:15px;margin:7px 0;border:0;border-radius:12px;background:linear-gradient(135deg,#e8f8ee,#e3f0ff);font-size:16px;font-weight:bold}
+#modeBox{position:absolute;bottom:18px;left:20px;right:20px;background:linear-gradient(135deg,#00c853,#2979ff);color:#fff;text-align:center;padding:15px;border-radius:12px;font-weight:bold}
+#newPage{position:fixed!important;inset:0;background:#f4f8f5;z-index:2147483645;display:none;overflow:auto;padding:20px;font-family:sans-serif;box-sizing:border-box;direction:ltr;text-align:left}
+#newPage .wrap{max-width:520px;margin:auto}
+.card{background:#fff;border-radius:16px;padding:18px;margin:12px 0}.row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #eee}
+.green{background:linear-gradient(135deg,#00c853,#2979ff);color:#fff;border:0;padding:14px;border-radius:12px;width:100%;margin:8px 0;font-size:16px;display:block;text-align:center;text-decoration:none;box-sizing:border-box;font-weight:bold}
+.tab{padding:10px 17px;border:0;border-radius:20px;margin:3px;background:#ddd}.tab.on{background:linear-gradient(135deg,#00c853,#2979ff);color:#fff}
 .big{font-size:36px;font-weight:bold;text-align:center}input{width:100%;padding:12px;box-sizing:border-box;border:1px solid #ccc;border-radius:10px}`;
 document.head.appendChild(s);
 document.body.insertAdjacentHTML('beforeend',`
@@ -422,7 +422,7 @@ document.getElementById('newBtn').onclick=()=>menu.classList.toggle('open');
 window.closeNew=()=>page.style.display='none';
 window.openNew=function(p){
  menu.classList.remove('open');page.style.display='block';
- let h='<button class="tab" onclick="closeNew()">← Back</button>';
+ let h='<div class="wrap"><button class="green" style="width:auto;padding:10px 20px" onclick="closeNew()">← Back</button>';
  if(p=='profile')h+=`<div class="card" style="text-align:center">
  <img id="dp" src="${get('dp')||'https://via.placeholder.com/120'}" style="width:120px;height:120px;border-radius:50%;object-fit:cover">
  <label class="green">Change DP<input type="file" accept="image/*" hidden onchange="changeDP(this)"></label><h2>${name}</h2></div>
@@ -434,26 +434,29 @@ window.openNew=function(p){
  <button class="green" style="background:#d33" onclick="localStorage.clear();location.reload()">Logout</button>`;
  if(p=='noti')h+='<h2>Notifications</h2><div class="card">Easy Service mein khush amdeed.<br>Your ID: '+id+'</div>';
  if(p=='statement'){
+  let papers=[];try{papers=JSON.parse(get('papers','orders')||'[]')}catch(e){}
+  let orders=papers.length?papers.map(x=>`<div class="row"><span>Stamp Paper<br><small>${x.id||''} ${x.date||''}</small></span><b>PKR ${x.amount||0}</b></div>`).join(''):'<p>Abhi koi stamp paper order nahi hai. Jab verification paper bane ga, wo yahan ID ke sath save hoga.</p>';
   let m=['January','February','March','April','May','June','July','August','September','October','November','December']
-  .map(x=>`<div class="row"><span>${x}</span><button class="tab">Download</button></div>`).join('');
+  .map(x=>`<div class="row"><span>${x}</span><span>PKR 0</span><button class="tab">Download</button></div>`).join('');
   h+=`<h2>Statement</h2><div style="text-align:center"><button class="tab on">Day</button><button class="tab">Week</button><button class="tab">Month</button></div>
   <div class="card"><p style="text-align:center">Income</p><div class="big">PKR 0.00</div>
-  <div class="row"><span>Orders</span><b>0</b></div><div class="row"><span>Received</span><b>PKR 0</b></div>
+  <div class="row"><span>Orders</span><b>${papers.length}</b></div><div class="row"><span>Received</span><b>PKR 0</b></div>
   <div class="row"><span>Paid</span><b>PKR 0</b></div></div>
-  <button class="green" onclick="document.getElementById('yr').style.display='block'">1 Year</button>
+  <button class="green" onclick="let y=document.getElementById('yr');y.style.display=y.style.display=='block'?'none':'block'">1 Year</button>
   <div class="card" id="yr" style="display:none"><h3>12 Months</h3>${m}</div>
-  <div class="card"><h3>Order History</h3><p>Verification papers ID ke sath yahan save honge.</p></div>`;}
+  <div class="card"><h3>Order History</h3>${orders}</div>`;}
  if(p=='settings')h+=`<h2>Settings</h2><div class="card">
   <div class="row"><span>Language</span><select><option>English</option><option>Urdu</option></select></div>
-  <div class="row"><span>Sound</span><input type="checkbox" checked style="width:auto"></div>
-  <div class="row"><span>Location</span><input type="checkbox" checked style="width:auto"></div></div>`;
+  <div class="row"><span>Azan Sound</span><input type="checkbox" checked style="width:auto"></div>
+  <div class="row"><span>Location</span><input type="checkbox" checked style="width:auto"></div>
+  <div class="row"><span>Notifications</span><input type="checkbox" checked style="width:auto"></div></div>`;
  if(p=='support')h+='<h2>Support</h2><div class="card"><p>WhatsApp baad mein attach hoga.</p><button class="green">WhatsApp Chat Help</button></div>';
  if(p=='invite'){const l=location.href;
   h+=`<h2>Invite Friend</h2><div class="card"><input id="lk" value="${l}" readonly>
   <button class="green" onclick="navigator.clipboard.writeText(document.getElementById('lk').value);alert('Copy ho gaya')">Copy Link</button>
   <a class="green" href="https://wa.me/?text=${encodeURIComponent(l)}">Share on WhatsApp</a>
   <a class="green" href="mailto:?body=${encodeURIComponent(l)}">Share on Gmail</a></div>`;}
- page.innerHTML=h;
+ page.innerHTML=h+'</div>';
  if(p=='profile'&&navigator.geolocation)navigator.geolocation.getCurrentPosition(
   x=>document.getElementById('loc').textContent=x.coords.latitude.toFixed(5)+', '+x.coords.longitude.toFixed(5),
   ()=>document.getElementById('loc').textContent='Location off hai');
