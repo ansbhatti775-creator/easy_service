@@ -377,116 +377,88 @@ b.innerHTML='<span style="display:flex;align-items:center;justify-content:center
 })();
 <script>
 (function(){
-const $=s=>document.querySelector(s);
-const get=(...k)=>{for(let x of k){let v=localStorage.getItem(x);if(v)return v}return ''};
-const mode=(get('mode','role','userType','type')||'Customer');
-const isShop=/shop|dukan/i.test(mode);
-const modeText=isShop?'Shopkeeper':'Customer';
-const name=get('name','userName','customerName','shopName')||'Your Name';
-const phone=get('phone','number','mobile','userPhone')||'';
-const id=get('id','userId','appId','customerId','shopId')||'';
-const cnic=get('cnic','CNIC')||'';
-
-// اوپر اور نیچے والے پرانے بٹن خودکار چھپانا
-function cleanOld(){
+function killOld(){
  document.querySelectorAll('body *').forEach(e=>{
-  if(e.closest('#myMenu,#myPage,#myBtn'))return;
-  const st=getComputedStyle(e),r=e.getBoundingClientRect();
-  if(st.position==='fixed'&&r.bottom>innerHeight-90&&r.height>35&&r.height<110)e.style.display='none';
- });
- document.querySelectorAll('header button,header a,.topbar button,.header button').forEach(b=>{
-  if(!/☰|menu/i.test(b.textContent))b.style.display='none';
+  if(e.closest('#newMenu,#newPage,#newBtn'))return;
+  const r=e.getBoundingClientRect(),t=(e.textContent||'').trim();
+  if(r.bottom>innerHeight-15&&r.top>innerHeight-140&&r.height>30&&r.height<130&&r.width>150)e.remove();
+  if(r.top<90&&r.right>innerWidth-120&&r.width<80&&r.height<80&&/🔔|اطلاع/.test(t+e.innerHTML))e.remove();
+  if(/پروفائل/.test(t)&&/اطلاعات/.test(t)&&/اسٹیٹمنٹ/.test(t)&&r.width<450&&r.height>250)e.remove();
  });
 }
-setInterval(cleanOld,800);cleanOld();
-
-const css=document.createElement('style');
-css.textContent=`
-#myBtn{position:fixed;top:12px;left:12px;z-index:99999;background:#0a8a4b;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:20px}
-#myMenu{position:fixed;top:0;left:-300px;width:280px;height:100%;background:#fff;z-index:100000;transition:.3s;box-shadow:2px 0 15px #0003;padding:20px;box-sizing:border-box;font-family:sans-serif}
-#myMenu.open{left:0}
-#myMenu button{display:block;width:100%;text-align:left;padding:14px;margin:6px 0;border:0;border-radius:10px;background:#eef7f1;font-size:16px}
-#modeBox{position:absolute;bottom:18px;left:20px;right:20px;background:#0a8a4b;color:#fff;text-align:center;padding:14px;border-radius:12px;font-weight:bold}
-#myPage{position:fixed;inset:0;background:#f6f8f7;z-index:100001;display:none;overflow:auto;padding:20px;font-family:sans-serif;box-sizing:border-box}
-.card{background:#fff;border-radius:16px;padding:18px;margin:12px 0}
-.big{font-size:34px;font-weight:bold;text-align:center}
-.tab{padding:10px 16px;border:0;border-radius:20px;margin:3px;background:#ddd}
-.tab.on{background:#0a8a4b;color:#fff}
-.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee}
-.green{background:#0a8a4b;color:#fff;border:0;padding:14px;border-radius:12px;width:100%;margin:8px 0;font-size:16px}
-input{width:100%;padding:12px;box-sizing:border-box;border:1px solid #ccc;border-radius:10px}
-`;
-document.head.appendChild(css);
-
+setInterval(killOld,300);
+const get=(...k)=>{for(let x of k){let v=localStorage.getItem(x);if(v)return v}return''};
+let all=Object.values(localStorage).join(' ');
+const modeText=/shop|SHOP|دکاندار/i.test(all)?'Shopkeeper':'Customer';
+const name=get('name','userName')||'Your Name';
+const phone=get('phone','number','mobile')||'';
+const id=(all.match(/(SHOP|CUST|ID)[-\w]*/i)||[''])[0];
+const cnic=get('cnic','CNIC')||'';
+const s=document.createElement('style');
+s.textContent=`#newBtn{position:fixed!important;top:12px;left:12px;z-index:2147483647;background:#067a43;color:#fff;border:2px solid gold;border-radius:12px;padding:10px 15px;font-size:20px}
+#newMenu{position:fixed!important;top:0;left:-310px;width:285px;height:100%;background:#fff;z-index:2147483646;transition:.3s;padding:20px;box-sizing:border-box;font-family:sans-serif;box-shadow:3px 0 20px #0006}
+#newMenu.open{left:0}#newMenu button{display:block;width:100%;text-align:left;padding:15px;margin:7px 0;border:0;border-radius:12px;background:#e9f6ee;font-size:16px;font-weight:bold}
+#modeBox{position:absolute;bottom:18px;left:20px;right:20px;background:#067a43;color:#fff;text-align:center;padding:15px;border-radius:12px;font-weight:bold;border:2px solid gold}
+#newPage{position:fixed!important;inset:0;background:#f4f8f5;z-index:2147483645;display:none;overflow:auto;padding:20px;font-family:sans-serif;box-sizing:border-box}
+.card{background:#fff;border-radius:16px;padding:18px;margin:12px 0}.row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #eee}
+.green{background:#067a43;color:#fff;border:0;padding:14px;border-radius:12px;width:100%;margin:8px 0;font-size:16px;display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+.tab{padding:10px 17px;border:0;border-radius:20px;margin:3px;background:#ddd}.tab.on{background:#067a43;color:#fff}
+.big{font-size:36px;font-weight:bold;text-align:center}input{width:100%;padding:12px;box-sizing:border-box;border:1px solid #ccc;border-radius:10px}`;
+document.head.appendChild(s);
 document.body.insertAdjacentHTML('beforeend',`
-<button id="myBtn">☰</button>
-<div id="myMenu">
-<h2>${name}</h2><p>${phone}</p>
-<button onclick="openPage('profile')">👤 Profile</button>
-<button onclick="openPage('noti')">🔔 Notifications</button>
-<button onclick="openPage('statement')">🧾 Statement</button>
-<button onclick="openPage('settings')">⚙️ Settings</button>
-<button onclick="openPage('support')">💬 Support</button>
-<button onclick="openPage('invite')">🎁 Invite Friend</button>
-<div id="modeBox">Mode: ${modeText}</div>
-</div>
-<div id="myPage"></div>`);
-
-const menu=$('#myMenu'),page=$('#myPage');
-$('#myBtn').onclick=()=>menu.classList.toggle('open');
-
-window.closePage=()=>page.style.display='none';
-window.openPage=function(p){
+<button id="newBtn">☰</button>
+<div id="newMenu"><h2>${name}</h2><p>${phone}<br>${id}</p>
+<button onclick="openNew('profile')">👤 Profile</button>
+<button onclick="openNew('noti')">🔔 Notifications</button>
+<button onclick="openNew('statement')">🧾 Statement</button>
+<button onclick="openNew('settings')">⚙️ Settings</button>
+<button onclick="openNew('support')">💬 Support</button>
+<button onclick="openNew('invite')">🎁 Invite Friend</button>
+<div id="modeBox">Mode: ${modeText}</div></div>
+<div id="newPage"></div>`);
+const menu=document.getElementById('newMenu'),page=document.getElementById('newPage');
+document.getElementById('newBtn').onclick=()=>menu.classList.toggle('open');
+window.closeNew=()=>page.style.display='none';
+window.openNew=function(p){
  menu.classList.remove('open');page.style.display='block';
- let h='<button class="tab" onclick="closePage()">← Back</button>';
- if(p==='profile')h+=`<div class="card" style="text-align:center">
- <img id="dp" src="${get('dp')||'https://via.placeholder.com/120'}" style="width:120px;height:120px;border-radius:50%;object-fit:cover"><br>
- <label class="green" style="display:block">Change DP<input type="file" accept="image/*" hidden onchange="changeDP(this)"></label>
- <h2>${name}</h2></div>
- <div class="card">
- <div class="row"><span>Phone Number</span><b>${phone}</b></div>
- <div class="row"><span>App ID Number</span><b>${id}</b></div>
+ let h='<button class="tab" onclick="closeNew()">← Back</button>';
+ if(p=='profile')h+=`<div class="card" style="text-align:center">
+ <img id="dp" src="${get('dp')||'https://via.placeholder.com/120'}" style="width:120px;height:120px;border-radius:50%;object-fit:cover">
+ <label class="green">Change DP<input type="file" accept="image/*" hidden onchange="changeDP(this)"></label><h2>${name}</h2></div>
+ <div class="card"><div class="row"><span>Phone</span><b>${phone}</b></div>
+ <div class="row"><span>App ID</span><b>${id}</b></div>
  <div class="row"><span>CNIC</span><b>${cnic}</b></div>
  <div class="row"><span>Current Location</span><b id="loc">Loading...</b></div>
  <div class="row"><span>Mode</span><b>${modeText}</b></div></div>
  <button class="green" style="background:#d33" onclick="localStorage.clear();location.reload()">Logout</button>`;
- if(p==='noti')h+='<h2>Notifications</h2><div class="card">Abhi koi notification nahi hai.</div>';
- if(p==='statement'){
-  let months=['January','February','March','April','May','June','July','August','September','October','November','December']
-  .map(m=>`<div class="row"><span>${m}</span><button class="tab" onclick="alert('${m} ka data download hoga')">Download</button></div>`).join('');
-  h+=`<h2>Statement</h2><div style="text-align:center">
-  <button class="tab on">Day</button><button class="tab">Week</button><button class="tab">Month</button></div>
+ if(p=='noti')h+='<h2>Notifications</h2><div class="card">Easy Service mein khush amdeed.<br>Your ID: '+id+'</div>';
+ if(p=='statement'){
+  let m=['January','February','March','April','May','June','July','August','September','October','November','December']
+  .map(x=>`<div class="row"><span>${x}</span><button class="tab">Download</button></div>`).join('');
+  h+=`<h2>Statement</h2><div style="text-align:center"><button class="tab on">Day</button><button class="tab">Week</button><button class="tab">Month</button></div>
   <div class="card"><p style="text-align:center">Income</p><div class="big">PKR 0.00</div>
-  <div class="row"><span>Orders</span><b>0</b></div>
-  <div class="row"><span>Received</span><b>PKR 0</b></div>
+  <div class="row"><span>Orders</span><b>0</b></div><div class="row"><span>Received</span><b>PKR 0</b></div>
   <div class="row"><span>Paid</span><b>PKR 0</b></div></div>
-  <button class="green" onclick="document.getElementById('year').style.display='block'">1 Year</button>
-  <div class="card" id="year" style="display:none"><h3>12 Months</h3>${months}</div>
-  <div class="card"><h3>Order History</h3><p>Verification papers yahan ID ke sath save honge.</p></div>`;
- }
- if(p==='settings')h+=`<h2>Settings</h2><div class="card">
- <div class="row"><span>Language</span><select><option>English</option><option>Urdu</option></select></div>
- <div class="row"><span>Sound</span><input type="checkbox" checked style="width:auto"></div>
- <div class="row"><span>Location</span><input type="checkbox" checked style="width:auto"></div></div>`;
- if(p==='support')h+=`<h2>Support</h2><div class="card"><p>WhatsApp support baad mein attach hoga.</p>
- <button class="green">WhatsApp Chat Help</button></div>`;
- if(p==='invite'){
-  const link=location.href;
-  h+=`<h2>Invite Friend</h2><div class="card"><input id="link" value="${link}" readonly>
-  <button class="green" onclick="navigator.clipboard.writeText(document.getElementById('link').value);alert('Link copy ho gaya')">Copy Link</button>
-  <a class="green" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(link)}">Share on WhatsApp</a>
-  <a class="green" style="display:block;text-align:center;text-decoration:none" href="mailto:?body=${encodeURIComponent(link)}">Share on Gmail</a></div>`;
- }
+  <button class="green" onclick="document.getElementById('yr').style.display='block'">1 Year</button>
+  <div class="card" id="yr" style="display:none"><h3>12 Months</h3>${m}</div>
+  <div class="card"><h3>Order History</h3><p>Verification papers ID ke sath yahan save honge.</p></div>`;}
+ if(p=='settings')h+=`<h2>Settings</h2><div class="card">
+  <div class="row"><span>Language</span><select><option>English</option><option>Urdu</option></select></div>
+  <div class="row"><span>Sound</span><input type="checkbox" checked style="width:auto"></div>
+  <div class="row"><span>Location</span><input type="checkbox" checked style="width:auto"></div></div>`;
+ if(p=='support')h+='<h2>Support</h2><div class="card"><p>WhatsApp baad mein attach hoga.</p><button class="green">WhatsApp Chat Help</button></div>';
+ if(p=='invite'){const l=location.href;
+  h+=`<h2>Invite Friend</h2><div class="card"><input id="lk" value="${l}" readonly>
+  <button class="green" onclick="navigator.clipboard.writeText(document.getElementById('lk').value);alert('Copy ho gaya')">Copy Link</button>
+  <a class="green" href="https://wa.me/?text=${encodeURIComponent(l)}">Share on WhatsApp</a>
+  <a class="green" href="mailto:?body=${encodeURIComponent(l)}">Share on Gmail</a></div>`;}
  page.innerHTML=h;
- if(p==='profile'&&navigator.geolocation)navigator.geolocation.getCurrentPosition(
-  x=>$('#loc').textContent=x.coords.latitude.toFixed(5)+', '+x.coords.longitude.toFixed(5),
-  ()=>$('#loc').textContent='Location off hai');
+ if(p=='profile'&&navigator.geolocation)navigator.geolocation.getCurrentPosition(
+  x=>document.getElementById('loc').textContent=x.coords.latitude.toFixed(5)+', '+x.coords.longitude.toFixed(5),
+  ()=>document.getElementById('loc').textContent='Location off hai');
 };
-window.changeDP=function(input){
- const r=new FileReader();
- r.onload=e=>{localStorage.setItem('dp',e.target.result);$('#dp').src=e.target.result};
- r.readAsDataURL(input.files[0]);
-};
+window.changeDP=function(i){const r=new FileReader();r.onload=e=>{localStorage.setItem('dp',e.target.result);document.getElementById('dp').src=e.target.result};r.readAsDataURL(i.files[0])};
+killOld();
 })();
 </script>
 </body></html>
