@@ -69,7 +69,7 @@ function updateAzanBtn(){if(el("azanBtn")){var off=false;try{off=localStorage.ge
 function openMessenger(){closeAll();setActive("chat");["secOnline","secVerify","secLocation","secAddCars"].forEach(function(x){el(x).classList.add("hide")});el("messengerBox").style.display="block";}
 function openChat(n){closeAll();setActive("chat");el("chatName").innerText=n;el("chatBox").style.display="block";}
 function getNotifs(){try{return JSON.parse(localStorage.getItem("easyServiceNotifs")||"[]")}catch(e){return[]}}
-function addNotif(en,ur){var list=getNotifs();list.unshift({en:en,ur:ur,time:new Date().toLocaleString(),read:false});try{localStorage.setItem("easyServiceNotifs",JSON.stringify(list.slice(0,50)))}catch(e){}updateBell();}
+function addNotif(en,ur,go){var list=getNotifs();list.unshift({en:en,ur:ur,go:go||'',time:new Date().toLocaleString(),read:false});try{localStorage.setItem("easyServiceNotifs",JSON.stringify(list.slice(0,50)))}catch(e){}updateBell();}
 function updateBell(){var n=getNotifs().filter(function(x){return !x.read}).length;if(el("bellBadge")){el("bellBadge").innerText=n;el("bellBadge").style.display=n?"flex":"none";}}
 function openNotifs(){closeAll();if(!localStorage.getItem('stmtNotif')){localStorage.setItem('stmtNotif','1');try{addNotif('📄 Letterhead saved','Tap to open Statement')}catch(e){}}var list=getNotifs();
 el("notifList").innerHTML=list.length?list.map(function(x){return '<div class="notif">🔔 '+(LANG=="ur"?x.ur:x.en)+"<br><small>"+x.time+"</small></div>"}).join(""):'<div class="notif">'+(LANG=="ur"?"کوئی اطلاع نہیں ہے":"No notifications")+"</div>";
