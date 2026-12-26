@@ -77,7 +77,7 @@ el("notifBox").style.display="block";list.forEach(function(x){x.read=true});try{
 function msg(en,ur){alert(LANG=="ur"?ur:en)}
 function sendOTPMsg(){msg("The OTP has been sent","او ٹی پی بھیج دیا گیا ہے");addNotif("OTP has been sent to your number","آپ کے نمبر پر او ٹی پی بھیج دیا گیا ہے");}
 function notAllowed(){msg("Not Allowed. Only Shopkeeper can use Verification Paper.","اجازت نہیں ہے۔ تصدیقی پرچی صرف دکاندار استعمال کر سکتا ہے۔");return false;}
-function updateModeText(){if(!el("shopName"))return;var pd={};try{pd=JSON.parse(localStorage.getItem("profileData")||"{}")}catch(e){}el("shopName").innerText=isShopkeeper?(pd.shop||pd.name||"Ahmed Rent A Car"):(pd.name||(LANG=="ur"?"گاہک":"Customer"));
+function updateModeText(){if(!el("shopName"))return;var pd={};try{pd=JSON.parse(localStorage.getItem("profileData")||"{}")}catch(e){}if(el("menuPhoto")&&pd.photo)el("menuPhoto").src=pd.photo;el("shopName").innerText=isShopkeeper?(pd.shop||pd.name||"bilal Rent A Car"):(pd.name||(LANG=="ur"?"گاہک":"Customer"));
 el("modeLabel").innerText=isShopkeeper?(LANG=="ur"?"دکاندار موڈ":"Shopkeeper Mode"):(LANG=="ur"?"گاہک موڈ":"Customer Mode");
 el("modeBtn").innerText=isShopkeeper?(LANG=="ur"?"گاہک بنیں":"Switch to Customer"):(LANG=="ur"?"دکاندار بنیں":"Switch to Shopkeeper");
 if(el("verifyNotice"))el("verifyNotice").classList.toggle("hide",isShopkeeper);updateAdAccess();}
@@ -223,13 +223,13 @@ else{el("pageFirst").classList.remove("hide");}
 <div style="font-size:30px">🕌</div><b data-en="Prayer is the key to success" data-ur="نماز کامیابی کی کنجی ہے" style="color:gold">Prayer is the key to success</b><br><span data-en="Prayer Times" data-ur="نماز کے اوقات">Prayer Times</span>
 <div style="background:rgba(255,255,255,.14);border-radius:10px;padding:8px 12px;margin-top:10px;text-align:left;line-height:1.9;direction:ltr">
 Fajr <b style="float:right">5:30</b><br>Dhuhr <b style="float:right">12:15</b><br>Asr <b style="float:right">3:45</b><br>Maghrib <b style="float:right">6:30</b><br>Isha <b style="float:right">8:00</b></div></div>
-<div class="menubox"><span id="shopName">Ahmed Rent A Car</span><br>
-<div id="modeLabel" style="color:gold;font-weight:bold">Shopkeeper Mode</div>
+<div class="menubox"><img id="menuPhoto" style="width:46px;height:46px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:4px"><span id="shopName">Ahmed Rent A Car</span><br>
+<div id="modeLabelOld" style="display:none;color:gold;font-weight:bold">Shopkeeper Mode</div>
 <div id="profileUserId" style="font-weight:bold;margin:6px 0">ID: </div>
-<button type="button" id="modeBtn" class="w green" onclick="switchMode()">Switch to Customer</button></div>
+<button type="button" id="modeBtn" class="w green" style="display:none" onclick="switchMode()">Switch to Customer</button></div>
 <div class="menuitem" onclick="closeAll();el('secProfile').style.display='block';loadProfile()">👤 <span data-en="Profile" data-ur="پروفائل">Profile</span></div>
 <div class="menuitem" onclick="openNotifs()">🔔 <span data-en="Notifications" data-ur="اطلاعات">Notifications</span></div>
-<div class="menuitem" onclick="closeAll();msg('Statement','اسٹیٹمنٹ')">🧾 <span data-en="Statement" data-ur="اسٹیٹمنٹ">Statement</span></div>
+<div class="menuitem" onclick="closeAll();msg('Statement','اسٹیٹمنٹ')">🧾 <span data-en="Statement" data-ur="اسٹیٹمنٹ">Statement</span></div> <div class="menuitem" onclick="closeAll();el('secProfile').style.display='block';loadProfile()">⚙️ <span data-en="Settings" data-ur="سیٹنگ">Settings</span></div> <div class="menuitem" onclick="closeAll();msg('Support: WhatsApp 0300-0000000','سپورٹ: واٹس ایپ 0300-0000000')">🎧 <span data-en="Support" data-ur="سپورٹ">Support</span></div> <div class="menuitem" onclick="if(navigator.share)navigator.share({title:'Easy Service',url:location.href});else msg('Link: '+location.href,'لنک: '+location.href)">👥 <span data-en="Invite a Friend" data-ur="دوست کو بلائیں">Invite a Friend</span></div> <div class="menubox" style="text-align:center"><div id="modeLabel" style="color:gold;font-weight:bold">Shopkeeper Mode</div></div>
 </div>
  <div id="secProfile" class="fullpage">
 <button class="back" onclick="el('secProfile').style.display='none'"><span data-en="Back" data-ur="واپس">Back</span></button>
@@ -276,7 +276,7 @@ d.cnic=document.getElementById('profCnic').value;
 d.shop=document.getElementById('profShop').value;
 d.loc=document.getElementById('profLoc').value;
 localStorage.setItem('profileData',JSON.stringify(d));
-updateModeText();msg('Saved','محفوظ ہو گیا');
+updateModeText();el('secProfile').style.display='none';
 }
 function saveSelfie(inp){
 if(!inp.files||!inp.files[0])return;
