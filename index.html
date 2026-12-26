@@ -435,4 +435,32 @@ b.innerHTML='<span style="display:flex;align-items:center;justify-content:center
 });
 })();
 </script>
+<script>
+document.addEventListener('click',function(e){
+var t=e.target;
+while(t&&t!=document.body){
+var x=(t.innerText||'').trim();
+if(x.indexOf('SHOP-')>-1&&x.length<220&&(x.indexOf('Easy Service')>-1||x.indexOf('Tap to open')>-1)){showNotifDetail(x);return}
+t=t.parentElement;
+}});
+function showNotifDetail(x){
+var old=document.getElementById('notifDetail');if(old)old.remove();
+var maqsad='یہ اطلاع آپ کو اس تبدیلی سے آگاہ کرنے کے لیے بھیجی گئی ہے۔',page='',btn='';
+if(x.indexOf('Statement')>-1){maqsad='یہ اطلاع آپ کی کمائی اور اسٹیٹمنٹ کے بارے میں ہے۔';page='اسٹیٹمنٹ';btn='اسٹیٹمنٹ کھولو'}
+else if(x.indexOf('خوش آمدید')>-1||x.indexOf('Welcome')>-1){maqsad='یہ اطلاع آپ کے اکاؤنٹ اور پروفائل کے بارے میں ہے۔';page='پروفائل';btn='پروفائل کھولو'}
+var d=document.createElement('div');d.id='notifDetail';
+d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;user-select:none';
+d.innerHTML='<div style="background:#fff;color:#111;border-radius:16px;padding:20px;max-width:420px;width:100%;text-align:right;font-family:sans-serif">'
++'<h3 style="margin:0 0 12px">🔔 اطلاع کی تفصیل</h3>'
++'<div style="background:#eef7f0;border-radius:10px;padding:12px;white-space:pre-line;line-height:1.9">'+x+'</div>'
++'<p style="line-height:1.9"><b>مقصد:</b> '+maqsad+'</p>'
++(btn?'<button id="ndGo" style="width:100%;padding:13px;border:0;border-radius:10px;background:#00a651;color:#fff;font-size:16px;margin-bottom:9px">'+btn+'</button>':'')
++'<button id="ndClose" style="width:100%;padding:13px;border:0;border-radius:10px;background:#8a9ba8;color:#fff;font-size:16px">بند کرو</button></div>';
+document.body.appendChild(d);
+document.getElementById('ndClose').onclick=function(){d.remove()};
+var g=document.getElementById('ndGo');
+if(g)g.onclick=function(){d.remove();var all=document.querySelectorAll('div,button,a,li');for(var i=0;i<all.length;i++){if(all[i].textContent.trim()===page){all[i].click();break}}};
+}
+</script>
+</body> 
 </body></html>
