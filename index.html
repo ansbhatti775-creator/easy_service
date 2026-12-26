@@ -465,7 +465,7 @@ if(g)g.onclick=function(){d.remove();var all=document.querySelectorAll('div,butt
 <script>
 var LANGMAP={'پروفائل':'Profile','اطلاعات':'Notifications','اسٹیٹمنٹ':'Statement','سیٹنگ':'Settings','سپورٹ':'Support','دوست کو بلائیں':'Invite Friend','لاگ آؤٹ':'Logout','واپس':'Back','ہوم':'Home','دکان کا نام':'Shop Name','نام':'Name','فون نمبر':'Phone Number','چیٹ':'Chat','لوکیشن':'Location','کال کرو':'Call'};
 function setLang(l){
-localStorage.setItem('appLang',l);
+localStorage.setItem('appLang',l);document.documentElement.dir='rtl';
 var rev={};for(var k in LANGMAP)rev[LANGMAP[k]]=k;
 var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;
 while(n=w.nextNode()){var t=n.nodeValue.trim();
@@ -478,7 +478,7 @@ if(x.length<25&&(x.indexOf('سیٹنگ')>-1||x.indexOf('Settings')>-1)){e.preven
 },true);
 function openSettings(){
 var old=document.getElementById('settingsPage');if(old)old.remove();
-var lang=localStorage.getItem('appLang')||'ur';
+var all=document.querySelectorAll('div');for(var i=0;i<all.length;i++){var tx=all[i].innerText||'';if(tx.length<350&&(tx.indexOf('Profile')>-1||tx.indexOf('پروفائل')>-1)&&(tx.indexOf('Notifications')>-1||tx.indexOf('اطلاعات')>-1))all[i].style.display='none';}var lang=localStorage.getItem('appLang')||'ur';
 var en=(lang=='en');
 var azan=localStorage.getItem('azanOn')!=='0';
 var vol=localStorage.getItem('azanVol')||'70';
