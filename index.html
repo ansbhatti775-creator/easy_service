@@ -462,5 +462,55 @@ var g=document.getElementById('ndGo');
 if(g)g.onclick=function(){d.remove();var all=document.querySelectorAll('div,button,a,li');for(var i=0;i<all.length;i++){if(all[i].textContent.trim()===page){all[i].click();break}}};
 }
 </script>
-</body> 
-</body></html>
+ <script>
+var LANGMAP={'پروفائل':'Profile','اطلاعات':'Notifications','اسٹیٹمنٹ':'Statement','سیٹنگ':'Settings','سپورٹ':'Support','دوست کو بلائیں':'Invite Friend','لاگ آؤٹ':'Logout','واپس':'Back','ہوم':'Home','دکان کا نام':'Shop Name','نام':'Name','فون نمبر':'Phone Number'};
+function setLang(l){
+localStorage.setItem('appLang',l);
+var rev={};for(var k in LANGMAP)rev[LANGMAP[k]]=k;
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;
+while(n=w.nextNode()){var t=n.nodeValue.trim();
+if(l=='en'&&LANGMAP[t])n.nodeValue=n.nodeValue.replace(t,LANGMAP[t]);
+if(l=='ur'&&rev[t])n.nodeValue=n.nodeValue.replace(t,rev[t]);}
+document.documentElement.dir=(l=='en'?'ltr':'rtl');
+}
+document.addEventListener('click',function(e){
+var t=e.target;var x=(t.innerText||'').trim();
+if(x.length<25&&(x.indexOf('سیٹنگ')>-1||x.indexOf('Settings')>-1)){e.preventDefault();e.stopPropagation();openSettings();}
+},true);
+function openSettings(){
+var old=document.getElementById('settingsPage');if(old)old.remove();
+var lang=localStorage.getItem('appLang')||'ur';
+var azan=localStorage.getItem('azanOn')!=='0';
+var vol=localStorage.getItem('azanVol')||'70';
+var noti=localStorage.getItem('notiSound')!=='0';
+var open=localStorage.getItem('shopOpen')!=='0';
+var order=localStorage.getItem('orderAlert')!=='0';
+function row(label,inner){return '<div style="background:rgba(255,255,255,.12);border-radius:12px;padding:14px;margin-bottom:12px"><div style="margin-bottom:10px;font-size:17px">'+label+'</div>'+inner+'</div>'}
+function tog(id,on){return '<button id="'+id+'" style="width:100%;padding:12px;border:0;border-radius:10px;font-size:16px;color:#fff;background:'+(on?'#00a651':'#8a9ba8')+'">'+(on?'آن ہے ✅':'بند ہے ❌')+'</button>'}
+var d=document.createElement('div');d.id='settingsPage';
+d.style.cssText='position:fixed;inset:0;background:linear-gradient(160deg,#063,#024);z-index:9998;overflow:auto;padding:18px;color:#fff;font-family:sans-serif;direction:rtl;text-align:right';
+d.innerHTML='<h2 style="margin:4px 0 16px">⚙️ سیٹنگ</h2>'
++row('🌐 زبان / Language','<div style="display:flex;gap:10px"><button id="langUr" style="flex:1;padding:13px;border:0;border-radius:10px;font-size:17px;color:#fff;background:'+(lang=='ur'?'#00a651':'#8a9ba8')+'">اردو</button><button id="langEn" style="flex:1;padding:13px;border:0;border-radius:10px;font-size:17px;color:#fff;background:'+(lang=='en'?'#00a651':'#8a9ba8')+'">English</button></div>')
++row('🕌 اذان کی آواز',tog('azanTog',azan)+'<div style="margin:14px 0 6px">والیوم: <span id="volNum">'+vol+'</span>%</div><input id="azanVol" type="range" min="0" max="100" value="'+vol+'" style="width:100%"><button id="azanTest" style="width:100%;padding:12px;border:0;border-radius:10px;background:#0af;color:#fff;font-size:16px;margin-top:10px">▶️ اذان سن کر چیک کرو</button>')
++row('🔔 نوٹیفکیشن کی آواز',tog('notiTog',noti))
++row('🏪 دکان کی حالت',tog('shopTog',open).replace('آن ہے ✅','دکان کھلی ہے ✅').replace('بند ہے ❌','دکان بند ہے ❌'))
++row('🛒 نئے آرڈر کی اطلاع',tog('orderTog',order))
++'<button id="setClose" style="width:100%;padding:14px;border:0;border-radius:10px;background:#fff;color:#063;font-size:17px;margin-top:6px">واپس</button>'
++'<audio id="azanAudio" src="https://www.islamcan.com/audio/adhan/azan1.mp3"></audio>';
+document.body.appendChild(d);
+function bindTog(id,key){document.getElementById(id).onclick=function(){var on=localStorage.getItem(key)==='0';localStorage.setItem(key,on?'1':'0');openSettings();}}
+bindTog('azanTog','azanOn');bindTog('notiTog','notiSound');bindTog('shopTog','shopOpen');bindTog('orderTog','orderAlert');
+document.getElementById('langUr').onclick=function(){setLang('ur');openSettings();};
+document.getElementById('langEn').onclick=function(){setLang('en');openSettings();};
+var slider=document.getElementById('azanVol');
+slider.oninput=function(){document.getElementById('volNum').textContent=slider.value;localStorage.setItem('azanVol',slider.value);};
+document.getElementById('azanTest').onclick=function(){
+if(localStorage.getItem('azanOn')==='0'){alert('اذان بند ہے، پہلے آن کرو');return;}
+var a=document.getElementById('azanAudio');a.volume=slider.value/100;
+if(a.paused)a.play();else a.pause();};
+document.getElementById('setClose').onclick=function(){d.remove();};
+}
+if(localStorage.getItem('appLang')=='en')setTimeout(function(){setLang('en')},600);
+</script>
+ </body>
+ </body></html>
