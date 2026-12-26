@@ -227,23 +227,82 @@ Fajr <b style="float:right">5:30</b><br>Dhuhr <b style="float:right">12:15</b><b
 <div id="modeLabel" style="color:gold;font-weight:bold">Shopkeeper Mode</div>
 <div id="profileUserId" style="font-weight:bold;margin:6px 0">ID: </div>
 <button type="button" id="modeBtn" class="w green" onclick="switchMode()">Switch to Customer</button></div>
-<div class="menuitem" onclick="closeAll();msg('Profile','پروفائل')">👤 <span data-en="Profile" data-ur="پروفائل">Profile</span></div>
+<div class="menuitem" onclick="closeAll();openSec('secProfile');loadProfile()👤 <span data-en="Profile" data-ur="پروفائل">Profile</span></div>
 <div class="menuitem" onclick="openNotifs()">🔔 <span data-en="Notifications" data-ur="اطلاعات">Notifications</span></div>
 <div class="menuitem" onclick="closeAll();msg('Statement','اسٹیٹمنٹ')">🧾 <span data-en="Statement" data-ur="اسٹیٹمنٹ">Statement</span></div>
-<div class="menuitem" onclick="openSection('secOnline')">🟢 <span data-en="Online Shops" data-ur="آن لائن دکانیں">Online Shops</span></div>
-<div class="menuitem" onclick="openSection('secVerify')">✅ <span data-en="Verification" data-ur="تصدیق">Verification</span></div>
-<div class="menuitem" onclick="openSection('secAddCars')">🚗 <span data-en="Car Ads" data-ur="گاڑی کے اشتہار">Car Ads</span></div>
-<div class="menuitem" onclick="openSection('secLocation')">📍 <span data-en="Live Location" data-ur="لائیو مقام">Live Location</span></div>
-<div class="menuitem" onclick="openMessenger()">💬 <span data-en="Chat" data-ur="چیٹ">Chat</span></div>
 </div>
+ <div id="secProfile" class="fullpage">
+<button class="back" onclick="closeAll()"><span data-en="Back" data-ur="واپس">Back</span></button>
+<h3><span data-en="Profile" data-ur="پروفائل">Profile</span></h3>
+<div style="text-align:center;margin:10px 0">
+<img id="profPhoto" style="width:110px;height:110px;border-radius:50%;object-fit:cover;background:#ddd">
+<br><label style="color:#0a7;font-weight:bold;cursor:pointer"><span data-en="Change Selfie" data-ur="سیلفی بدلیں">Change Selfie</span><input type="file" accept="image/*" capture="user" style="display:none" onchange="saveSelfie(this)"></label>
+</div>
+<div style="font-weight:bold;margin:6px 0">ID: <span id="profId"></span></div>
+<div id="profShopRow"><label><span data-en="Shop Name" data-ur="دکان کا نام">Shop Name</span></label><input id="profShop" class="inp"></div>
+<label><span data-en="Name" data-ur="نام">Name</span></label><input id="profName" class="inp">
+<label><span data-en="Phone Number" data-ur="فون نمبر">Phone Number</span></label><input id="profPhone" class="inp" inputmode="tel">
+<label><span data-en="CNIC Number" data-ur="شناختی کارڈ نمبر">CNIC Number</span></label><input id="profCnic" class="inp" inputmode="numeric">
+<label><span data-en="Current Location" data-ur="موجودہ لوکیشن">Current Location</span></label>
+<input id="profLoc" class="inp" readonly>
+<button class="w" onclick="getProfLoc()"><span data-en="Get Current Location" data-ur="موجودہ لوکیشن لیں">Get Current Location</span></button>
+<button class="w green" onclick="saveProfile()"><span data-en="Save Changes" data-ur="تبدیلیاں محفوظ کریں">Save Changes</span></button>
+<button class="w" style="background:#c00;color:#fff;margin-top:20px" onclick="logoutUser()"><span data-en="Logout" data-ur="لاگ آؤٹ">Logout</span></button>
+</div>
+<script>
+function profData(){try{return JSON.parse(localStorage.getItem('profileData')||'{}')}catch(e){return{}}}
+function loadProfile(){
+var d=profData(),all={};
+for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),v=localStorage.getItem(k);all[k]=v;try{var o=JSON.parse(v);if(o&&typeof o=='object')for(var x in o)if(!(x in all))all[x]=o[x]}catch(e){}}
+function pick(a){for(var i=0;i<a.length;i++)if(all[a[i]])return all[a[i]];return ''}
+var uidEl=document.getElementById('profileUserId');
+document.getElementById('profId').textContent=d.id||pick(['userId','uid','id','profileId','appId'])||(uidEl?uidEl.textContent.replace(/ID:?/i,'').trim():'');
+document.getElementById('profName').value=d.name||pick(['name','userName','fullName','customerName','ownerName']);
+document.getElementById('profPhone').value=d.phone||pick(['phone','mobile','number','phoneNumber','contact']);
+document.getElementById('profCnic').value=d.cnic||pick(['cnic','CNIC','nic','idCard']);
+document.getElementById('profShop').value=d.shop||pick(['shop','shopName','storeName','businessName']);
+document.getElementById('profLoc').value=d.loc||pick(['location','address','loc']);
+var mode=(d.mode||pick(['mode','userType','type','role'])+'').toLowerCase();
+document.getElementById('profShopRow').style.display=(mode.indexOf('shop')>-1||mode.indexOf('seller')>-1||document.getElementById('profShop').value)?'block':'none';
+var ph=d.photo||pick(['photo','selfie','image','profilePhoto']);
+if(ph)document.getElementById('profPhoto').src=ph;
+}
+function saveProfile(){
+var d=profData();
+d.id=document.getElementById('profId').textContent;
+d.name=document.getElementById('profName').value;
+d.phone=document.getElementById('profPhone').value;
+d.cnic=document.getElementById('profCnic').value;
+d.shop=document.getElementById('profShop').value;
+d.loc=document.getElementById('profLoc').value;
+localStorage.setItem('profileData',JSON.stringify(d));
+msg('Saved','محفوظ ہو گیا');
+}
+function saveSelfie(inp){
+if(!inp.files||!inp.files[0])return;
+var r=new FileReader();
+r.onload=function(){document.getElementById('profPhoto').src=r.result;var d=profData();d.photo=r.result;localStorage.setItem('profileData',JSON.stringify(d))};
+r.readAsDataURL(inp.files[0]);
+}
+function getProfLoc(){
+if(!navigator.geolocation){msg('Location not available','لوکیشن دستیاب نہیں');return}
+navigator.geolocation.getCurrentPosition(function(p){
+document.getElementById('profLoc').value=p.coords.latitude.toFixed(6)+', '+p.coords.longitude.toFixed(6);
+},function(){msg('Allow location permission','لوکیشن کی اجازت دیں')});
+}
+function logoutUser(){
+if(!confirm('Logout? / لاگ آؤٹ کریں؟'))return;
+localStorage.clear();location.reload();
+}
+</script>
 <div id="notifBox" class="fullpage">
 <button type="button" class="back" onclick="closeAll()">⬅️ <span data-en="Back" data-ur="واپس">Back</span></button>
 <h3>🔔 <span data-en="Notifications" data-ur="اطلاعات">Notifications</span></h3><div id="notifList"></div></div>
 <div id="messengerBox" class="fullpage">
 <button type="button" class="back" onclick="closeAll()">⬅️ <span data-en="Back" data-ur="واپس">Back</span></button>
 <h3>💬 <span data-en="Chat" data-ur="چیٹ">Chat</span></h3>
-<div class="menuitem" onclick="openChat('Ahmed Rent A Car')">🟢 Ahmed Rent A Car</div>
-<div class="menuitem" onclick="openChat('Ali Motors')">🟢 Ali Motors</div>
+<div class="menuitem" onclick="openChat('Ahmed Rent A Car')">🟢 ibrar Rent A Car</div>
+<div class="menuitem" onclick="openChat('Ali Motors')">🟢 Abu baker Motors</div>
 <div class="menuitem" onclick="openChat('Bilal Rent A Car')">🟢 Bilal Rent A Car</div></div>
 <div id="chatBox" class="fullpage">
 <div style="display:flex;align-items:center;gap:8px">
