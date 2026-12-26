@@ -440,7 +440,7 @@ document.addEventListener('click',function(e){
 var t=e.target;
 while(t&&t!=document.body){
 var x=(t.innerText||'').trim();
-if(x.indexOf('SHOP-')>-1&&x.length<220&&(x.indexOf('Easy Service')>-1||x.indexOf('Tap to open')>-1)){showNotifDetail(x);return}
+if(x.indexOf('SHOP-')>-1&&x.length<140&&/\d{1,2}:\d{2}/.test(x)&&(x.indexOf('خوش آمدید')>-1||x.indexOf('Tap to open')>-1)){showNotifDetail(x);return}
 t=t.parentElement;
 }});
 function showNotifDetail(x){
