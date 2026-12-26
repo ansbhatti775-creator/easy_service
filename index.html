@@ -34,7 +34,7 @@ label{font-size:14px;color:#065f46;font-weight:900;display:block;margin-top:10px
 #finalLetter{position:relative;overflow:hidden}
 #watermark{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
 #watermark div{position:absolute;transform:rotate(-28deg);color:rgba(220,38,38,.20);font-weight:900;font-size:17px;white-space:nowrap}
-.fullpage{display:none;position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:100dvh;background:linear-gradient(180deg,#02181f,#063b2e,#0b3d91);color:#fff;z-index:9998;overflow-y:auto;padding:16px;padding-bottom:100px}
+#secProfile label{color:#fff;font-size:17px}.fullpage{display:none;position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:100dvh;background:linear-gradient(180deg,#02181f,#063b2e,#0b3d91);color:#fff;z-index:9998;overflow-y:auto;padding:16px;padding-bottom:100px}
 .notif{background:rgba(255,255,255,.12);border:1px solid #22c55e;border-radius:14px;padding:12px;margin:10px 0;line-height:1.7}
 #bottomBar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);display:flex;padding:8px 4px;background:#111827;border-top:1px solid #22c55e;z-index:10000;direction:ltr}
 .navbtn{flex:1;background:none;border:none;color:#cbd5e1;font-size:11px;font-weight:700;padding:4px 1px}
@@ -46,7 +46,7 @@ label{font-size:14px;color:#065f46;font-weight:900;display:block;margin-top:10px
 var LANG="en",ROLE="shop",isShopkeeper=true,otpDone=false,payDone=false;
 function el(id){return document.getElementById(id)}
 function makeUserId(){try{var o=localStorage.getItem("easyServiceUserId");if(o)return o;var id=(ROLE=="shop"?"SHOP":"CUST")+"-"+Math.floor(100000+Math.random()*900000);localStorage.setItem("easyServiceUserId",id);return id}catch(e){return "SHOP-123456"}}
-function greet(){var h=new Date().getHours(),g="Assalam-o-Alaikum",s=h<17?"Have a Nice Day":"Have a Nice Evening";
+function greet(){var h=new Date().getHours(),g=h<12?"Good Morning":h<17?"Good Afternoon":"Good Evening",s="Assalam-o-Alaikum";
 if(LANG=="ur"){g=h<12?"صبح بخیر":h<17?"دوپہر بخیر":"شام بخیر";s="آپ کا دن اچھا گزرے"}
 ["greetText","greetText2"].forEach(function(i){if(el(i))el(i).innerText=g});
 ["greetSub","greetSub2"].forEach(function(i){if(el(i))el(i).innerText=s});}
@@ -77,7 +77,7 @@ el("notifBox").style.display="block";list.forEach(function(x){x.read=true});try{
 function msg(en,ur){alert(LANG=="ur"?ur:en)}
 function sendOTPMsg(){msg("The OTP has been sent","او ٹی پی بھیج دیا گیا ہے");addNotif("OTP has been sent to your number","آپ کے نمبر پر او ٹی پی بھیج دیا گیا ہے");}
 function notAllowed(){msg("Not Allowed. Only Shopkeeper can use Verification Paper.","اجازت نہیں ہے۔ تصدیقی پرچی صرف دکاندار استعمال کر سکتا ہے۔");return false;}
-function updateModeText(){if(!el("shopName"))return;el("shopName").innerText=isShopkeeper?"Ahmed Rent A Car":(LANG=="ur"?"گاہک":"Customer");
+function updateModeText(){if(!el("shopName"))return;var pd={};try{pd=JSON.parse(localStorage.getItem("profileData")||"{}")}catch(e){}el("shopName").innerText=isShopkeeper?(pd.shop||pd.name||"Ahmed Rent A Car"):(pd.name||(LANG=="ur"?"گاہک":"Customer"));
 el("modeLabel").innerText=isShopkeeper?(LANG=="ur"?"دکاندار موڈ":"Shopkeeper Mode"):(LANG=="ur"?"گاہک موڈ":"Customer Mode");
 el("modeBtn").innerText=isShopkeeper?(LANG=="ur"?"گاہک بنیں":"Switch to Customer"):(LANG=="ur"?"دکاندار بنیں":"Switch to Shopkeeper");
 if(el("verifyNotice"))el("verifyNotice").classList.toggle("hide",isShopkeeper);updateAdAccess();}
@@ -244,7 +244,7 @@ Fajr <b style="float:right">5:30</b><br>Dhuhr <b style="float:right">12:15</b><b
 <label><span data-en="Phone Number" data-ur="فون نمبر">Phone Number</span></label><input id="profPhone" class="inp" inputmode="tel">
 <label><span data-en="CNIC Number" data-ur="شناختی کارڈ نمبر">CNIC Number</span></label><input id="profCnic" class="inp" inputmode="numeric">
 <label><span data-en="Current Location" data-ur="موجودہ لوکیشن">Current Location</span></label>
-<input id="profLoc" class="inp" readonly>
+<input id="profLoc" class="inp" readonly onclick="if(this.value)window.open('https://maps.google.com/?q='+this.value)">
 <button class="w" onclick="getProfLoc()"><span data-en="Get Current Location" data-ur="موجودہ لوکیشن لیں">Get Current Location</span></button>
 <button class="w green" onclick="saveProfile()"><span data-en="Save Changes" data-ur="تبدیلیاں محفوظ کریں">Save Changes</span></button>
 <button class="w" style="background:#c00;color:#fff;margin-top:20px" onclick="logoutUser()"><span data-en="Logout" data-ur="لاگ آؤٹ">Logout</span></button>
@@ -263,7 +263,7 @@ document.getElementById('profCnic').value=d.cnic||pick(['cnic','CNIC','nic','idC
 document.getElementById('profShop').value=d.shop||pick(['shop','shopName','storeName','businessName']);
 document.getElementById('profLoc').value=d.loc||pick(['location','address','loc']);
 var mode=(d.mode||pick(['mode','userType','type','role'])+'').toLowerCase();
-document.getElementById('profShopRow').style.display=(mode.indexOf('shop')>-1||mode.indexOf('seller')>-1||document.getElementById('profShop').value)?'block':'none';
+document.getElementById('profShopRow').style.display=(isShopkeeper||mode.indexOf('shop')>-1||mode.indexOf('seller')>-1||document.getElementById('profShop').value)?'block':'none';
 var ph=d.photo||pick(['photo','selfie','image','profilePhoto']);
 if(ph)document.getElementById('profPhoto').src=ph;
 }
@@ -276,7 +276,7 @@ d.cnic=document.getElementById('profCnic').value;
 d.shop=document.getElementById('profShop').value;
 d.loc=document.getElementById('profLoc').value;
 localStorage.setItem('profileData',JSON.stringify(d));
-msg('Saved','محفوظ ہو گیا');
+updateModeText();msg('Saved','محفوظ ہو گیا');
 }
 function saveSelfie(inp){
 if(!inp.files||!inp.files[0])return;
