@@ -478,7 +478,7 @@ if(x.length<25&&(x.indexOf('سیٹنگ')>-1||x.indexOf('Settings')>-1)){e.preven
 },true);
 function openSettings(){
 var old=document.getElementById('settingsPage');if(old)old.remove();
-var all=document.querySelectorAll('div');for(var i=0;i<all.length;i++){var tx=all[i].innerText||'';if(tx.length<350&&(tx.indexOf('Profile')>-1||tx.indexOf('پروفائل')>-1)&&(tx.indexOf('Notifications')>-1||tx.indexOf('اطلاعات')>-1))all[i].style.display='none';}var lang=localStorage.getItem('appLang')||'ur';
+var all=document.querySelectorAll('div');var best=null;for(var i=0;i<all.length;i++){var tx=all[i].innerText||'';if(tx.length<350&&(tx.indexOf('Profile')>-1||tx.indexOf('پروفائل')>-1)&&(tx.indexOf('Notifications')>-1||tx.indexOf('اطلاعات')>-1))if(!best||tx.length<best.innerText.length)best=all[i];}if(best){best.dataset.wasMenu='1';best.style.display='none';}var lang=localStorage.getItem('appLang')||'ur';
 var en=(lang=='en');
 var azan=localStorage.getItem('azanOn')!=='0';
 var vol=localStorage.getItem('azanVol')||'70';
@@ -509,7 +509,7 @@ document.getElementById('azanTest').onclick=function(){
 if(localStorage.getItem('azanOn')==='0'){alert(en?'Azan is off':'اذان بند ہے، پہلے آن کرو');return;}
 var a=document.getElementById('azanAudio');a.volume=slider.value/100;
 if(a.paused)a.play();else a.pause();};
-document.getElementById('setClose').onclick=function(){d.remove();};
+document.getElementById('setClose').onclick=function(){d.remove();var m=document.querySelector('[data-was-menu]');if(m){m.style.display='';delete m.dataset.wasMenu;}};
 }
 if(localStorage.getItem('appLang')=='en')setTimeout(function(){setLang('en')},600);
 </script> 
