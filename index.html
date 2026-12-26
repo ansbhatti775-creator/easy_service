@@ -227,12 +227,12 @@ Fajr <b style="float:right">5:30</b><br>Dhuhr <b style="float:right">12:15</b><b
 <div id="modeLabel" style="color:gold;font-weight:bold">Shopkeeper Mode</div>
 <div id="profileUserId" style="font-weight:bold;margin:6px 0">ID: </div>
 <button type="button" id="modeBtn" class="w green" onclick="switchMode()">Switch to Customer</button></div>
-<div class="menuitem" onclick="closeAll();openSec('secProfile');loadProfile()👤 <span data-en="Profile" data-ur="پروفائل">Profile</span></div>
+<div class="menuitem" onclick="closeAll();el('secProfile').style.display='block';loadProfile()👤 <span data-en="Profile" data-ur="پروفائل">Profile</span></div>
 <div class="menuitem" onclick="openNotifs()">🔔 <span data-en="Notifications" data-ur="اطلاعات">Notifications</span></div>
 <div class="menuitem" onclick="closeAll();msg('Statement','اسٹیٹمنٹ')">🧾 <span data-en="Statement" data-ur="اسٹیٹمنٹ">Statement</span></div>
 </div>
  <div id="secProfile" class="fullpage">
-<button class="back" onclick="closeAll()"><span data-en="Back" data-ur="واپس">Back</span></button>
+<button class="back" onclick="el('secProfile').style.display='none'"><span data-en="Back" data-ur="واپس">Back</span></button>
 <h3><span data-en="Profile" data-ur="پروفائل">Profile</span></h3>
 <div style="text-align:center;margin:10px 0">
 <img id="profPhoto" style="width:110px;height:110px;border-radius:50%;object-fit:cover;background:#ddd">
