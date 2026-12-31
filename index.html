@@ -4,69 +4,53 @@
 <title>Easy Service - Rent A Car</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:sans-serif;background:linear-gradient(160deg,#02181f,#063b2e 45%,#0b3d91);min.hide{height:100vh;color:#fff}
-.box{background:rgba(255,255,255,.96);color:#0f172a;max-width:430px;margin:14px auto;padding:20px;border-radius:26px;box-shadow:0 20px 50px #0009;border:2px solid #22c55e}
+body{margin:0;font-family:sans-serif;background:#F7F9FC;color:#0A2342;min-height:100vh}
+.box{background:#fff;color:#0A2342;max-width:430px;margin:14px auto;padding:20px;border-radius:26px;box-shadow:0 8px 25px rgba(10,35,66,.10)}
 .center{text-align:center}.hide{display:none!important}
-.logo{font-size:42px;font-weight:900;text-align:center;line-height:1.05}
-.logo span{color:#0B5ED7}.logo b{color:#16a34a}
-.sub{letter-spacing:7px;color:#0B5ED7;font-weight:900;text-align:center}
-.hero{height:210px;border-radius:22px;margin:14px 0;background-size:cover;background-position:center;animation:slide 16s infinite;border:2px solid #38bdf8;background-image:url('Toyota fortuner.jpg')}
-@keyframes slide{0%,22%{background-image:url('Toyota fortuner.jpg')}25%,47%{background-image:url('Honda civic.jpg')}50%,72%{background-image:url('Toyota corolla.jpg')}75%,100%{background-image:url('kia sportage.jpg')}}
-.greet{background:linear-gradient(90deg,#0B5ED7,#16a34a);color:#fff;padding:16px;border-radius:18px;margin:14px 0;font-weight:900;text-align:center;font-size:24px}
-.greet small{font-size:15px}
-.row{display:flex;gap:9px}button{cursor:pointer}
-.btn{flex:1;padding:16px;border:none;border-radius:16px;font-weight:900;font-size:17px;color:#fff}
-.blue{background:linear-gradient(90deg,#0B5ED7,#0284c7)}.green{background:linear-gradient(90deg,#16a34a,#059669)}
-.w{width:100%;padding:15px;border:none;border-radius:16px;font-weight:900;font-size:16px;color:#fff;margin-top:10px;background:#64748b}
-.w.blue{background:linear-gradient(90deg,#0B5ED7,#0284c7)}.w.green{background:linear-gradient(90deg,#16a34a,#059669)}
-.back{background:linear-gradient(90deg,#0B5ED7,#16a34a);color:#fff;border:none;border-radius:14px;padding:11px 18px;font-weight:900;margin-bottom:12px}
-input,select{width:100%;padding:13px;margin:6px 0;border-radius:14px;border:2px solid #bae6fd;font-size:16px;background:#f0fdf4;color:#0f172a}
-label{font-size:14px;color:#065f46;font-weight:900;display:block;margin-top:10px}
-.card{position:relative;background:#fff;border:none;border-radius:18px;padding:14px 46% 14px 14px;margin:12px 0;box-shadow:0 2px 12px rgba(0,0,0,.08);line-height:1.7;font-size:14px;color:#111;min-height:140px;direction:ltr;text-align:left}
-.card img{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44%;height:110px;object-fit:contain;border:none;border-radius:0;background:transparent}
+.logo{font-size:42px;font-weight:900;text-align:center;line-height:1.05;color:#0A2342}
+.logo span{color:#0A2342}.logo b{color:#FF6A00}
+.sub{letter-spacing:7px;color:#FF6A00;font-weight:900;text-align:center}
+.hero{display:none}
+.greet{background:#fff;color:#0A2342;padding:16px;border-radius:18px;margin:14px 0;font-weight:900;text-align:center;font-size:24px;box-shadow:0 8px 25px rgba(10,35,66,.08)}
+.greet small{font-size:15px;color:#5B7186}
+.row{display:flex;gap:9px}button{cursor:pointer;font-family:sans-serif}
+.btn{flex:1;padding:15px;border:none;border-radius:14px;font-weight:900;font-size:16px;color:#fff}
+.blue{background:#0A2342}.green{background:#16A34A}
+.w{width:100%;padding:15px;border:none;border-radius:14px;font-weight:900;font-size:16px;color:#fff;margin-top:10px;background:#8A9BA8}
+.w.blue{background:#0A2342}.w.green{background:#16A34A}
+.back{background:#fff;color:#0A2342;border:1px solid #E3EAF2;border-radius:14px;padding:11px 18px;font-weight:900;margin-bottom:12px;box-shadow:0 4px 14px rgba(10,35,66,.08)}
+input,select{width:100%;padding:13px;margin:6px 0;border-radius:14px;border:1px solid #E3EAF2;font-size:16px;background:#fff;color:#0A2342}
+label{font-size:14px;color:#0A2342;font-weight:900;display:block;margin-top:10px}
+h2{color:#0A2342;font-size:28px;margin:8px 0 4px}
+.card{position:relative;background:#fff;border:none;border-radius:22px;padding:16px 46% 16px 16px;margin:14px 0;box-shadow:0 8px 25px rgba(10,35,66,.10);line-height:1.7;font-size:14px;color:#0A2342;min-height:150px;direction:ltr;text-align:left}
+.card img{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:44%;height:115px;object-fit:contain;background:#fff;border-radius:16px}
 .card img#slipCarImg,.card img#carPreview{position:static;width:100%;height:auto;transform:none}
-.badge{background:#dcfce7;color:#166534;padding:4px 11px;border-radius:20px;font-size:12px;font-weight:900;border:1px solid #22c55e}
-.menuitem{padding:16px 18px;border-bottom:1px solid #164e63;cursor:pointer;font-weight:700}
-.menubox{background:#082f2e;margin:8px 14px;padding:13px;border-radius:14px;font-size:14px;line-height:1.9;border:1px solid #22c55e}
-#splash{max-width:430px;margin:0 auto;min-height:100vh;padding:28px 18px;text-align:center}
-.road{height:150px;border-radius:18px;background:linear-gradient(#38bdf8 0 45%,#14532d 45% 58%,#1e293b 58%);position:relative;overflow:hidden;border:2px solid #38bdf8}
+.badge{background:#DCFCE7;color:#166534;padding:4px 11px;border-radius:20px;font-size:12px;font-weight:900}
+.menuitem{padding:16px 18px;border-bottom:1px solid #E3EAF2;cursor:pointer;font-weight:700;color:#0A2342;background:#fff}
+.menubox{background:#fff;color:#0A2342;margin:8px 14px;padding:13px;border-radius:16px;font-size:14px;line-height:1.9;box-shadow:0 8px 25px rgba(10,35,66,.08)}
+#splash{max-width:430px;margin:0 auto;min-height:100vh;padding:28px 18px;text-align:center;background:#F7F9FC}
+.road{height:150px;border-radius:18px;background:#EAF2FB;position:relative;overflow:hidden}
 .runcar{position:absolute;bottom:12px;left:-130px;width:150px;border-radius:14px;animation:drive 5s linear infinite}
 @keyframes drive{to{left:105%}}
-#finalLetter{position:relative;overflow:hidden}
+#finalLetter{position:relative;overflow:hidden;padding:16px}
 #watermark{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
 #watermark div{position:absolute;transform:rotate(-28deg);color:rgba(220,38,38,.20);font-weight:900;font-size:17px;white-space:nowrap}
-#secProfile label{color:#fff;font-size:17px}.fullpage{display:none;position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:100dvh;background:linear-gradient(180deg,#02181f,#063b2e,#0b3d91);color:#fff;z-index:9998;overflow-y:auto;padding:16px;padding-bottom:100px}
-.notif{background:rgba(255,255,255,.12);border:1px solid #22c55e;border-radius:14px;padding:12px;margin:10px 0;line-height:1.7}
-#bottomBar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);display:flex;padding:8px 4px;background:#111827;border-top:1px solid #22c55e;z-index:10000;direction:ltr}
-.navbtn{flex:1;background:none;border:none;color:#cbd5e1;font-size:11px;font-weight:700;padding:4px 1px}
-.navbtn .ic{display:block;font-size:23px}
-.navbtn.active{color:#4ade80}
-#secOnline,#secVerify,#secAddCars,#secLocation{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:100dvh;overflow-y:auto;background:linear-gradient(180deg,#ffffff,#ecfdf5);color:#0f172a;z-index:9997;padding:18px;padding-bottom:110px}
-/* Demo wala paint */
-body{background:#F7F9FC!important;color:#0A2342!important}
-.splash{background:#F7F9FC!important}
-.greet{color:#0A2342!important}
-.card{background:#fff!important;border:none!important;border-radius:22px!important;box-shadow:0 8px 25px rgba(10,35,66,.10)!important;color:#0A2342!important}
-.card img{border-radius:18px!important}
-.badge{background:#FF6A00!important;color:#fff!important}
-.blue{background:#0A2342!important;color:#fff!important}
-.green{background:#16A34A!important;color:#fff!important}
-.btn{border-radius:16px!important}
-#bottomBar{background:#fff!important;box-shadow:0 -6px 25px rgba(10,35,66,.12)!important}
-.navbtn{color:#0A2342!important}
-.navbtn.active{color:#FF6A00!important}
-input,select{background:#fff!important;color:#0A2342!important;border:1px solid #E3EAF2!important;border-radius:14px!important}
-label{color:#0A2342!important}
-/* Page ka purana gehra background khatam */
-#secOnline,#secVerify,#secAddCars,#secLocation,.splash{
-  background:#F7F9FC!important;color:#0A2342!important;
-  left:0!important;right:0!important;width:100%!important;max-width:520px!important;margin:0 auto!important
-}
-#bottomBar{background:#fff!important}
-.navbtn{color:#0A2342!important;font-size:11px!important}
-.navbtn span{display:block!important;color:#0A2342!important}
-.navbtn.active,.navbtn.active span{color:#FF6A00!important}     
-</style>
+.fullpage{display:none;position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:100dvh;background:#F7F9FC;color:#0A2342;z-index:9998;overflow-y:auto;padding:16px;padding-bottom:110px}
+.notif{background:#fff;border-radius:16px;padding:12px;margin:10px 0;line-height:1.7;box-shadow:0 8px 25px rgba(10,35,66,.08);color:#0A2342}
+#secOnline,#secVerify,#secAddCars,#secLocation{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:100dvh;overflow-y:auto;background:#F7F9FC;color:#0A2342;z-index:9997;padding:18px;padding-bottom:120px}
+#bottomBar{position:fixed!important;bottom:0;left:50%!important;transform:translateX(-50%)!important;width:min(430px,100%)!important;display:flex!important;align-items:flex-end;background:#fff!important;box-shadow:0 -6px 25px rgba(10,35,66,.12);padding:0 6px 10px!important;z-index:10000;direction:ltr}
+#bottomBar .navbtn{flex:1;background:none;border:none;color:#0A2342;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:0}
+#bottomBar .navbtn span:first-child{display:flex!important;align-items:center;justify-content:center;width:46px!important;height:46px!important;border-radius:50%;background:#EEF4FA!important;border:none!important;box-shadow:none!important;margin-top:-18px}
+#bottomBar .navbtn.big span:first-child{width:66px!important;height:66px!important;background:#FF6A00!important;margin-top:-34px;box-shadow:0 8px 20px rgba(255,106,0,.35)!important}
+#bottomBar .navbtn span:last-child{color:#0A2342!important;font-size:11px!important;font-weight:700}
+#bottomBar .navbtn.active span:last-child{color:#16A34A!important}
+#bottomBar .navbtn.big.active span:last-child{color:#FF6A00!important}
+.actrow{display:flex;gap:8px;margin-top:12px;direction:ltr}
+.actrow button{flex:1;padding:12px 4px;border-radius:12px;font-weight:900;font-size:14px}
+.actCall{background:#16A34A;color:#fff;border:none}
+.actMsg{background:#0A2342;color:#fff;border:none}
+.actWa{background:#fff;color:#16A34A;border:2px solid #16A34A}
+</style>  
 <script>
 var LANG="en",ROLE="shop",isShopkeeper=true,otpDone=false,payDone=false;
 function el(id){return document.getElementById(id)}
@@ -537,6 +521,130 @@ if(a.paused)a.play();else a.pause();};
 document.getElementById('setClose').onclick=function(){d.remove();var m=document.querySelector('[data-was-menu]');if(m){m.style.display='';delete m.dataset.wasMenu;}};
 }
 if(localStorage.getItem('appLang')=='en')setTimeout(function(){setLang('en');applyLangMap('en')},600);
-</script> 
+</script>
+ <script>
+function whatsAppShop(name){
+var phone="";
+try{phone=(JSON.parse(localStorage.getItem("profileData")||"{}").phone)||""}catch(e){}
+if(!phone&&el("adPhone"))phone=el("adPhone").value;
+phone=(phone||"").replace(/[^0-9]/g,"");
+if(phone.indexOf("0")==0)phone="92"+phone.slice(1);
+if(!phone){msg("Mobile number is not added yet","موبائل نمبر ابھی شامل نہیں ہے");return}
+window.open("https://wa.me/"+phone+"?text="+encodeURIComponent("Assalam-o-Alaikum "+name+", I want to rent a car."));
+}
+function callShop(name){openChat(name);setTimeout(audioCall,300);}
+window.addEventListener("load",function(){
+setTimeout(function(){
+var main=el("pageMain");
+if(main&&!el("mainMark")){
+var mark=document.createElement("div");mark.id="mainMark";
+mark.innerHTML='<div style="background:#fff;margin:12px;border-radius:22px;padding:22px;text-align:center;box-shadow:0 8px 25px rgba(10,35,66,.10)">'
++'<div style="width:86px;height:86px;margin:0 auto;border-radius:50%;background:#0A2342;color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;border:5px solid #FF6A00">ES</div>'
++'<div style="font-size:28px;font-weight:900;color:#0A2342;margin-top:10px">Easy <span style="color:#FF6A00">Service</span></div>'
++'<div style="letter-spacing:6px;color:#16A34A;font-weight:900">RENT A CAR</div></div>';
+var hero=main.querySelector(".hero");
+if(hero)hero.parentNode.insertBefore(mark,hero);
+}
+document.querySelectorAll("button").forEach(function(b){
+var oc=b.getAttribute("onclick")||"";
+if(oc.indexOf("openChat(")>-1&&(b.innerText.indexOf("Send Message")>-1||b.innerText.indexOf("پیغام")>-1)){
+var name=oc.split("'")[1]||"Shop";
+var row=document.createElement("div");row.className="actrow";
+row.innerHTML='<button type="button" class="actCall" onclick="callShop(\''+name+'\')">📞 Call</button>'
++'<button type="button" class="actMsg" onclick="openChat(\''+name+'\')">💬 Message</button>'
++'<button type="button" class="actWa" onclick="whatsAppShop(\''+name+'\')">WhatsApp</button>';
+b.parentNode.replaceChild(row,b);
+}});
+},400);
+});
+</script>
+<script>
+var mapLat=31.5204,mapLng=74.3587,mapTitle="Location";
+function showMap(title){
+mapTitle=title||"Location";
+var old=el("mapBox");if(old)old.remove();
+var d=document.createElement("div");d.id="mapBox";
+d.style.cssText="position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:100dvh;background:#F7F9FC;color:#0A2342;z-index:10001;overflow-y:auto;padding:16px;padding-bottom:110px";
+d.innerHTML='<button type="button" class="back" onclick="el(\'mapBox\').remove()">⬅️ Back</button>'
++'<h2>📍 '+mapTitle+'</h2>'
++'<div class="card" style="padding:10px"><iframe id="mapFrame" style="width:100%;height:340px;border:0;border-radius:16px" src="https://maps.google.com/maps?q='+mapLat+','+mapLng+'&z=15&output=embed"></iframe></div>'
++'<button type="button" class="w green" onclick="mapCurrent()">📍 Current Location</button>'
++'<button type="button" class="w blue" onclick="window.open(\'https://maps.google.com/?q=\'+mapLat+\',\'+mapLng)">🗺️ Choose Location</button>'
++'<button type="button" class="w green" onclick="mapUse()">✅ Use This Location</button>'
++'<p id="mapText" style="text-align:center;font-weight:bold"></p>';
+document.body.appendChild(d);
+mapCurrent();
+}
+function mapCurrent(){
+if(!navigator.geolocation)return;
+navigator.geolocation.getCurrentPosition(function(p){
+mapLat=p.coords.latitude;mapLng=p.coords.longitude;
+if(el("mapFrame"))el("mapFrame").src="https://maps.google.com/maps?q="+mapLat+","+mapLng+"&z=16&output=embed";
+if(el("mapText"))el("mapText").innerText="Current Location: "+mapLat.toFixed(6)+", "+mapLng.toFixed(6);
+},function(){msg("Please turn on your location","براہ کرم اپنا مقام جاری کریں")});
+}
+function mapUse(){
+var loc=mapLat.toFixed(6)+", "+mapLng.toFixed(6);
+try{var pd=JSON.parse(localStorage.getItem("profileData")||"{}");pd.loc=loc;localStorage.setItem("profileData",JSON.stringify(pd));}catch(e){}
+if(el("adLocation"))el("adLocation").value=loc;
+if(el("profLoc"))el("profLoc").value=loc;
+if(el("locText"))el("locText").innerText="Location: "+loc;
+addNotif("Your location has been added","آپ کا مقام شامل ہو گیا ہے");
+msg("Location saved","لوکیشن محفوظ ہو گئی ہے");
+}
+showLoc=function(name,car,img){showMap(car+" - "+name);};
+setInterval(function(){
+try{var pd=JSON.parse(localStorage.getItem("profileData")||"{}");
+if(pd.loc&&el("adLocation")&&!el("adLocation").value)el("adLocation").value=pd.loc;}catch(e){}
+},1000);
+</script>
+<style>
+#pageMain>div{background:#F7F9FC!important}
+#sideMenu{background:#F7F9FC!important;color:#0A2342!important}
+#sideMenu>div:first-child{background:#fff!important;color:#0A2342!important;box-shadow:0 4px 14px rgba(10,35,66,.08)}
+#secStatement{background:#F7F9FC!important;color:#0A2342!important}
+#settingsPage>div{background:#fff!important;color:#0A2342!important}
+.fullpage{background:#F7F9FC!important;color:#0A2342!important}
+#bottomBar .navbtn span:first-child{background:#0A2342!important}
+#bottomBar .navbtn.big span:first-child{background:#FF6A00!important}
+#bottomBar .navbtn.active span:first-child{background:#16A34A!important}
+#bottomBar .navbtn.big.active span:first-child{background:#FF6A00!important}
+.greet{background:#fff!important}
+#verifyUserId{background:#16A34A!important}
+</style>
+<script>
+var oldShowSlip=showSlip;
+showSlip=function(){
+oldShowSlip();
+try{
+var c=calcFinal();
+var list=JSON.parse(localStorage.getItem("letterheads")||"[]");
+var rec={date:Date.now(),car:el("fCarNo").value||"LEA-123",cust:el("vCustId").value,shop:el("vShopId").value,total:c.total,advance:c.advance,days:+el("fDays").value||0};
+if(!list.length||list[0].car!=rec.car||Date.now()-list[0].date>60000){
+list.unshift(rec);localStorage.setItem("letterheads",JSON.stringify(list));
+}
+var sec=el("secLocation");
+if(sec&&!el("rentedCarCard")){
+var card=document.createElement("div");card.className="card";card.id="rentedCarCard";
+card.innerHTML='<img src="'+(CARIMG[el("fCar").value]||"Honda civic.jpg")+'"><b>'+el("fCar").value+'</b><br>'
++(el("fShop").value||"")+' <span class="badge">🟢 Rent Par Gayi</span><br>Number: '+rec.car+'<br>'
++'<button type="button" class="w blue" onclick="showLoc(\''+(el("fShop").value||"Shop")+'\',\''+el("fCar").value+'\',\'\')">📍 See Location</button>';
+sec.appendChild(card);
+}
+}catch(e){}
+};
+window.addEventListener("load",function(){
+setTimeout(function(){
+var sel=document.querySelector("#postAdForm select");
+if(sel&&!el("adCarPreview")){
+var img=document.createElement("img");img.id="adCarPreview";
+img.style.cssText="width:100%;height:180px;object-fit:contain;background:#fff;border-radius:16px;margin:8px 0";
+img.src=CARIMG[sel.value]||"Honda civic.jpg";
+sel.parentNode.insertBefore(img,sel.nextSibling);
+sel.onchange=function(){img.src=CARIMG[sel.value]||"Honda civic.jpg";};
+}
+},500);
+});
+</script>  
 </body>
 </body></html>
