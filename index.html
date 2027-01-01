@@ -442,12 +442,49 @@ localStorage.clear();location.reload();
 <div id="secLocation" class="hide">
 <button type="button" class="back" onclick="goBack()">⬅️ <span data-en="Back" data-ur="واپس">Back</span></button>
 <h2>📍 <span data-en="Live Location" data-ur="لائیو مقام">Live Location</span></h2>
-<iframe id="locMap" src="https://www.openstreetmap.org/export/embed.html?bbox=74.25%2C31.45%2C74.45%2C31.65&layer=mapnik&marker=31.5497%2C74.3436" style="width:100%;height:320px;border:0;border-radius:14px;margin-bottom:12px"></iframe>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>.blue{background:#16a34a!important;color:#fff!important}</style>
+<div id="locMap" style="height:340px;border-radius:14px;margin-bottom:12px;z-index:0"></div>
 <div class="card"><img src="Honda civic.jpg" style="width:110px;float:right;border-radius:10px"><b>Honda Civic</b><br>Ahmed Rent A Car <span class="badge" style="white-space:nowrap">In City</span><br>Rate: Rs 8,000 / Day<br><button type="button" class="blue" onclick="showLoc('Ahmed Rent A Car','Honda Civic','Honda civic.jpg')">See Location</button> <button type="button" class="green" onclick="window.open('https://wa.me/923001234567?text=Assalamualaikum,%20Honda%20Civic%20ke%20baray%20mein%20baat%20karni%20hai')">WhatsApp</button><div style="clear:both"></div></div>
 <div class="card"><img src="Toyota corolla.jpg" style="width:110px;float:right;border-radius:10px"><b>Toyota Corolla</b><br>Ali Motors <span class="badge" style="white-space:nowrap;background:#ffe1a8">Out of City</span><br>Out of City Rate: Rs 12,000 / Day<br><button type="button" class="blue" onclick="showLoc('Ali Motors','Toyota Corolla','Toyota corolla.jpg')">See Location</button> <button type="button" class="green" onclick="window.open('https://wa.me/923001234568?text=Assalamualaikum,%20Toyota%20Corolla%20ke%20baray%20mein%20baat%20karni%20hai')">WhatsApp</button><div style="clear:both"></div></div>
 <div class="card"><img src="Suzuki Alto.jpg" style="width:110px;float:right;border-radius:10px"><b>Suzuki Alto</b><br>Bilal Rent A Car <span class="badge" style="white-space:nowrap">In City</span><br>Rate: Rs 5,000 / Day<br><button type="button" class="blue" onclick="showLoc('Bilal Rent A Car','Suzuki Alto','Suzuki Alto.jpg')">See Location</button> <button type="button" class="green" onclick="window.open('https://wa.me/923001234569?text=Assalamualaikum,%20Suzuki%20Alto%20ke%20baray%20mein%20baat%20karni%20hai')">WhatsApp</button><div style="clear:both"></div></div>
 <div id="locDetail" class="card hide"></div></div>
 </div></div>
+<script>
+var locMapObj=null,carMarker=null,carTimer=null,currentCarImg="Honda civic.jpg",currentCarName="Honda Civic";
+var route=[[31.5497,74.3236],[31.5510,74.3320],[31.5525,74.3400],[31.5540,74.3480],[31.5565,74.3550],[31.5590,74.3600]];
+function carIcon(){
+return L.divIcon({className:"",html:'<div style="text-align:center"><img src="'+currentCarImg+'" style="width:58px;height:38px;object-fit:cover;border-radius:8px;border:3px solid #000;background:#fff"><div style="background:#000;color:#fff;font-size:11px;border-radius:6px;padding:1px 4px;white-space:nowrap">'+currentCarName+'</div></div>',iconSize:[70,58],iconAnchor:[35,29]});
+}
+function initLocMap(){
+if(locMapObj||typeof L==="undefined")return;
+locMapObj=L.map("locMap",{attributionControl:false}).setView(route[0],14);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(locMapObj);
+L.polyline(route,{color:"#000",weight:6}).addTo(locMapObj);
+carMarker=L.marker(route[0],{icon:carIcon()}).addTo(locMapObj);
+}
+function moveCar(){
+initLocMap();if(!locMapObj)return;
+setTimeout(function(){locMapObj.invalidateSize()},300);
+carMarker.setIcon(carIcon());
+var i=0;carMarker.setLatLng(route[0]);clearInterval(carTimer);
+carTimer=setInterval(function(){
+i++;if(i>=route.length){clearInterval(carTimer);return}
+carMarker.setLatLng(route[i]);locMapObj.panTo(route[i]);
+},1200);
+}
+window.showLoc=function(shop,car,img){
+currentCarName=car;currentCarImg=img;
+var d=document.getElementById("locDetail");if(d)d.classList.add("hide");
+document.getElementById("locMap").scrollIntoView({behavior:"smooth"});
+moveCar();
+};
+setInterval(function(){
+var s=document.getElementById("secLocation");
+if(s&&!s.classList.contains("hide")){initLocMap();if(locMapObj)locMapObj.invalidateSize()}
+},800);
+</script> 
  <script>
 (function(){
 var icons=[
