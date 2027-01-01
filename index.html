@@ -107,31 +107,61 @@ function calcFinal(){if(!el("fDays"))return{total:0,advance:0,remaining:0};
 var d=+el("fDays").value||0,p=+el("fPerDay").value||0,a=+el("fAdv").value||0,t=d*p,r=Math.max(0,t-a);
 el("calcBox").innerHTML=(LANG=="ur"?"کل کرایہ: ":"Total Rent: ")+"Rs. "+t+"<br>"+(LANG=="ur"?"ایڈوانس: ":"Advance: ")+"Rs. "+a+"<br><b>"+(LANG=="ur"?"باقی رقم: ":"Remaining Amount: ")+"Rs. "+r+"</b>";
 return{total:t,advance:a,remaining:r};}
-var CARIMG={
-"Honda Civic":"Honda civic.jpg",
-"Honda City":"Honda city.jpg",
-"Honda Accord":"Honda accord.jpg",
-"Honda BR-V":"Honda BRV.jpg",
-"Honda HR-V":"Honda HRV.jpg",
-"Honda CR-V":"Honda CRV.jpg",
-"Toyota Corolla":"Toyota corolla.jpg",
-"Toyota Yaris":"Toyota yaris.jpg",
-"Toyota Camry":"Toyota camry.jpg",
-"Toyota Fortuner":"Toyota fortuner.jpg",
-"Toyota Revo":"Toyota revo.jpg",
-"Toyota Land Cruiser":"Toyota land cruiser.jpg",
-"Toyota Prado":"Toyota prado.jpg",
-"Toyota Hiace":"Toyota hiace.jpg",
-"Suzuki Alto":"Suzuki alto.jpg",
-"Suzuki Cultus":"Suzuki cultus.jpg",
-"Suzuki Wagon R":"Suzuki wagon R.jpg",
-"Suzuki Swift":"Suzuki swift.jpg",
-"Suzuki Mehran":"Suzuki mehran.jpg",
-"Suzuki Bolan":"Suzuki bolan.jpg",
-"Suzuki Every":"Suzuki every.jpg",
-"Kia Picanto":"Kia picanto.jpg",
-"Kia Sportage":"kia sportage.jpg"
-};
+var CARS=[
+["Audi","Audi.jpg",20000],
+["BMW","BMW.jpg",22000],
+["Ford Mustang","Ford mustang.jpg",35000],
+["Haval H6","Haval h6.jpg",18000],
+["Haval Jolion","Haval jolion.jpg",14000],
+["Honda Accord","Honda accord.jpg",15000],
+["Honda BR-V","Honda br-v.jpg",9000],
+["Honda City","Honda city.jpg",7000],
+["Honda Civic","Honda civic.jpg",8000],
+["Honda CR-V","Honda cr-v.jpg",16000],
+["Honda HR-V","Honda hr-v.jpg",13000],
+["Hyundai Elantra","Hyundai elantra.jpg",9000],
+["Hyundai Sonata","Hyundai sonata.jpg",16000],
+["Hyundai Tucson","Hyundai tucson.jpg",17000],
+["Kia Picanto","Kia picanto.jpg",4500],
+["Kia Sportage","Kia sportage.jpg",15000],
+["Nissan Patrol","Nissan patrol.jpg",30000],
+["Nissan Sunny","Nissan sunny.jpg",6000],
+["Range Rover","Range rover.jpg",40000],
+["Suzuki Alto","Suzuki alto.jpg",4500],
+["Suzuki Bolan","Suzuki bolan.jpg",4000],
+["Suzuki Cultus","Suzuki cultus.jpg",5000],
+["Suzuki Every","Suzuki every.jpg",5000],
+["Suzuki Mehran","Suzuki mehran.jpg",3500],
+["Suzuki Swift","Suzuki swift.jpg",6000],
+["Suzuki Wagon R","Suzuki wagon r.jpg",5000],
+["Toyota Camry","Toyota camry.jpg",18000],
+["Toyota Corolla","Toyota corolla.jpg",7000],
+["Toyota Fortuner","Toyota fortuner.jpg",25000],
+["Toyota Grande","Toyota grande.jpg",9000],
+["Toyota Hiace","Toyota hiace.jpg",15000],
+["Toyota Hilux Revo","Toyota hilux revo.jpg",20000],
+["Toyota Land Cruiser","Toyota land cruiser.jpg",35000],
+["Toyota Land Cruiser V8","Toyota land cruiser v8.jpg",45000],
+["Toyota Prado","Toyota prado.jpg",30000],
+["Toyota Revo","Toyota revo.jpg",18000],
+["Toyota Yaris","Toyota yaris.jpg",7000]
+];
+var CARIMG={};
+CARS.forEach(function(c){CARIMG[c[0]]=c[1]});
+function carOptions(){
+return CARS.map(function(c){return "<option>"+c[0]+"</option>"}).join("");
+}
+ function adCarChanged(){
+if(!el("adCar"))return;
+var c=el("adCar").value;
+el("adCarPreview").src=CARIMG[c]||"Audi.jpg";
+el("adCarName").innerText=c;
+}
+window.addEventListener("load",function(){
+if(el("fCar"))el("fCar").innerHTML=carOptions();
+if(el("adCar"))el("adCar").innerHTML=carOptions();
+carChanged();adCarChanged();
+});
  
 function carChanged(){if(!el("fCar"))return;var c=el("fCar").value,img=el("carPreview");img.onerror=function(){img.onerror=null;img.src="Honda civic.jpg"};img.src=CARIMG[c]||CARIMG["Honda Civic"];el("carPreviewName").innerText=c;}
 function previewSelfie(i){if(i.files&&i.files[0]){var r=new FileReader();r.onload=function(e){el("selfiePreview").src=e.target.result;el("selfiePreview").classList.remove("hide")};r.readAsDataURL(i.files[0]);}}
@@ -352,12 +382,8 @@ localStorage.clear();location.reload();
 <input type="file" accept="image/*" onchange="previewSelfie(this)">
 <img id="selfiePreview" class="hide" style="width:100%;height:200px;object-fit:cover;border-radius:16px;border:2px solid #22c55e;margin:8px 0">
 <label data-en="Car Model" data-ur="گاڑی کا ماڈل">Car Model</label>
-<select id="fCar" onchange="carChanged()">
-<option>Honda Civic</option><option>Honda City</option><option>Honda Accord</option><option>Honda BR-V</option><option>Honda HR-V</option><option>Honda CR-V</option>
-<option>Toyota Corolla</option><option>Toyota Yaris</option><option>Toyota Camry</option><option>Toyota Fortuner</option><option>Toyota Revo</option><option>Toyota Land Cruiser</option>
-<option>Toyota Prado</option><option>Toyota Hiace</option><option>Suzuki Alto</option><option>Suzuki Cultus</option><option>Suzuki Wagon R</option><option>Suzuki Swift</option>
-<option>Suzuki Mehran</option><option>Suzuki Bolan</option><option>Suzuki Every</option><option>Kia Picanto</option><option>Kia Sportage</option></select>
-<div class="card"><img id="carPreview"><br><b id="carPreviewName">Honda Civic</b></div>
+<select id="fCar" onchange="carChanged()"></select>
+ <div class="card"><img id="carPreview"><br><b id="carPreviewName">Audi</b></div>
 <label data-en="Car Video" data-ur="گاڑی کی ویڈیو">Car Video</label>
 <input type="file" accept="video/*" onchange="previewCarVideo(this)">
 <video id="carVideoPreview" class="hide" controls style="width:100%;border-radius:16px;border:2px solid #38bdf8;margin:8px 0"></video>
@@ -399,10 +425,8 @@ localStorage.clear();location.reload();
 <div id="customerAdNotice" class="card hide"><b data-en="Only shopkeepers can post car ads" data-ur="صرف دکاندار گاڑی کا اشتہار لگا سکتے ہیں">Only shopkeepers can post car ads</b></div>
 <div id="postAdForm">
 <label data-en="Car Model" data-ur="گاڑی کا ماڈل">Car Model</label>
-<select><option>Honda Civic</option><option>Honda City</option><option>Honda Accord</option><option>Honda BR-V</option><option>Honda HR-V</option><option>Honda CR-V</option>
-<option>Toyota Corolla</option><option>Toyota Yaris</option><option>Toyota Camry</option><option>Toyota Fortuner</option><option>Toyota Revo</option><option>Toyota Land Cruiser</option>
-<option>Toyota Prado</option><option>Toyota Hiace</option><option>Suzuki Alto</option><option>Suzuki Cultus</option><option>Suzuki Wagon R</option><option>Suzuki Swift</option>
-<option>Suzuki Mehran</option><option>Suzuki Bolan</option><option>Suzuki Every</option><option>Kia Picanto</option><option>Kia Sportage</option></select>
+<select id="adCar" onchange="adCarChanged()"></select>
+<div class="card"><img id="adCarPreview"><br><b id="adCarName">Audi</b></div>
 <label data-en="Rent Per Day" data-ur="ایک دن کا کرایہ">Rent Per Day</label><input type="number" value="8000">
 <label data-en="Out of City Rent Per Day" data-ur="شہر سے باہر کا ایک دن کا کرایہ">Out of City Rent Per Day</label><input id="outRent" type="number" value="12000">
 <label data-en="Shop Location" data-ur="دکان کی لوکیشن">Shop Location</label><input id="adLocation" type="text" placeholder="Area, City">
