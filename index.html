@@ -453,26 +453,42 @@ localStorage.clear();location.reload();
 </div></div>
 <script>
 var locMapObj=null,carMarker=null,carTimer=null,currentCarImg="Honda civic.jpg",currentCarName="Honda Civic";
-var route=[[31.5497,74.3236],[31.5510,74.3320],[31.5525,74.3400],[31.5540,74.3480],[31.5565,74.3550],[31.5590,74.3600]];
+var routeFrom=[31.5497,74.3236],routeTo=[31.5200,74.2900];
+function darkMap(id,center){
+var m=L.map(id,{attributionControl:false}).setView(center,17);
+L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{maxZoom:19}).addTo(m);
+return m;
+}
 function carIcon(){
-return L.divIcon({className:"",html:'<div style="text-align:center"><img src="'+currentCarImg+'" style="width:58px;height:38px;object-fit:cover;border-radius:8px;border:3px solid #000;background:#fff"><div style="background:#000;color:#fff;font-size:11px;border-radius:6px;padding:1px 4px;white-space:nowrap">'+currentCarName+'</div></div>',iconSize:[70,58],iconAnchor:[35,29]});
+return L.divIcon({className:"",html:'<div style="text-align:center"><img src="'+currentCarImg+'" style="width:64px;height:42px;object-fit:cover;border-radius:9px;border:3px solid #c6ff00;background:#fff"><div style="background:#000;color:#c6ff00;font-size:11px;border-radius:6px;padding:1px 4px;white-space:nowrap">'+currentCarName+'</div></div>',iconSize:[76,62],iconAnchor:[38,31]});
+}
+function drawRoad(map,from,to,done){
+var url="https://router.project-osrm.org/route/v1/driving/"+from[1]+","+from[0]+";"+to[1]+","+to[0]+"?overview=full&geometries=geojson";
+fetch(url).then(function(r){return r.json()}).then(function(d){
+var pts=d.routes[0].geometry.coordinates.map(function(c){return [c[1],c[0]]});
+L.polyline(pts,{color:"#c6ff00",weight:7}).addTo(map);
+done(pts);
+}).catch(function(){done([from,to])});
 }
 function initLocMap(){
 if(locMapObj||typeof L==="undefined")return;
-locMapObj=L.map("locMap",{attributionControl:false}).setView(route[0],14);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(locMapObj);
-L.polyline(route,{color:"#000",weight:6}).addTo(locMapObj);
-carMarker=L.marker(route[0],{icon:carIcon()}).addTo(locMapObj);
+locMapObj=darkMap("locMap",routeFrom);
+drawRoad(locMapObj,routeFrom,routeTo,function(pts){
+window.routePts=pts;
+carMarker=L.marker(pts[0],{icon:carIcon()}).addTo(locMapObj);
+});
 }
 function moveCar(){
 initLocMap();if(!locMapObj)return;
 setTimeout(function(){locMapObj.invalidateSize()},300);
+if(!window.routePts){setTimeout(moveCar,700);return}
 carMarker.setIcon(carIcon());
-var i=0;carMarker.setLatLng(route[0]);clearInterval(carTimer);
+var i=0;clearInterval(carTimer);
 carTimer=setInterval(function(){
-i++;if(i>=route.length){clearInterval(carTimer);return}
-carMarker.setLatLng(route[i]);locMapObj.panTo(route[i]);
-},1200);
+i+=2;if(i>=window.routePts.length){clearInterval(carTimer);return}
+carMarker.setLatLng(window.routePts[i]);
+locMapObj.panTo(window.routePts[i]);
+},250);
 }
 window.showLoc=function(shop,car,img){
 currentCarName=car;currentCarImg=img;
@@ -484,7 +500,7 @@ setInterval(function(){
 var s=document.getElementById("secLocation");
 if(s&&!s.classList.contains("hide")){initLocMap();if(locMapObj)locMapObj.invalidateSize()}
 },800);
-</script> 
+</script>
  <script>
 (function(){
 var icons=[
